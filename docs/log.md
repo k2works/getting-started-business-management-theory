@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-05
+* **Creation**: 「企業経営理論のためのプログラミング入門」の Bolt 1 として、[索引](/article/business-management-theory-programming/index.md)・[読み方](/article/business-management-theory-programming/how-to-read.md)・[第 1 章](/article/business-management-theory-programming/01-preparation-and-class-diagram.md) を作成。サンプル実装（`apps/business-management-theory-programming/python/`）、記事の検査ツール（`apps/article-tools/`。UML の図を実装から生成する `render_diagrams` を追加）、CI（`python-ci.yml`・`article-docs.yml`。公開は検査の成功を待つ）を追加し、記事のナビゲーションと [記事の一覧](/article/index.md) を更新（claude-code/claude-opus-5-5）
 * **Creation**: 「企業経営理論のためのプログラミング入門」の執筆計画（`article/business-management-theory-programming/outline.md`。サイトには載せない）を作成。ドメインモデルとデータモデルを中心に、UML の図（PlantUML）で見せる全 20 章・5 部構成。元のマインドマップと執筆計画を `exclude_docs` と `.gitignore` で除外（claude-code/claude-opus-5-5）
 
 ## 2026-12-01

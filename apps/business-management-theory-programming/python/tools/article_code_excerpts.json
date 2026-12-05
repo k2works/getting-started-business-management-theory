@@ -1,0 +1,7 @@
+{
+  "01-preparation-and-class-diagram.md": [
+    "def value_added(sales: int, purchases: int) -> int:\n    return sales - purchases",
+    "def value_added(sales: int, purchases: int) -> int:\n    if sales < 0:\n        raise ValueError(\"売上高は 0 以上でなければならない\")\n    if purchases < 0:\n        raise ValueError(\"外部から買った額は 0 以上でなければならない\")\n    return sales - purchases",
+    "def value_added_ratio(sales: int, purchases: int) -> float:\n    if sales <= 0:\n        raise ValueError(\"売上高が 0 より大きくなければ、付加価値率は求められない\")\n    return value_added(sales, purchases) / sales"
+  ]
+}
