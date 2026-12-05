@@ -248,6 +248,7 @@ def test_休日は3割5分で深夜は2割5分を重ねる() -> None:
 
 def test_月60時間を超えた時間外は5割() -> None:
     assert premium_pay(Decimal(2000), overtime_minutes=3600) == 30000
+    assert premium_pay(Decimal(2000), overtime_minutes=3601) == 30017
     assert premium_pay(Decimal(2000), overtime_minutes=3660) == 31000
 
 

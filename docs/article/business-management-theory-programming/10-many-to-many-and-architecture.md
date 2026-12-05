@@ -393,6 +393,7 @@ JOIN interface ON interface.id = connection.interface_id
 
 
 def load_product(db: sqlite3.Connection, name: str) -> Product:
+    """表は 1 つの製品だけを持つ。つながりをすべて読み、製品に組み立てる。"""
     rows = db.execute(LOAD_CONNECTIONS).fetchall()
     connections = tuple(
         Connection(Component(a), Component(b), Interface(i, bool(s)))
@@ -426,7 +427,7 @@ def sql_modularity(db: sqlite3.Connection) -> float:
 
 - `JOIN component AS a ON a.id = connection.a_id` の `AS a` は、表の **別名** です。同じ `component` の表を 2 回つなぐので、1 回目を `a`、2 回目を `b` と呼び分けます
 - 4 つの表を、`JOIN` を連ねてつなぎます。1 行に、2 つの部品の名前と、インターフェースの名前と、標準かどうかがそろいます
-- `load_product` は、行からドメインモデルの `Connection` を組み立て直します。`bool(s)` で、0 と 1 を `False` と `True` に戻します
+- `load_product` は、行からドメインモデルの `Connection` を組み立て直します。`bool(s)` で、0 と 1 を `False` と `True` に戻します。表は 1 つの製品だけを持ち、製品の名前の列はないので、名前は引数で受け取ります。いくつもの製品を入れるなら、製品の表を足し、`connection` に製品の id の列を足します
 
 `sql_modularity` の `AVG(interface.standardized)` は、0 と 1 の平均です。1 の割合、つまり標準のつながりの割合になります。Python の `modularity` と同じ値を、SQL の集約関数で求めています。
 
@@ -624,7 +625,7 @@ TRANSITIONAL --> SPECIFIC : 生産の工程が定まる
 
     **想起**: 3 つの外部キー、`CHECK (a_id < b_id)`、組の主キーがあるかを確かめてください。
 
-    **生成**: つながりの `a` と `b` のどちらかが、その部品なら、もう片方を集めます。
+    **生成**: 向きのない関係なので、つながりの `a` と `b` の両方を調べ、どちらかがその部品なら、もう片方を集めます。
 
     ```python
     def neighbors(product: Product, component: Component) -> list[str]:
@@ -644,8 +645,6 @@ TRANSITIONAL --> SPECIFIC : 生産の工程が定まる
         assert neighbors(product, body) == ["加熱部", "操作パネル"]
         assert neighbors(product, heater) == ["本体"]
     ```
-
-    向きのない関係なので、`a` と `b` の両方を調べます。
 
     **交互**: 市場シェアの表は、2 つの **違う** 表（業界と企業）をつなぎます。つながりの表は、**同じ** 表（部品）を 2 回つなぎます。そのため、つながりの表には、向きの重なりを止める制約（`a_id < b_id`）が要ります。
 
