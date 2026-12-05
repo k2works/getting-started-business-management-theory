@@ -1,0 +1,5123 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="アンゾフの成長ベクトルと PPM を題材に、2 つの軸による分類を match 文で書き、PPM のセルの移り変わりを遷移の表と状態機械図で表す。">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../04-ordered-decisions-and-vrio/">
+      
+      
+        <link rel="next" href="../06-entities-and-aggregates/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 5 章: 2 軸の分類と状態の移り変わり（成長ベクトルと PPM） - 企業経営理論入門</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-2-ppm" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="企業経営理論入門" class="md-header__button md-logo" aria-label="企業経営理論入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            企業経営理論入門
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 5 章: 2 軸の分類と状態の移り変わり（成長ベクトルと PPM）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-business-management-theory" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-management-theory
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="企業経営理論入門" class="md-nav__button md-logo" aria-label="企業経営理論入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    企業経営理論入門
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-business-management-theory" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-management-theory
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営理論のためのプログラミング入門
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    企業経営理論のためのプログラミング入門
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    この記事の読み方
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-preparation-and-class-diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 準備とはじめてのクラス図
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-value-objects-and-plans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 値オブジェクトと経営計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-enums-and-swot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 列挙型とコレクションで SWOT 分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ordered-decisions-and-vrio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 順序のある判定と VRIO 分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 2 軸の分類と状態の移り変わり
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 2 軸の分類と状態の移り変わり
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 この章の地図
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 この章の地図">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語とコードの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 予想する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-ppm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 成長ベクトルと PPM の考え方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 成長ベクトルと PPM の考え方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成長ベクトル
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ppm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PPM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        セルの移り変わり
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ppm_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PPM の前提と限界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 ドメインモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 ドメインモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match 文
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 成長ベクトルのテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green-2-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 2 軸を match で分ける
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相対的市場シェア
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ppm_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PPM のセルに分ける
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        セルの移り変わりを表にする
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactor: 完成した実装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        予想の答え合わせ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 規則で言うと
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 練習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 振り返り
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-entities-and-aggregates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 エンティティと集約
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="5-2-ppm">第 5 章: 2 軸の分類と状態の移り変わり（成長ベクトルと PPM）<a class="headerlink" href="#5-2-ppm" title="Permanent link">&para;</a></h1>
+<h2 id="51">5.1 この章の地図<a class="headerlink" href="#51" title="Permanent link">&para;</a></h2>
+<p>ここから、会社全体の戦略（全社戦略）に入ります。この章の 2 つの題材は、どちらも <strong>2 つの軸で 4 つに分ける</strong> 枠組みです。</p>
+<ul>
+<li><strong>成長ベクトル</strong>（アンゾフ）: 市場（既存か新規か）× 製品（既存か新規か）で、成長の方向を 4 つに分ける</li>
+<li><strong>PPM</strong>（プロダクト・ポートフォリオ・マネジメント）: 市場成長率（高いか低いか）× 相対的市場シェア（高いか低いか）で、事業を 4 つのセルに分ける</li>
+</ul>
+<p>2 軸の分類は、Python の <strong><code>match</code> 文</strong> で書くと、表の形のまま読めます。さらに PPM では、事業が時間とともにセルを移ります。この移り変わりを、<strong>遷移の表</strong> と、UML の <strong>状態機械図</strong> で表します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">企業経営理論の題材</td>
+<td style="text-align: left;">成長ベクトル（市場浸透・市場開拓・製品開発・多角化）、PPM（花形・金のなる木・問題児・負け犬）、相対的市場シェア、セルの移り変わり、ビジネススクリーン</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;"><code>match</code> 文、引数の既定値</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使うモデリング</td>
+<td style="text-align: left;">2 軸の分類、状態と遷移（状態機械図、遷移の表）</td>
+</tr>
+<tr>
+<td style="text-align: left;">完成形</td>
+<td style="text-align: left;"><code>GrowthVector</code>・<code>classify_growth</code>、<code>PpmCell</code>・<code>relative_market_share</code>・<code>classify_ppm</code>・<code>MarketEvent</code>・<code>PPM_TRANSITIONS</code>・<code>next_cell</code>。そのテスト</td>
+</tr>
+<tr>
+<td style="text-align: left;">ファイル</td>
+<td style="text-align: left;">実装: <code>lib/chapter05/growth.py</code>・<code>lib/chapter05/ppm.py</code>／テスト: <code>test/chapter05/</code>（自分で書くときは <code>practice/chapter05/</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">前提</td>
+<td style="text-align: left;">第 3 章（列挙型、辞書）、第 4 章（判定の順）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">用語とコードの対応<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">企業経営理論の言葉</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: left;">コードの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">成長ベクトル</td>
+<td style="text-align: left;">市場と製品の組み合わせで決まる、成長の方向</td>
+<td style="text-align: left;"><code>GrowthVector</code>、<code>classify_growth</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">市場成長率</td>
+<td style="text-align: left;">事業が属する市場の、1 年当たりの伸び（%）</td>
+<td style="text-align: left;"><code>market_growth</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">相対的市場シェア</td>
+<td style="text-align: left;">自社のシェア ÷ 自社を除いた最大の競合のシェア</td>
+<td style="text-align: left;"><code>relative_market_share</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">PPM のセル</td>
+<td style="text-align: left;">花形・金のなる木・問題児・負け犬</td>
+<td style="text-align: left;"><code>PpmCell</code>、<code>classify_ppm</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">市場の出来事</td>
+<td style="text-align: left;">セルを移すきっかけ（シェアの上下、成長の鈍化）</td>
+<td style="text-align: left;"><code>MarketEvent</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">セルの移り変わり</td>
+<td style="text-align: left;">出来事による、セルからセルへの移動</td>
+<td style="text-align: left;"><code>PPM_TRANSITIONS</code>、<code>next_cell</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="52">5.2 予想する<a class="headerlink" href="#52" title="Permanent link">&para;</a></h2>
+<p>架空商事は、4 つの事業を持っています（数値は架空のものです）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">事業</th>
+<th style="text-align: right;">市場成長率（%）</th>
+<th style="text-align: right;">相対的市場シェア</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">業務用厨房機器</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">家庭用調理家電</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">献立サービス</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">部品の受託加工</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>家庭用調理家電（既存の製品）を、これまで売っていなかった飲食店に売り込みます。成長ベクトルのどれですか。献立サービス（新しい製品）を、今の顧客（家庭）に売るのはどれですか</li>
+<li>献立サービスの市場シェアは 8%、最大の競合は 20% です。相対的市場シェアはいくつですか</li>
+<li>4 つの事業は、PPM のどのセルに入りますか（市場成長率は 10% 以上、相対的市場シェアは 1 以上を「高い」とします）</li>
+<li><strong>図を描く</strong>: PPM の 4 つのセルを状態とし、「シェアが上がる」「シェアが下がる」「市場の成長が鈍る」の 3 つの出来事でセルがどう移るかを、状態機械図に描いてください。新しい事業は、問題児から始まるとします。起こらない移り変わりには、矢印を描きません</li>
+</ol>
+<p>状態機械図の枠の例です。角の丸い四角が状態、矢印が遷移、矢印の横が出来事です。</p>
+<!-- diagram: manual -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJTVEFURSIgc3R5bGU9IndpZHRoOjUzNHB4O2hlaWdodDozMDlweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTM0cHgiIGhlaWdodD0iMzA5cHgiIHZpZXdCb3g9IjAgMCA1MzQgMzA5IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJBIiBpZD0iZW50MDAwMSIgZGF0YS1zb3VyY2UtbGluZT0iMSI+PHJlY3QgeD0iMzA3IiB5PSIyNDUiIHdpZHRoPSI4My40MyIgaGVpZ2h0PSI1MCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iMzA3IiB5MT0iMjcxLjI5NyIgeDI9IjM5MC40MyIgeTI9IjI3MS4yOTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjMxNyIgeT0iMjYyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNjMuNDMiPj/jgIzoirHlvaLjgI08L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IkIiIGlkPSJlbnQwMDAyIiBkYXRhLXNvdXJjZS1saW5lPSIyIj48cmVjdCB4PSIzOTQiIHk9IjciIHdpZHRoPSIxMjUuNDMiIGhlaWdodD0iNTAiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjM5NCIgeTE9IjMzLjI5NyIgeDI9IjUxOS40MyIgeTI9IjMzLjI5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iNDA0IiB5PSIyNC45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEwNS40MyI+P+OAjOmHkeOBruOBquOCi+acqOOAjTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iQyIgaWQ9ImVudDAwMDMiIGRhdGEtc291cmNlLWxpbmU9IjMiPjxyZWN0IHg9IjMwMCIgeT0iMTE4IiB3aWR0aD0iOTcuNDMiIGhlaWdodD0iNTAiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjMwMCIgeTE9IjE0NC4yOTciIHgyPSIzOTcuNDMiIHkyPSIxNDQuMjk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIzMTAiIHk9IjEzNS45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijc3LjQzIj4/44CM5ZWP6aGM5YWQ44CNPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJEIiBpZD0iZW50MDAwNCIgZGF0YS1zb3VyY2UtbGluZT0iNCI+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9Ijk3LjQzIiBoZWlnaHQ9IjUwIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjxsaW5lIHgxPSI3IiB5MT0iMzMuMjk3IiB4Mj0iMTA0LjQzIiB5Mj0iMzMuMjk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIxNyIgeT0iMjQuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI3Ny40MyI+P+OAjOiyoOOBkeeKrOOAjTwvdGV4dD48L2c+PGcgY2xhc3M9InN0YXJ0X2VudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iLnN0YXJ0LiIgaWQ9ImVudDAwMDUiIGRhdGEtc291cmNlLWxpbmU9IjUiPjxlbGxpcHNlIGN4PSIzNDguNzIiIGN5PSIzMiIgcng9IjEwIiByeT0iMTAiIGZpbGw9IiMyMjIiIHN0eWxlPSJzdHJva2U6IzIyMjtzdHJva2Utd2lkdGg6MTsiLz48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iR01OOCIgaWQ9ImVudDAwMDkiIGRhdGEtc291cmNlLWxpbmU9IjgiPjxwYXRoIGQ9Ik0xMzkuNzIsMTEuODcgTDEzOS43MiwyOCBMMTA0LjY3LDMyIEwxMzkuNzIsMzYgTDEzOS43Miw1Mi4xMzYgQTAsMCAwIDAgMCAxMzkuNzIsNTIuMTM2IEwzMDMuNzIsNTIuMTM2IEEwLDAgMCAwIDAgMzAzLjcyLDUyLjEzNiBMMzAzLjcyLDIxLjg3IEwyOTMuNzIsMTEuODcgTDEzOS43MiwxMS44NyBBMCwwIDAgMCAwIDEzOS43MiwxMS44NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiBmaWxsPSIjRkVGRkREIi8+PHBhdGggZD0iTTI5My43MiwxMS44NyBMMjkzLjcyLDIxLjg3IEwzMDMuNzIsMjEuODcgTDI5My43MiwxMS44NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiBmaWxsPSIjRkVGRkREIi8+PHRleHQgeD0iMTQ1LjcyIiB5PSIyOC45MzciIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjkxIj7pu5LkuLjjga/lp4vjgb7jgorjgII8L3RleHQ+PHRleHQgeD0iMTQ1LjcyIiB5PSI0NC4wNyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMTQzIj7nn6LljbDjga7mqKrjgavlh7rmnaXkuovjgpLmm7jjgY88L3RleHQ+PC9nPjwhLS1saW5rICpzdGFydCogdG8gQy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA1IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rNiIgZGF0YS1zb3VyY2UtbGluZT0iNSIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0zNDguNzIsNDIuMjkgQzM0OC43Miw1OC44NyAzNDguNzIsODkuMDMgMzQ4LjcyLDExMi44NSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IipzdGFydCotdG8tQyIvPjxwb2x5Z29uIHBvaW50cz0iMzQ4LjcyLDExNy44NSwzNTIuNzIsMTA4Ljg1LDM0OC43MiwxMTIuODUsMzQ0LjcyLDEwOC44NSwzNDguNzIsMTE3Ljg1IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayBDIHRvIEEtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwMSIgaWQ9ImxuazciIGRhdGEtc291cmNlLWxpbmU9IjYiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMzQ4LjcyLDE2OC40IEMzNDguNzIsMTkwLjQyIDM0OC43MiwyMTcuNjYgMzQ4LjcyLDIzOS42NiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IkMtdG8tQSIvPjxwb2x5Z29uIHBvaW50cz0iMzQ4LjcyLDI0NC42NiwzNTIuNzIsMjM1LjY2LDM0OC43MiwyMzkuNjYsMzQ0LjcyLDIzNS42NiwzNDguNzIsMjQ0LjY2IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjM0OS43MiIgeT0iMjExLjA2NyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyI+PzwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgQW92OUI0YkxLQjlfdEQzcGVjbFpxeHNCN1pWcUFZYWE1WWl1U1hLWmY1d3NKdHBTa0V2bnV3aDdKVHRGdmdvMGdONTJMbERxUWxfQlhKckZNb1YwUDlzSFBMemlNbDJ1U1VCcGhaS21NSFVrUUFyTzFMclRFdzB3UHAzamc2MmJPQy1MYm1fS0tmSVBkYjZZYTl5NkxGTG96d0dkRXRPeVJicF9UN2R0dXlQelp2a3c3WlNxU0pzVmwtWGZ4bVFXY3Z3ak1GTXVTVk5KemJ0RnZZdnppZ2x4U1RFYVB4RTFnbGt2S2xESTU0MWMwRzAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<h2 id="53-ppm">5.3 成長ベクトルと PPM の考え方<a class="headerlink" href="#53-ppm" title="Permanent link">&para;</a></h2>
+<h3 id="_2">成長ベクトル<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>アンゾフの <strong>成長ベクトル</strong> は、企業が成長する方向を、市場と製品の 2 軸で 4 つに分けます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">既存の製品</th>
+<th style="text-align: left;">新しい製品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">既存の市場</td>
+<td style="text-align: left;">市場浸透（今の顧客に、もっと売る）</td>
+<td style="text-align: left;">製品開発（今の顧客に、新しい製品を売る）</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しい市場</td>
+<td style="text-align: left;">市場開拓（新しい顧客に、今の製品を売る）</td>
+<td style="text-align: left;">多角化（新しい顧客に、新しい製品を売る）</td>
+</tr>
+</tbody>
+</table>
+<p>多角化は、市場も製品も新しいので、もっともリスクが高い方向です。多角化の中身（関連型と非関連型）は、第 6 章で扱います。</p>
+<h3 id="ppm">PPM<a class="headerlink" href="#ppm" title="Permanent link">&para;</a></h3>
+<p><strong>PPM</strong> は、複数の事業を持つ企業が、どの事業にお金を投じ、どの事業からお金を得るかを決めるための枠組みです。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">相対的市場シェアが高い</th>
+<th style="text-align: left;">相対的市場シェアが低い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">市場成長率が高い</td>
+<td style="text-align: left;">花形（Star）</td>
+<td style="text-align: left;">問題児（Question Mark）</td>
+</tr>
+<tr>
+<td style="text-align: left;">市場成長率が低い</td>
+<td style="text-align: left;">金のなる木（Cash Cow）</td>
+<td style="text-align: left;">負け犬（Dog）</td>
+</tr>
+</tbody>
+</table>
+<p>2 つの軸には、次の考えがあります。</p>
+<ul>
+<li><strong>市場成長率</strong> が高い市場では、設備や販売に多くのお金が要る（資金の流出が大きい）</li>
+<li><strong>相対的市場シェア</strong> が高い事業は、経験曲線（第 6 章）によって、コストが低く、多くのお金を生む（資金の流入が大きい）</li>
+</ul>
+<p>そこで、金のなる木で得たお金を、問題児に投じてシェアを上げ、花形に育てる、というお金の流れを考えます。負け犬は、撤退も含めて見直します。</p>
+<p><strong>相対的市場シェア</strong> は、自社のシェアを、自社を除いた最大の競合のシェアで割った値です。1 以上なら、自社がその市場の首位です。どこからを「高い」とするか（市場成長率の基準）は、資料や業界によって違うので、この記事では市場成長率 10% 以上、相対的市場シェア 1 以上を「高い」とし、基準ちょうどは高い側に入れます。これは <strong>この記事の定義</strong> で、関数の引数で変えられるようにします。</p>
+<h3 id="_3">セルの移り変わり<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>事業のセルは、時間とともに移ります。市場が成熟すると成長率が下がり、花形は金のなる木に、問題児は負け犬に移ります。シェアを上げれば、問題児は花形に、負け犬は金のなる木に移ります。シェアを失えば、逆向きに移ります。</p>
+<p>市場の成長率は、いったん下がると、また上がることは少ないとして、この章では「成長が鈍る」の向きだけを扱います。どの出来事でどのセルに移るかを、予想の問い 4 で考えてください。</p>
+<h3 id="ppm_1">PPM の前提と限界<a class="headerlink" href="#ppm_1" title="Permanent link">&para;</a></h3>
+<p>PPM は、「シェアが高ければお金を生む」「成長率が高ければお金が要る」という前提に立ちます。そのため、事業どうしの相乗効果（第 6 章）や、成長率の低い市場での差別化の成功を見落としやすい、という問題があります。この問題を補うため、市場の魅力度と自社の強さを、いくつもの要因の点数で評価する <strong>ビジネススクリーン</strong> という枠組みもあります。この章では、PPM だけを実装します。</p>
+<h2 id="54">5.4 ドメインモデル<a class="headerlink" href="#54" title="Permanent link">&para;</a></h2>
+<h3 id="match">match 文<a class="headerlink" href="#match" title="Permanent link">&para;</a></h3>
+<p><strong><code>match</code> 文</strong> は、値の形に応じて処理を分けます。2 つの値を <code>( , )</code> で組にして、表の形で書けます。</p>
+<div class="highlight"><pre><span></span><code><span class="n">light</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"赤"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="k">match</span> <span class="n">light</span><span class="p">:</span>
+    <span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s2">"青"</span><span class="p">,</span> <span class="k">_</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"進む"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">(</span><span class="s2">"赤"</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"右折だけ進む"</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"止まる"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>止まる
+</code></pre></div>
+<ul>
+<li><code>case (A, B):</code> は、組の 1 つ目が A、2 つ目が B のとき、です。上から順に調べ、最初に当てはまった <code>case</code> だけを実行します</li>
+<li><code>_</code> は、「何でもよい」です。最後の <code>case _:</code> は、それまでのどれにも当てはまらなかったときです</li>
+</ul>
+<h3 id="red">Red: 成長ベクトルのテストを書く<a class="headerlink" href="#red" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter05/</code> を作り、<code>practice/chapter05/test_growth.py</code> に次の内容を書きます。</p>
+<!-- replay: set practice/chapter05/test_growth.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter05.growth</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrowthVector</span><span class="p">,</span> <span class="n">classify_growth</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_既存の市場に既存の製品なら市場浸透</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">classify_growth</span><span class="p">(</span><span class="n">new_market</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">new_product</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">vector</span> <span class="ow">is</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">MARKET_PENETRATION</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_新しい市場に既存の製品なら市場開拓</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">classify_growth</span><span class="p">(</span><span class="n">new_market</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">new_product</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">vector</span> <span class="ow">is</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">MARKET_DEVELOPMENT</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_既存の市場に新しい製品なら製品開発</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">classify_growth</span><span class="p">(</span><span class="n">new_market</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">new_product</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">vector</span> <span class="ow">is</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">PRODUCT_DEVELOPMENT</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_新しい市場に新しい製品なら多角化</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">classify_growth</span><span class="p">(</span><span class="n">new_market</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">new_product</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">vector</span> <span class="ow">is</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">DIVERSIFICATION</span>
+</code></pre></div>
+<p>4 つのセルを、1 つずつテストにします。2 軸の分類では、<strong>すべてのセル</strong> をテストに入れます。</p>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter05.growth'
+</code></pre></div>
+<h3 id="green-2-match">Green: 2 軸を match で分ける<a class="headerlink" href="#green-2-match" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter05/growth.py</code> を作ります。</p>
+<!-- replay: set practice/chapter05/growth.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrowthVector</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""成長ベクトル"""</span>
+
+    <span class="n">MARKET_PENETRATION</span> <span class="o">=</span> <span class="s2">"市場浸透"</span>
+    <span class="n">MARKET_DEVELOPMENT</span> <span class="o">=</span> <span class="s2">"市場開拓"</span>
+    <span class="n">PRODUCT_DEVELOPMENT</span> <span class="o">=</span> <span class="s2">"製品開発"</span>
+    <span class="n">DIVERSIFICATION</span> <span class="o">=</span> <span class="s2">"多角化"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">classify_growth</span><span class="p">(</span><span class="n">new_market</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">new_product</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GrowthVector</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""市場と製品が、それぞれ既存か新規かで、成長ベクトルを決める。"""</span>
+    <span class="k">match</span> <span class="p">(</span><span class="n">new_market</span><span class="p">,</span> <span class="n">new_product</span><span class="p">):</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">MARKET_PENETRATION</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">MARKET_DEVELOPMENT</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">PRODUCT_DEVELOPMENT</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">GrowthVector</span><span class="o">.</span><span class="n">DIVERSIFICATION</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>4 passed
+</code></pre></div>
+<p><code>match</code> の 4 つの <code>case</code> が、5.3 の表の 4 つのセルに対応します。最後を <code>case (True, True):</code> ではなく <code>case _:</code> にしたのは、Python の型の検査に「どの組でも、必ずどれかを返す」と分かるようにするためです。</p>
+<h3 id="_4">相対的市場シェア<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>PPM に進みます。まず、相対的市場シェアです。割り算なので、割り切れない値と、割る数が 0 の場合を、最初からテストに入れます。<code>practice/chapter05/test_ppm.py</code> を作ります。</p>
+<!-- replay: set practice/chapter05/test_ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter05.ppm</span><span class="w"> </span><span class="kn">import</span> <span class="n">relative_market_share</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_相対的市場シェアは自社のシェアを最大の競合のシェアで割った値</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">relative_market_share</span><span class="p">(</span><span class="n">own_share</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">largest_rival_share</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1.5</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_割り切れない相対的市場シェアは小数になる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">relative_market_share</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_シェアを割合で渡しても求められる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">relative_market_share</span><span class="p">(</span><span class="n">own_share</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">largest_rival_share</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.4</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_競合のシェアが0より大きくなければ相対的市場シェアは求められない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"競合のシェアが 0 より大きく"</span><span class="p">):</span>
+        <span class="n">relative_market_share</span><span class="p">(</span><span class="n">own_share</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">largest_rival_share</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre></div>
+<p>3 つ目のテストは、シェアを % ではなく割合（0.2 = 20%）で渡す場合です。競合のシェアが 1 より小さくても、求められることを確かめます。</p>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter05.ppm'
+</code></pre></div>
+<p><code>practice/chapter05/ppm.py</code> を作ります。セルの列挙型も、ここで作っておきます。</p>
+<!-- replay: set practice/chapter05/ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PpmCell</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""PPM のセル"""</span>
+
+    <span class="n">STAR</span> <span class="o">=</span> <span class="s2">"花形"</span>
+    <span class="n">CASH_COW</span> <span class="o">=</span> <span class="s2">"金のなる木"</span>
+    <span class="n">QUESTION_MARK</span> <span class="o">=</span> <span class="s2">"問題児"</span>
+    <span class="n">DOG</span> <span class="o">=</span> <span class="s2">"負け犬"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">relative_market_share</span><span class="p">(</span><span class="n">own_share</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">largest_rival_share</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""相対的市場シェア = 自社のシェア ÷ 自社を除いた最大の競合のシェア"""</span>
+    <span class="k">if</span> <span class="n">largest_rival_share</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"競合のシェアが 0 より大きくなければ、求められない"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">own_share</span> <span class="o">/</span> <span class="n">largest_rival_share</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>8 passed
+</code></pre></div>
+<p>件数には、成長ベクトルの 4 件も入っています。<code>uv run pytest practice/chapter05</code> は、ディレクトリの中のテストを、すべて実行するからです。</p>
+<h3 id="ppm_2">PPM のセルに分ける<a class="headerlink" href="#ppm_2" title="Permanent link">&para;</a></h3>
+<p>テストを先に書きます。4 つのセルと、基準ちょうどの値、基準を変えた場合です。<code>import</code> の行を書き換えます。</p>
+<!-- replay: imports practice/chapter05/test_ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter05.ppm</span><span class="w"> </span><span class="kn">import</span> <span class="n">PpmCell</span><span class="p">,</span> <span class="n">classify_ppm</span><span class="p">,</span> <span class="n">relative_market_share</span>
+</code></pre></div>
+<!-- replay: add practice/chapter05/test_ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_成長率が高くシェアも高ければ花形</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">market_growth</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">relative_share</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_成長率が低くシェアが高ければ金のなる木</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">market_growth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">relative_share</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">CASH_COW</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_成長率が高くシェアが低ければ問題児</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">market_growth</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">relative_share</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">QUESTION_MARK</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_成長率が低くシェアも低ければ負け犬</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">market_growth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">relative_share</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">DOG</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_基準ちょうどの値は高い側に入れる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">market_growth</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">relative_share</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span>
+    <span class="k">assert</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">market_growth</span><span class="o">=</span><span class="mf">9.9</span><span class="p">,</span> <span class="n">relative_share</span><span class="o">=</span><span class="mf">0.99</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">DOG</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_基準の値は引数で変えられる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">market_growth</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">relative_share</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">growth_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">cell</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'classify_ppm'
+</code></pre></div>
+<p>実装の末尾に足します。</p>
+<!-- replay: add practice/chapter05/ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_ppm</span><span class="p">(</span>
+    <span class="n">market_growth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">relative_share</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">growth_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">share_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PpmCell</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""市場成長率（%）と相対的市場シェアで、セルを決める。基準ちょうどは高い側。"""</span>
+    <span class="n">high_growth</span> <span class="o">=</span> <span class="n">market_growth</span> <span class="o">&gt;=</span> <span class="n">growth_threshold</span>
+    <span class="n">high_share</span> <span class="o">=</span> <span class="n">relative_share</span> <span class="o">&gt;=</span> <span class="n">share_threshold</span>
+    <span class="k">match</span> <span class="p">(</span><span class="n">high_growth</span><span class="p">,</span> <span class="n">high_share</span><span class="p">):</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">CASH_COW</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">QUESTION_MARK</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">DOG</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>14 passed
+</code></pre></div>
+<ul>
+<li><code>growth_threshold: float = 10.0</code> の <code>= 10.0</code> は、引数の <strong>既定値</strong> です。呼ぶときに渡さなければ 10.0 を使います。業界によって基準を変えたいときだけ、<code>growth_threshold=5</code> のように渡します</li>
+<li>数値を、まず「高いか低いか」の 2 つの <code>bool</code> にしてから、<code>match</code> で 4 つに分けます。成長ベクトルと同じ形になりました。2 軸の分類は、<strong>軸ごとに 2 値にしてから、組で分ける</strong> と、どの枠組みでも同じ書き方になります</li>
+<li><code>&gt;=</code> は「以上」です。基準ちょうどを高い側に入れる、という定義が、この 1 文字に表れます。テストの <code>10</code> と <code>1.0</code> が、それを確かめます</li>
+</ul>
+<h3 id="_5">セルの移り変わりを表にする<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>最後に、セルの移り変わりです。移り変わりは、<strong>状態</strong>（セル）と <strong>出来事</strong>（市場の出来事）と <strong>次の状態</strong> の組で表せます。これを、辞書の中に辞書を入れた <strong>遷移の表</strong> にします。</p>
+<p>テストを先に書きます。<code>import</code> の行を書き換えます。</p>
+<!-- replay: imports practice/chapter05/test_ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter05.ppm</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MarketEvent</span><span class="p">,</span>
+    <span class="n">PpmCell</span><span class="p">,</span>
+    <span class="n">classify_ppm</span><span class="p">,</span>
+    <span class="n">next_cell</span><span class="p">,</span>
+    <span class="n">relative_market_share</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<!-- replay: add practice/chapter05/test_ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_問題児はシェアが上がると花形になる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">next_cell</span><span class="p">(</span><span class="n">PpmCell</span><span class="o">.</span><span class="n">QUESTION_MARK</span><span class="p">,</span> <span class="n">MarketEvent</span><span class="o">.</span><span class="n">SHARE_UP</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_花形は市場の成長が鈍ると金のなる木になる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">next_cell</span><span class="p">(</span><span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span><span class="p">,</span> <span class="n">MarketEvent</span><span class="o">.</span><span class="n">GROWTH_SLOWS</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">cell</span> <span class="ow">is</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">CASH_COW</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_表にない移り変わりは起こらない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"金のなる木 に 市場の成長が鈍る"</span><span class="p">):</span>
+        <span class="n">next_cell</span><span class="p">(</span><span class="n">PpmCell</span><span class="o">.</span><span class="n">CASH_COW</span><span class="p">,</span> <span class="n">MarketEvent</span><span class="o">.</span><span class="n">GROWTH_SLOWS</span><span class="p">)</span>
+</code></pre></div>
+<p>3 つ目は、起こらない移り変わりのテストです。金のなる木は、すでに成長率が低いので、「成長が鈍る」で移る先がありません。</p>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'MarketEvent'
+</code></pre></div>
+<p>実装の末尾に足します。</p>
+<!-- replay: add practice/chapter05/ppm.py -->
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MarketEvent</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""市場の出来事"""</span>
+
+    <span class="n">SHARE_UP</span> <span class="o">=</span> <span class="s2">"シェアが上がる"</span>
+    <span class="n">SHARE_DOWN</span> <span class="o">=</span> <span class="s2">"シェアが下がる"</span>
+    <span class="n">GROWTH_SLOWS</span> <span class="o">=</span> <span class="s2">"市場の成長が鈍る"</span>
+
+
+<span class="c1"># 遷移の表: 今のセル -&gt; 出来事 -&gt; 次のセル</span>
+<span class="n">PPM_TRANSITIONS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">PpmCell</span><span class="o">.</span><span class="n">QUESTION_MARK</span><span class="p">:</span> <span class="p">{</span>
+        <span class="n">MarketEvent</span><span class="o">.</span><span class="n">SHARE_UP</span><span class="p">:</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span><span class="p">,</span>
+        <span class="n">MarketEvent</span><span class="o">.</span><span class="n">GROWTH_SLOWS</span><span class="p">:</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">DOG</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">PpmCell</span><span class="o">.</span><span class="n">STAR</span><span class="p">:</span> <span class="p">{</span>
+        <span class="n">MarketEvent</span><span class="o">.</span><span class="n">GROWTH_SLOWS</span><span class="p">:</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">CASH_COW</span><span class="p">,</span>
+        <span class="n">MarketEvent</span><span class="o">.</span><span class="n">SHARE_DOWN</span><span class="p">:</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">QUESTION_MARK</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">PpmCell</span><span class="o">.</span><span class="n">CASH_COW</span><span class="p">:</span> <span class="p">{</span><span class="n">MarketEvent</span><span class="o">.</span><span class="n">SHARE_DOWN</span><span class="p">:</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">DOG</span><span class="p">},</span>
+    <span class="n">PpmCell</span><span class="o">.</span><span class="n">DOG</span><span class="p">:</span> <span class="p">{</span><span class="n">MarketEvent</span><span class="o">.</span><span class="n">SHARE_UP</span><span class="p">:</span> <span class="n">PpmCell</span><span class="o">.</span><span class="n">CASH_COW</span><span class="p">},</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">next_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">:</span> <span class="n">PpmCell</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">MarketEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PpmCell</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""遷移の表で、出来事の後のセルを返す。表にない組み合わせは ValueError。"""</span>
+    <span class="n">transitions</span> <span class="o">=</span> <span class="n">PPM_TRANSITIONS</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">event</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">transitions</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cell</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> に </span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> の移り変わりはない"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">transitions</span><span class="p">[</span><span class="n">event</span><span class="p">]</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>17 passed
+</code></pre></div>
+<ul>
+<li><code>PPM_TRANSITIONS[cell]</code> は、今のセルから出る遷移の辞書（出来事 → 次のセル）です</li>
+<li><code>event not in transitions</code> は、「その出来事のキーが、辞書にない」です。起こらない移り変わりを、エラーにします</li>
+<li>移り変わりの規則を <code>if</code> で書かず、<strong>表（データ）</strong> にしました。第 3 章のクロス SWOT と同じ考え方です。表なので、そのまま状態機械図を生成できます（次の節）</li>
+</ul>
+<h3 id="refactor">Refactor: 完成した実装<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
+<p>完成形 <code>lib/chapter05/growth.py</code>・<code>lib/chapter05/ppm.py</code> と見比べてください。章全体のテストは次のとおりです。</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter05
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>17 passed
+</code></pre></div>
+<h3 id="_6">予想の答え合わせ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>遷移の表 <code>PPM_TRANSITIONS</code> から <strong>生成した</strong> 状態機械図です。手で描いた図と見比べてください。</p>
+<!-- diagram: ch05-ppm-transitions -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJTVEFURSIgc3R5bGU9IndpZHRoOjUxOXB4O2hlaWdodDozNjJweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTE5cHgiIGhlaWdodD0iMzYycHgiIHZpZXdCb3g9IjAgMCA1MTkgMzYyIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjEzNS42OTIiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjQwLjgxNiIgZm9udC13ZWlnaHQ9IjcwMCI+UFBNIOOBruOCu+ODq+OBruenu+OCiuWkieOCj+OCiu+8iOesrCA1IOeroO+8iTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iU1RBUiIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjIiPjxyZWN0IHg9IjE4OS44MyIgeT0iNDQuMjk3IiB3aWR0aD0iMTEyLjc0MyIgaGVpZ2h0PSI1MCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iMTg5LjgzIiB5MT0iNzAuNTk0IiB4Mj0iMzAyLjU3MyIgeTI9IjcwLjU5NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMTk5LjgzIiB5PSI2Mi4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjkyLjc0MyI+U1RBUuOAjOiKseW9ouOAjTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iQ0FTSF9DT1ciIGlkPSJlbnQwMDAyIiBkYXRhLXNvdXJjZS1saW5lPSIzIj48cmVjdCB4PSI3IiB5PSIxNzEuMjk3IiB3aWR0aD0iMTk4LjQwNCIgaGVpZ2h0PSI1MCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iNyIgeTE9IjE5Ny41OTQiIHgyPSIyMDUuNDA0IiB5Mj0iMTk3LjU5NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMTciIHk9IjE4OS4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE3OC40MDQiPkNBU0hfQ09X44CM6YeR44Gu44Gq44KL5pyo44CNPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJRVUVTVElPTl9NQVJLIiBpZD0iZW50MDAwMyIgZGF0YS1zb3VyY2UtbGluZT0iNCI+PHJlY3QgeD0iMjcxLjgzIiB5PSIxNzEuMjk3IiB3aWR0aD0iMjEwLjczNiIgaGVpZ2h0PSI1MCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iMjcxLjgzIiB5MT0iMTk3LjU5NCIgeDI9IjQ4Mi41NjYiIHkyPSIxOTcuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIyODEuODMiIHk9IjE4OS4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE5MC43MzYiPlFVRVNUSU9OX01BUkvjgIzllY/poYzlhZDjgI08L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IkRPRyIgaWQ9ImVudDAwMDQiIGRhdGEtc291cmNlLWxpbmU9IjUiPjxyZWN0IHg9IjE3Ny44OCIgeT0iMjk4LjI5NyIgd2lkdGg9IjEyMi42NDgiIGhlaWdodD0iNTAiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjE3Ny44OCIgeTE9IjMyNC41OTQiIHgyPSIzMDAuNTI4IiB5Mj0iMzI0LjU5NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMTg3Ljg4IiB5PSIzMTYuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMDIuNjQ4Ij5ET0fjgIzosqDjgZHniqzjgI08L3RleHQ+PC9nPjxnIGNsYXNzPSJzdGFydF9lbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Ii5zdGFydC4iIGlkPSJlbnQwMDA1IiBkYXRhLXNvdXJjZS1saW5lPSI2Ij48ZWxsaXBzZSBjeD0iNDk1LjIiIGN5PSI2OS4yOTciIHJ4PSIxMCIgcnk9IjEwIiBmaWxsPSIjMjIyIiBzdHlsZT0ic3Ryb2tlOiMyMjI7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjwhLS1saW5rICpzdGFydCogdG8gUVVFU1RJT05fTUFSSy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA1IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rNiIgZGF0YS1zb3VyY2UtbGluZT0iNiIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik00OTQuNSw3OS42MDcgQzQ5Mi45Niw5NC4yMjcgNDg4LjEyLDEyMi44MjcgNDczLjIsMTQxLjI5NyBDNDYzLjQ3LDE1My4zNDcgNDU0LjYwNiwxNjAuNjY5IDQ0MS4xMzYsMTY4LjQ3OSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IipzdGFydCotdG8tUVVFU1RJT05fTUFSSyIvPjxwb2x5Z29uIHBvaW50cz0iNDM2LjgxLDE3MC45ODcsNDQ2LjYwMiwxNjkuOTMzLDQ0MS4xMzYsMTY4LjQ3OSw0NDIuNTksMTYzLjAxMiw0MzYuODEsMTcwLjk4NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgUVVFU1RJT05fTUFSSyB0byBTVEFSLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDMiIGRhdGEtZW50aXR5LTI9ImVudDAwMDEiIGlkPSJsbms3IiBkYXRhLXNvdXJjZS1saW5lPSI3IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTM2OC42NSwxNzEuMTE3IEMzNjIuNDksMTU2LjI3NyAzNTMsMTM3LjYzNyAzNDAuMiwxMjQuMjk3IEMzMjguOTksMTEyLjYxNyAzMTkuMDQ4LDEwNS4xODMgMzA1LjAxOCw5Ny4xNDMiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJRVUVTVElPTl9NQVJLLXRvLVNUQVIiLz48cG9seWdvbiBwb2ludHM9IjMwMC42OCw5NC42NTcsMzA2LjUsMTAyLjYwMiwzMDUuMDE4LDk3LjE0MywzMTAuNDc4LDk1LjY2MSwzMDAuNjgsOTQuNjU3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjM1My4zMSIgeT0iMTM3LjM2NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iOTEiPuOCt+OCp+OCouOBjOS4iuOBjOOCizwvdGV4dD48L2c+PCEtLWxpbmsgU1RBUiB0byBRVUVTVElPTl9NQVJLLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDMiIGlkPSJsbmsxMCIgZGF0YS1zb3VyY2UtbGluZT0iMTAiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMjM2LjM4LDk0LjYyNyBDMjMyLjEzLDEwOS4zMzcgMjI5Ljk4LDEyNy43OTcgMjM5LjIsMTQxLjI5NyBDMjQ3Ljc2LDE1My44MzcgMjU1LjMyOSwxNjEuMDI5IDI2OC42NDksMTY4LjQyOSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IlNUQVItdG8tUVVFU1RJT05fTUFSSyIvPjxwb2x5Z29uIHBvaW50cz0iMjczLjAyLDE3MC44NTcsMjY3LjA5NSwxNjIuOTg5LDI2OC42NDksMTY4LjQyOSwyNjMuMjEsMTY5Ljk4MywyNzMuMDIsMTcwLjg1NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIyNDAuMiIgeT0iMTM3LjM2NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iOTEiPuOCt+OCp+OCouOBjOS4i+OBjOOCizwvdGV4dD48L2c+PCEtLWxpbmsgUVVFU1RJT05fTUFSSyB0byBET0ctLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazgiIGRhdGEtc291cmNlLWxpbmU9IjgiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMzU3LjMxLDIyMS43OTcgQzM0NS4yMywyMzYuMDQ3IDMyOS4xLDI1My45NTcgMzEzLjIsMjY4LjI5NyBDMzAxLjYzLDI3OC43MzcgMjkyLjEzOCwyODYuMTkgMjc5LjgwOCwyOTUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJRVUVTVElPTl9NQVJLLXRvLURPRyIvPjxwb2x5Z29uIHBvaW50cz0iMjc1Ljc0LDI5Ny45MDcsMjg1LjM4OCwyOTUuOTI5LDI3OS44MDgsMjk1LDI4MC43MzcsMjg5LjQyLDI3NS43NCwyOTcuOTA3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjMzMS4xMyIgeT0iMjY0LjM2NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMTA0Ij7luILloLTjga7miJDplbfjgYzpiI3jgos8L3RleHQ+PC9nPjwhLS1saW5rIFNUQVIgdG8gQ0FTSF9DT1ctLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazkiIGRhdGEtc291cmNlLWxpbmU9IjkiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMTg5LjM4LDgxLjYxNyBDMTY0LjI3LDg5LjQ3NyAxMzYuNTcsMTAyLjU5NyAxMTkuMiwxMjQuMjk3IEMxMDguNzksMTM3LjMwNyAxMDUuODg0LDE1MC45NzEgMTA1LjMwNCwxNjUuODkxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iU1RBUi10by1DQVNIX0NPVyIvPjxwb2x5Z29uIHBvaW50cz0iMTA1LjExLDE3MC44ODcsMTA5LjQ1NywxNjIuMDQ5LDEwNS4zMDQsMTY1Ljg5MSwxMDEuNDYzLDE2MS43MzgsMTA1LjExLDE3MC44ODciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMTIwLjIiIHk9IjEzNy4zNjQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjEwNCI+5biC5aC044Gu5oiQ6ZW344GM6YiN44KLPC90ZXh0PjwvZz48IS0tbGluayBDQVNIX0NPVyB0byBET0ctLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMiIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazExIiBkYXRhLXNvdXJjZS1saW5lPSIxMSIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik05OC4zMywyMjEuNjQ3IEM5NS4xNCwyMzYuMzY3IDk0LjA1LDI1NC44MjcgMTAzLjIsMjY4LjI5NyBDMTE5Ljk3LDI5Mi45OTcgMTQ1LjE1NSwzMDUuMTIzIDE3Mi43NDUsMzEyLjM5MyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IkNBU0hfQ09XLXRvLURPRyIvPjxwb2x5Z29uIHBvaW50cz0iMTc3LjU4LDMxMy42NjcsMTY5Ljg5NiwzMDcuNTA2LDE3Mi43NDUsMzEyLjM5MywxNjcuODU4LDMxNS4yNDIsMTc3LjU4LDMxMy42NjciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMTA0LjIiIHk9IjI2NC4zNjQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjkxIj7jgrfjgqfjgqLjgYzkuIvjgYzjgos8L3RleHQ+PC9nPjwhLS1saW5rIERPRyB0byBDQVNIX0NPVy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA0IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rMTIiIGRhdGEtc291cmNlLWxpbmU9IjEyIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTIyOS45MiwyOTguMTI3IEMyMjMuMzIsMjgzLjI4NyAyMTMuMywyNjQuNjQ3IDIwMC4yLDI1MS4yOTcgQzE4OC43NCwyMzkuNjA3IDE3OC41NTUsMjMyLjEwMSAxNjQuMzY1LDIyNC4wMjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJET0ctdG8tQ0FTSF9DT1ciLz48cG9seWdvbiBwb2ludHM9IjE2MC4wMiwyMjEuNTQ3LDE2NS44NjIsMjI5LjQ3NiwxNjQuMzY1LDIyNC4wMjEsMTY5LjgyLDIyMi41MjQsMTYwLjAyLDIyMS41NDciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMjEzLjY5IiB5PSIyNjQuMzY0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI5MSI+44K344Kn44Ki44GM5LiK44GM44KLPC90ZXh0PjwvZz48P3BsYW50dW1sLXNyYyBBeWFpb0tiTDIwWm1MTlpTa0V2bnEteDdwUWsxWkVWQlRwemt3ZGd3ZkZEbktwLUd5TnZGbl9DclFuSEM1UHdsTmwxLUpvVE5TS2JZSVFnMktkMjhPejNaWGZ1Tk5Ia1Z4YnRxa0E1TklJNm5NMDRhMjVGV3gxWmk0VV9pN212S3pCOXo4aVkybmJNRmN4Z1ZwTGExS21ySjBUQ0g2RWVRN0VCZnhuVmx3blphM1RKc1Q2aF9vdUt6SnJpZG0zSVdBODNmU2w1dDF4YlpxdUI3WkhFVlR3czFnR0tBU3FMaG5JaGV3amdYd0tGWFdVTDFwYlFtS2RaU2pGcm5xX0I3Sk9pVURfT3lzVDQ1OTg3a25ROFNRM0hHelRDVEpLeU5SMDd3d3JkN1g5VEpqbURMbC1wZTFNYTBjbVBJMV9DVktPZkhoSzV0SjNWS0NOMFo0VXgwaFgwYVgtTzZoRHUzMDAwMD8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+<p>見比べる観点です。</p>
+<ul>
+<li><strong>遷移の数</strong>: 矢印は 6 本です。4 つのセル × 3 つの出来事 = 12 通りのうち、半分は起こりません。たとえば、花形でシェアが上がっても、花形のままです（セルは移りません）</li>
+<li><strong>2 軸との対応</strong>: 「シェアが上がる・下がる」は左右（シェアの軸）の移動、「成長が鈍る」は上から下（成長率の軸）の移動です。斜めの移動（花形から負け犬へ一度に）は、2 つの出来事が続けて起きたときです</li>
+<li><strong>始まりの状態</strong>: 黒丸からの矢印が、新しい事業の始まりです。この章では、問題児から始まるとしました。新しい市場は成長率が高く、参入したばかりの事業はシェアが低いからです</li>
+<li><strong>成功の道筋</strong>: 問題児 → 花形 → 金のなる木 が、PPM の考える成功の道筋です。図の上で、この道筋をなぞってみてください</li>
+</ul>
+<p>数値の問いを確かめます。次の内容を <code>practice/chapter05/answer.py</code> に保存して、<code>uv run python -m practice.chapter05.answer</code> で実行します。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter05.growth</span><span class="w"> </span><span class="kn">import</span> <span class="n">classify_growth</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter05.ppm</span><span class="w"> </span><span class="kn">import</span> <span class="n">classify_ppm</span><span class="p">,</span> <span class="n">relative_market_share</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">classify_growth</span><span class="p">(</span><span class="n">new_market</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">new_product</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classify_growth</span><span class="p">(</span><span class="n">new_market</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">new_product</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">relative_market_share</span><span class="p">(</span><span class="n">own_share</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">largest_rival_share</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
+<span class="n">businesses</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"業務用厨房機器"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"献立サービス"</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"部品の受託加工"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">growth</span><span class="p">,</span> <span class="n">share</span> <span class="ow">in</span> <span class="n">businesses</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">classify_ppm</span><span class="p">(</span><span class="n">growth</span><span class="p">,</span> <span class="n">share</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>市場開拓
+製品開発
+0.4
+業務用厨房機器 金のなる木
+家庭用調理家電 花形
+献立サービス 問題児
+部品の受託加工 負け犬
+</code></pre></div>
+<ul>
+<li>1 つ目の問い: 既存の製品を新しい市場に売るのは市場開拓、新しい製品を既存の市場に売るのは製品開発です</li>
+<li>2 つ目の問い: 8 ÷ 20 = 0.4 です。1 より小さいので、首位ではありません</li>
+<li>3 つ目の問い: 架空商事は、4 つのセルに 1 つずつ事業を持っています。業務用厨房機器で得たお金を、献立サービスに投じて花形に育てる、という資金の配分が考えられます</li>
+</ul>
+<h2 id="55">5.5 規則で言うと<a class="headerlink" href="#55" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>2 軸の分類は、軸ごとに 2 値にしてから、組を <code>match</code> で分ける。</strong> 4 つのセルを、すべてテストにする</li>
+<li><strong>基準の値は、既定値つきの引数にする。</strong> 定義の違う資料や業界に、合わせられる</li>
+<li><strong>状態の移り変わりは、遷移の表（データ）にする。</strong> 表から状態機械図を生成でき、起こらない移り変わりはエラーにできる</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混同しやすい点</th>
+<th style="text-align: left;">モデルの違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">市場開拓と製品開発</td>
+<td style="text-align: left;">2 軸のどちらが「新しい」か。<code>classify_growth</code> の引数 <code>new_market</code> と <code>new_product</code> のどちらが <code>True</code> か</td>
+</tr>
+<tr>
+<td style="text-align: left;">市場シェアと相対的市場シェア</td>
+<td style="text-align: left;">市場シェアは市場全体に対する割合、相対的市場シェアは最大の競合に対する比。1 以上かどうかで首位が分かるのは、相対的市場シェア</td>
+</tr>
+<tr>
+<td style="text-align: left;">金のなる木と負け犬</td>
+<td style="text-align: left;">どちらも成長率が低いが、相対的市場シェアが違う。負け犬は、シェアが上がれば金のなる木に移る（遷移の表の <code>DOG</code> の行）</td>
+</tr>
+<tr>
+<td style="text-align: left;">分類（<code>classify_ppm</code>）と遷移（<code>next_cell</code>）</td>
+<td style="text-align: left;">分類は、ある時点の数値からセルを決める。遷移は、今のセルと出来事から次のセルを決める。同じ 4 つのセルを、静的にも動的にも扱う</td>
+</tr>
+</tbody>
+</table>
+<p><strong>このモデルが成り立たない場面</strong>: この章の遷移の表は、市場の成長率が下がる向きだけを扱います。技術の変化で市場が再び伸びる場合は、表にありません。また、PPM は、事業の間の相乗効果を扱いません。2 つの事業が技術を共有していると、一方から撤退すると他方のコストが上がることがありますが、このモデルでは分かりません（第 6 章で、事業のドメインと多角化の型を扱います）。</p>
+<h2 id="56">5.6 練習問題<a class="headerlink" href="#56" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想起</td>
+<td style="text-align: left;">本文を閉じて、<code>classify_ppm</code> を書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">市場シェアの一覧（自社を含む、すべての会社のシェアの辞書）と自社の名前から、相対的市場シェアを求める関数 <code>relative_share_of(shares: dict[str, float], own: str) -&gt; float</code> を、テストから書いてください。最大の競合は、自社を除いた中で、もっとも大きいシェアの会社です</td>
+</tr>
+<tr>
+<td style="text-align: left;">交互</td>
+<td style="text-align: left;">第 4 章の VRIO の判定は <code>if</code> の連なりで、この章の PPM は <code>match</code> で書きました。VRIO を <code>match</code> で書かなかったのは、なぜでしょうか</td>
+</tr>
+<tr>
+<td style="text-align: left;">図</td>
+<td style="text-align: left;">「市場の成長が再び高まる」という出来事を足したとき、状態機械図に足す矢印を描いてください</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>解答（先に自分で取り組んでから、開いてください）</summary>
+<p><strong>想起</strong>: 2 つの <code>bool</code> にしてから <code>match</code> で分けているか、基準ちょうどを <code>&gt;=</code> で高い側に入れているかを確かめてください。</p>
+<p><strong>生成</strong>: 自社を除いた辞書から、最大のシェアを求めます。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">relative_share_of</span><span class="p">(</span><span class="n">shares</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">own</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">rivals</span> <span class="o">=</span> <span class="p">[</span><span class="n">share</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">share</span> <span class="ow">in</span> <span class="n">shares</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="n">own</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">relative_market_share</span><span class="p">(</span><span class="n">shares</span><span class="p">[</span><span class="n">own</span><span class="p">],</span> <span class="nb">max</span><span class="p">(</span><span class="n">rivals</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_自社を除いた最大の競合と比べる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">shares</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"架空商事"</span><span class="p">:</span> <span class="mf">30.0</span><span class="p">,</span> <span class="s2">"A社"</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">,</span> <span class="s2">"B社"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="n">relative_share_of</span><span class="p">(</span><span class="n">shares</span><span class="p">,</span> <span class="s2">"架空商事"</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1.5</span>
+    <span class="k">assert</span> <span class="n">relative_share_of</span><span class="p">(</span><span class="n">shares</span><span class="p">,</span> <span class="s2">"A社"</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">20</span> <span class="o">/</span> <span class="mi">30</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>交互</strong>: VRIO は、4 つの問いに <strong>順序</strong> があり、前の問いで決まると後の問いを使いません。2 軸の分類は、2 つの軸が <strong>対等</strong> で、両方の答えの組でセルが決まります。順序のある判定は <code>if</code> の連なり、対等な軸の組は <code>match</code>、と使い分けます。</p>
+<p><strong>図</strong>: 成長率の軸を上に戻る、2 本の矢印を足します。金のなる木 → 花形、負け犬 → 問題児（どちらも「市場の成長が再び高まる」）です。遷移の表には、<code>CASH_COW</code> と <code>DOG</code> の行に、それぞれ 1 つずつ足すことになります。</p>
+<p><!-- diagram: manual -->
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJTVEFURSIgc3R5bGU9IndpZHRoOjQ2M3B4O2hlaWdodDoxOThweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNDYzcHgiIGhlaWdodD0iMTk4cHgiIHZpZXdCb3g9IjAgMCA0NjMgMTk4IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJDQVNIX0NPVyIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjEiPjxyZWN0IHg9IjciIHk9IjciIHdpZHRoPSIxOTguNDA0IiBoZWlnaHQ9IjUwIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjxsaW5lIHgxPSI3IiB5MT0iMzMuMjk3IiB4Mj0iMjA1LjQwNCIgeTI9IjMzLjI5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMTciIHk9IjI0Ljk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTc4LjQwNCI+Q0FTSF9DT1fjgIzph5Hjga7jgarjgovmnKjjgI08L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlNUQVIiIGlkPSJlbnQwMDAyIiBkYXRhLXNvdXJjZS1saW5lPSIyIj48cmVjdCB4PSI0OS44MyIgeT0iMTM0IiB3aWR0aD0iMTEyLjc0MyIgaGVpZ2h0PSI1MCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iNDkuODMiIHkxPSIxNjAuMjk3IiB4Mj0iMTYyLjU3MyIgeTI9IjE2MC4yOTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjU5LjgzIiB5PSIxNTEuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI5Mi43NDMiPlNUQVLjgIzoirHlvaLjgI08L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IkRPRyIgaWQ9ImVudDAwMDMiIGRhdGEtc291cmNlLWxpbmU9IjMiPjxyZWN0IHg9IjI0MS44OCIgeT0iNyIgd2lkdGg9IjEyMi42NDgiIGhlaWdodD0iNTAiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjI0MS44OCIgeTE9IjMzLjI5NyIgeDI9IjM2NC41MjgiIHkyPSIzMy4yOTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjI1MS44OCIgeT0iMjQuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMDIuNjQ4Ij5ET0fjgIzosqDjgZHniqzjgI08L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlFVRVNUSU9OX01BUksiIGlkPSJlbnQwMDA0IiBkYXRhLXNvdXJjZS1saW5lPSI0Ij48cmVjdCB4PSIxOTcuODMiIHk9IjEzNCIgd2lkdGg9IjIxMC43MzYiIGhlaWdodD0iNTAiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjE5Ny44MyIgeTE9IjE2MC4yOTciIHgyPSI0MDguNTY2IiB5Mj0iMTYwLjI5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMjA3LjgzIiB5PSIxNTEuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxOTAuNzM2Ij5RVUVTVElPTl9NQVJL44CM5ZWP6aGM5YWQ44CNPC90ZXh0PjwvZz48IS0tbGluayBDQVNIX0NPVyB0byBTVEFSLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDIiIGlkPSJsbms1IiBkYXRhLXNvdXJjZS1saW5lPSI1IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTEwNi4yLDU3LjQgQzEwNi4yLDc5LjQyIDEwNi4yLDEwNi42NiAxMDYuMiwxMjguNjYiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJDQVNIX0NPVy10by1TVEFSIi8+PHBvbHlnb24gcG9pbnRzPSIxMDYuMiwxMzMuNjYsMTEwLjIsMTI0LjY2LDEwNi4yLDEyOC42NiwxMDIuMiwxMjQuNjYsMTA2LjIsMTMzLjY2IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjEwNy4yIiB5PSIxMDAuMDY3IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSIxNDMiPuW4guWgtOOBruaIkOmVt+OBjOWGjeOBs+mrmOOBvuOCizwvdGV4dD48L2c+PCEtLWxpbmsgRE9HIHRvIFFVRVNUSU9OX01BUkstLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazYiIGRhdGEtc291cmNlLWxpbmU9IjYiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMzAzLjIsNTcuNCBDMzAzLjIsNzkuNDIgMzAzLjIsMTA2LjY2IDMwMy4yLDEyOC42NiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IkRPRy10by1RVUVTVElPTl9NQVJLIi8+PHBvbHlnb24gcG9pbnRzPSIzMDMuMiwxMzMuNjYsMzA3LjIsMTI0LjY2LDMwMy4yLDEyOC42NiwyOTkuMiwxMjQuNjYsMzAzLjIsMTMzLjY2IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjMwNC4yIiB5PSIxMDAuMDY3IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSIxNDMiPuW4guWgtOOBruaIkOmVt+OBjOWGjeOBs+mrmOOBvuOCizwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgQW92OUI0YkxLNzlzM0ZROFRfT0ZWenBHeXg5enVrRjZUT3lSTHBya3dkdXNQeU5aWGJ1YlhTSFkxUFdBaGNBOFprMEdubzJXd1hUVDZ2X2tOR0hKMTFBNEFOM25UbVY5UnJobWs3N1l5d3VyQzJMME9QWUFtNTNOdTExRlZ4enVOeVNXUnczUWZyRnhOb3hpVVRldzBRT01IRzROcDBLQWtoZnNPOWlLaDFJVXhjWHdrYzBCcUJ0RkVZUXlkQmh6U01GRnF4UlVudXNSTnd3VXlSWG43ejA3TjQzeG0xZkdwMjk2OW0wMD8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+</details>
+<h2 id="57">5.7 振り返り<a class="headerlink" href="#57" title="Permanent link">&para;</a></h2>
+<ul>
+<li>予想の状態機械図で、起こらない移り変わりに矢印を描いてしまいませんでしたか</li>
+<li>2 軸の分類を「軸ごとに 2 値にしてから組で分ける」形にそろえると、何がうれしいでしょうか</li>
+<li>身の回りで、状態が移り変わるもの（注文: 受付 → 発送 → 到着、など）を 1 つ選び、状態と出来事を書き出してください</li>
+</ul>
+<h2 id="58">5.8 まとめ<a class="headerlink" href="#58" title="Permanent link">&para;</a></h2>
+<ul>
+<li>成長ベクトルと PPM を、2 つの <code>bool</code> の組を <code>match</code> で分ける同じ形で書いた</li>
+<li>相対的市場シェアを、割り算の境界（割る数が 0）を含めてテストした</li>
+<li>PPM のセルの移り変わりを遷移の表にし、表から状態機械図を生成した</li>
+</ul>
+<p>第 6 章では、エンティティと集約を学び、事業ドメインと事業ポートフォリオをモデルにします。第 1 部の到達チェックもあります。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-business-management-theory" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
