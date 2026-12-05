@@ -405,13 +405,13 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
 def load_csv(connection: sqlite3.Connection, table: str, path: Path) -> None:
-    """CSV の 1 行目を列の名前とし、2 行目からを表に入れる。"""
+    """CSV の 1 行目を列の名前とし、2 行目からを表に入れる。空の値は NULL にする。"""
     with path.open(encoding="utf-8", newline="") as file:
         header, *records = csv.reader(file)
     columns = ", ".join(header)
     marks = ", ".join("?" for _ in header)
     sql = f"INSERT INTO {table} ({columns}) VALUES ({marks})"
-    connection.executemany(sql, records)
+    connection.executemany(sql, [[value or None for value in r] for r in records])
 
 
 def load_sample(connection: sqlite3.Connection) -> None:
@@ -439,6 +439,7 @@ def industry_hhi(connection: sqlite3.Connection, industry_id: int) -> float:
 - `header, *records = csv.reader(file)` は、CSV の 1 行目を `header` に、残りを `records` のリストに分けます
 - `?` は、SQL に値を渡す場所です。値を文字列に埋め込まず、`?` で渡すと、名前に `'` が入っていても SQL が壊れません。表の名前は `?` で渡せないので、`f` 文字列で埋め込みます。表の名前は、プログラムの中で決めた値だけを使います
 - `executemany` は、同じ SQL を、行ごとに実行します
+- `value or None` は、空の文字列を `None`（表では `NULL`）にします。この章の CSV に空の値はありませんが、第 11 章の組織単位の CSV で、上の組織単位がない行に使います
 - `load_sample` は、参照される表（業界・企業）を先に、参照する表（市場シェア）を後に入れます。順を逆にすると、外部キーの検査で失敗します
 - `SUM(share * share)` は、SQL の **集約関数** で、条件に合う行の値を合計します。行がないと `NULL`（値なし）になるので、`COALESCE(…, 0)` で 0 に置き換えます
 
