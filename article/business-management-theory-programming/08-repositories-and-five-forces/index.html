@@ -1,0 +1,5390 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="5 つの競争要因と競争地位別の戦略をドメインモデルにし、業界のドメインモデルと第 7 章のテーブルをつなぐリポジトリを、typing.Protocol で差し替えられるように作る。">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../07-er-diagrams-and-hhi/">
+      
+      
+        <link rel="next" href="../09-normalization-and-value-chain/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 8 章: リポジトリ（5 つの競争要因と競争地位） - 企業経営理論入門</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-5" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="企業経営理論入門" class="md-header__button md-logo" aria-label="企業経営理論入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            企業経営理論入門
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 8 章: リポジトリ（5 つの競争要因と競争地位）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-business-management-theory" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-management-theory
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="企業経営理論入門" class="md-nav__button md-logo" aria-label="企業経営理論入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    企業経営理論入門
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-business-management-theory" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-management-theory
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営理論のためのプログラミング入門
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    企業経営理論のためのプログラミング入門
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    この記事の読み方
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-preparation-and-class-diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 準備とはじめてのクラス図
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-value-objects-and-plans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 値オブジェクトと経営計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-enums-and-swot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 列挙型とコレクションで SWOT 分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ordered-decisions-and-vrio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 順序のある判定と VRIO 分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-two-axes-and-ppm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 2 軸の分類と状態の移り変わり
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-entities-and-aggregates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 エンティティと集約
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-er-diagrams-and-hhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 ER 図とテーブル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 リポジトリ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 リポジトリ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 この章の地図
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1 この章の地図">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語とコードの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 予想する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 競争要因と競争地位の考え方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 競争要因と競争地位の考え方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 つの競争要因
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        競争地位
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        リポジトリ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 ドメインモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 ドメインモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 5 つの競争要因の評価
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 評価を値オブジェクトにする
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        競争地位
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        業界の集約
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 データモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 データモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol を動かす
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 2 つの実装に同じテストを流す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: メモリの実装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: SQLite の実装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactor: 完成した実装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        予想の答え合わせ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 規則で言うと
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#87" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 練習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#88" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 振り返り
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#89" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-normalization-and-value-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 正規化と導出属性
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-many-to-many-and-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 多対多と関連クラス
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="8-5">第 8 章: リポジトリ（5 つの競争要因と競争地位）<a class="headerlink" href="#8-5" title="Permanent link">&para;</a></h1>
+<h2 id="81">8.1 この章の地図<a class="headerlink" href="#81" title="Permanent link">&para;</a></h2>
+<p>第 7 章では、業界をデータベースの表にしました。一方で、第 1 部のように、業界をクラス（ドメインモデル）にすれば、「首位の企業は？」「ハーフィンダール指数は？」をメソッドで聞けます。この 2 つをつなぐのが <strong>リポジトリ</strong> です。リポジトリは、ドメインモデルのオブジェクトを保存し、取り出す窓口です。</p>
+<p>リポジトリを使う側のコードは、データがメモリにあるのか、データベースにあるのかを知らずに済みます。この「知らずに済む」形を、Python の <strong><code>typing.Protocol</code></strong> で書きます。</p>
+<p>題材は、業界の構造を分析する <strong>5 つの競争要因</strong> と、業界の中での立場に応じた <strong>競争地位別の戦略</strong> です。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">企業経営理論の題材</td>
+<td style="text-align: left;">5 つの競争要因、参入障壁、競争地位（リーダー・チャレンジャー・ニッチャー・フォロワー）と戦略の方針</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;"><code>typing.Protocol</code>、pytest のフィクスチャ（<code>@pytest.fixture</code>）、SQL の <code>JOIN</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使うモデリング</td>
+<td style="text-align: left;">リポジトリ、インターフェースと実現（クラス図の点線の矢印）</td>
+</tr>
+<tr>
+<td style="text-align: left;">完成形</td>
+<td style="text-align: left;"><code>Force</code>・<code>FiveForcesAssessment</code>・<code>CompetitivePosition</code>・<code>classify_position</code>・<code>POSITION_POLICY</code>、<code>MarketShare</code>・<code>Industry</code>・<code>IndustryRepository</code>・<code>InMemoryIndustryRepository</code>・<code>SqliteIndustryRepository</code>。そのテスト</td>
+</tr>
+<tr>
+<td style="text-align: left;">ファイル</td>
+<td style="text-align: left;">実装: <code>lib/chapter08/forces.py</code>・<code>lib/chapter08/repository.py</code>／テスト: <code>test/chapter08/</code>（自分で書くときは <code>practice/chapter08/</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">前提</td>
+<td style="text-align: left;">第 5 章（<code>match</code> で 2 軸を分ける）、第 6 章（集約）、第 7 章（業界の表、<code>connect</code>・<code>load_sample</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">用語とコードの対応<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">企業経営理論の言葉</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: left;">コードの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">競争要因</td>
+<td style="text-align: left;">業界の収益性を下げる 5 つの力</td>
+<td style="text-align: left;"><code>Force</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">5 つの競争要因の評価</td>
+<td style="text-align: left;">業界ごとに、5 つの力の強さを 1〜5 で評価したもの</td>
+<td style="text-align: left;"><code>FiveForcesAssessment</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">競争地位</td>
+<td style="text-align: left;">経営資源の量と質で決まる、業界の中での立場</td>
+<td style="text-align: left;"><code>CompetitivePosition</code>、<code>classify_position</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">戦略の方針</td>
+<td style="text-align: left;">競争地位ごとの、基本の打ち手</td>
+<td style="text-align: left;"><code>POSITION_POLICY</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">業界</td>
+<td style="text-align: left;">企業の市場シェアをまとめたもの（集約）</td>
+<td style="text-align: left;"><code>Industry</code>、<code>MarketShare</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">リポジトリ</td>
+<td style="text-align: left;">業界を保存し、名前で取り出す窓口</td>
+<td style="text-align: left;"><code>IndustryRepository</code> とその 2 つの実装</td>
+</tr>
+</tbody>
+</table>
+<h2 id="82">8.2 予想する<a class="headerlink" href="#82" title="Permanent link">&para;</a></h2>
+<p>架空商事は、家庭用調理家電の業界の 5 つの競争要因を、1（弱い）〜5（強い）で評価しました。新規参入の脅威 2、代替品の脅威 4、買い手の交渉力 4、売り手の交渉力 1、業界内の競争 3 です（数値は架空のものです）。</p>
+<ol>
+<li>もっとも強い競争要因はどれですか（同点はすべて挙げます）。5 つの評価の合計はいくつですか</li>
+<li>業界の 4 社の経営資源は、次のとおりです。それぞれの競争地位と、基本の打ち手は何ですか<ul>
+<li>架空商事: 量が多く、独自の技術もある</li>
+<li>A 社: 量は多いが、独自性は低い</li>
+<li>C 社: 量は少ないが、独自の技術がある</li>
+<li>D 社: 量が少なく、独自性も低い</li>
+</ul>
+</li>
+<li><strong>図を描く</strong>: 業界（<code>Industry</code>）と市場シェア（<code>MarketShare</code>）、そして業界のリポジトリのクラス図を描いてください。リポジトリは「名前で取り出す」「保存する」の 2 つの操作を持つインターフェースで、メモリに置く実装と SQLite に置く実装の 2 つがあります</li>
+</ol>
+<p>クラス図の枠の例です。<code>interface</code> がインターフェース、点線の白い三角の矢印が「インターフェースを実現する」です。</p>
+<!-- diagram: manual -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjE4MHB4O2hlaWdodDoxNzBweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iMTgwcHgiIGhlaWdodD0iMTcwcHgiIHZpZXdCb3g9IjAgMCAxODAgMTcwIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48IS0tY2xhc3MgUi0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlIiIGlkPSJlbnQwMDAxIiBkYXRhLXNvdXJjZS1saW5lPSIyIj48cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTU4Ljg2MSIgaGVpZ2h0PSI1Ni4yOTciIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjxlbGxpcHNlIGN4PSIyMiIgY3k9IjIzIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iI0I0QTdFNSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwYXRoIGQ9Ik0xNy45MjIsMTguNzY2IEwxNy45MjIsMTYuNjA5IEwyNS4zMTMsMTYuNjA5IEwyNS4zMTMsMTguNzY2IEwyMi44NDQsMTguNzY2IEwyMi44NDQsMjYuODQ0IEwyNS4zMTMsMjYuODQ0IEwyNS4zMTMsMjkgTDE3LjkyMiwyOSBMMTcuOTIyLDI2Ljg0NCBMMjAuMzkxLDI2Ljg0NCBMMjAuMzkxLDE4Ljc2NiBMMTcuOTIyLDE4Ljc2NiBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjM2IiB5PSIyNy44NDciIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyNi44NjEiIGZvbnQtc3R5bGU9Iml0YWxpYyI+P+OAjD/jga7jg6rjg53jgrjjg4jjg6rjgI08L3RleHQ+PGxpbmUgeDE9IjgiIHkxPSIzOSIgeDI9IjE2NC44NjEiIHkyPSIzOSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfTUVUSE9EIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSI1Mi42NDgiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzg0QkU4NCIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iNTUuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI0Mi4zODMiPj8oPyk6ID88L3RleHQ+PC9nPjwhLS1jbGFzcyBBLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iQSIgaWQ9ImVudDAwMDIiIGRhdGEtc291cmNlLWxpbmU9IjUiPjxyZWN0IHg9IjY2LjcyIiB5PSIxMjMuMyIgd2lkdGg9IjM5LjQzMSIgaGVpZ2h0PSIzMiIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjgxLjcyIiBjeT0iMTM5LjMiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjQUREMUIyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBhdGggZD0iTTg0LjY4OSwxNDQuOTQxIFE4NC4xMTEsMTQ1LjIzOCA4My40NywxNDUuMzc4IFE4Mi44MjksMTQ1LjUzNCA4Mi4xMjYsMTQ1LjUzNCBRNzkuNjI2LDE0NS41MzQgNzguMjk4LDE0My44OTQgUTc2Ljk4NiwxNDIuMjM4IDc2Ljk4NiwxMzkuMTEzIFE3Ni45ODYsMTM1Ljk4OCA3OC4yOTgsMTM0LjMzMSBRNzkuNjI2LDEzMi42NzUgODIuMTI2LDEzMi42NzUgUTgyLjgyOSwxMzIuNjc1IDgzLjQ3LDEzMi44MzEgUTg0LjEyNiwxMzIuOTg4IDg0LjY4OSwxMzMuMjg0IEw4NC42ODksMTM2LjAwMyBRODQuMDY0LDEzNS40MjUgODMuNDcsMTM1LjE1OSBRODIuODc2LDEzNC44NzggODIuMjUxLDEzNC44NzggUTgwLjkwOCwxMzQuODc4IDgwLjIyLDEzNS45NTYgUTc5LjUzMywxMzcuMDE5IDc5LjUzMywxMzkuMTEzIFE3OS41MzMsMTQxLjIwNiA4MC4yMiwxNDIuMjg0IFE4MC45MDgsMTQzLjM0NyA4Mi4yNTEsMTQzLjM0NyBRODIuODc2LDE0My4zNDcgODMuNDcsMTQzLjA4MSBRODQuMDY0LDE0Mi44IDg0LjY4OSwxNDIuMjIyIEw4NC42ODksMTQ0Ljk0MSBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9Ijk1LjcyIiB5PSIxNDQuMTQ3IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0Ij4/PC90ZXh0PjwvZz48IS0tcmV2ZXJzZSBsaW5rIFIgdG8gQS0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rMyIgZGF0YS1zb3VyY2UtbGluZT0iNiIgZGF0YS1saW5rLXR5cGU9ImV4dGVuc2lvbiI+PHBhdGggZD0iTTg2LjQzLDgxLjc5IEM4Ni40MywxMDAuODIgODYuNDMsMTA3LjM4IDg2LjQzLDEyMi45OSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1kYXNoYXJyYXk6Nyw3OyIgZmlsbD0ibm9uZSIgaWQ9IlItYmFja3RvLUEiIGNvZGVMaW5lPSI2Ii8+PHBvbHlnb24gcG9pbnRzPSI4Ni40Myw2My43OSw4MC40Myw4MS43OSw5Mi40Myw4MS43OSw4Ni40Myw2My43OSIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PD9wbGFudHVtbC1zcmMgb3lYQ0lMTDhwSXFlZ0xKOEpTckRJWXFndmloQ0FxYWpJYWpDSmJMR2lkX1NxNkZfazc3VHUtUExadmxkRmN4UXlSWXYweUhrdzVMSUkybk0yNUFldmo5TWlEVW1yeEhJaUVVZ3ZLaEVJSW1rMWtlMklwZm8xSWRPckVaZkFKVzIwMDAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<h2 id="83">8.3 競争要因と競争地位の考え方<a class="headerlink" href="#83" title="Permanent link">&para;</a></h2>
+<h3 id="5">5 つの競争要因<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>ポーターの <strong>5 つの競争要因</strong> は、業界の収益性を決める 5 つの力です。力が強いほど、業界の企業は利益を出しにくくなります。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">競争要因</th>
+<th style="text-align: left;">力が強いのは、たとえば</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">新規参入の脅威</td>
+<td style="text-align: left;">参入障壁（規模の経済、製品の差別化、必要な資金、流通経路の確保、規制など）が低いとき</td>
+</tr>
+<tr>
+<td style="text-align: left;">代替品の脅威</td>
+<td style="text-align: left;">同じ欲求を、別の種類の製品で満たせるとき（調理家電に対する、外食や調理済みの食品）</td>
+</tr>
+<tr>
+<td style="text-align: left;">買い手の交渉力</td>
+<td style="text-align: left;">買い手が大きく、少数で、ほかの売り手に乗り換えやすいとき</td>
+</tr>
+<tr>
+<td style="text-align: left;">売り手の交渉力</td>
+<td style="text-align: left;">部品や原料の売り手が少数で、代わりが見つけにくいとき</td>
+</tr>
+<tr>
+<td style="text-align: left;">業界内の競争</td>
+<td style="text-align: left;">競合が多く、規模が同じくらいで、市場の成長が遅いとき</td>
+</tr>
+</tbody>
+</table>
+<p>5 つの力を評価すると、「この業界のどこから利益が奪われているか」が分かります。この章では、評価を 1〜5 の整数にし、もっとも強い要因と、5 つの合計（競争の圧力）を求めます。1〜5 の評価と合計は、<strong>この記事の簡単な定義</strong> です。</p>
+<h3 id="_2">競争地位<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>コトラーの <strong>競争地位</strong> は、業界の中での立場を、経営資源の <strong>量</strong>（多いか少ないか）と <strong>質</strong>（独自性が高いか低いか）の 2 軸で 4 つに分けます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">質が高い</th>
+<th style="text-align: left;">質が高くない</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">量が多い</td>
+<td style="text-align: left;">リーダー</td>
+<td style="text-align: left;">チャレンジャー</td>
+</tr>
+<tr>
+<td style="text-align: left;">量が少ない</td>
+<td style="text-align: left;">ニッチャー</td>
+<td style="text-align: left;">フォロワー</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">競争地位</th>
+<th style="text-align: left;">戦略の方針</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">リーダー</td>
+<td style="text-align: left;">市場全体を広げ、全方位でシェアを守る</td>
+</tr>
+<tr>
+<td style="text-align: left;">チャレンジャー</td>
+<td style="text-align: left;">リーダーと違う価値で、シェアを奪う</td>
+</tr>
+<tr>
+<td style="text-align: left;">ニッチャー</td>
+<td style="text-align: left;">特定の市場に集中し、その中で首位になる</td>
+</tr>
+<tr>
+<td style="text-align: left;">フォロワー</td>
+<td style="text-align: left;">上位の企業に学び、費用を抑えて利益を出す</td>
+</tr>
+</tbody>
+</table>
+<p>第 5 章の PPM と同じく、2 軸で 4 つに分ける枠組みです。同じ書き方（軸ごとに 2 値にしてから <code>match</code>）で書きます。</p>
+<h3 id="_3">リポジトリ<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>第 7 章の表は、業界と企業と市場シェアに分かれていました。一方、「首位の企業」や「ハーフィンダール指数」を考えるときは、<strong>1 つの業界と、その中のすべての市場シェア</strong> をひとまとまり（集約）として扱いたくなります。</p>
+<p><strong>リポジトリ</strong> は、集約を丸ごと保存し、丸ごと取り出す窓口です。表への分け方や SQL は、リポジトリの中に閉じ込めます。使う側は、「業界を名前で取り出す」「業界を保存する」という操作だけを知ります。</p>
+<h2 id="84">8.4 ドメインモデル<a class="headerlink" href="#84" title="Permanent link">&para;</a></h2>
+<h3 id="red-5">Red: 5 つの競争要因の評価<a class="headerlink" href="#red-5" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter08/</code> を作り、<code>practice/chapter08/test_forces.py</code> に次の内容を書きます。</p>
+<!-- replay: set practice/chapter08/test_forces.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter08.forces</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiveForcesAssessment</span><span class="p">,</span> <span class="n">Force</span>
+
+
+<span class="n">RATINGS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">Force</span><span class="o">.</span><span class="n">NEW_ENTRANTS</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">Force</span><span class="o">.</span><span class="n">SUBSTITUTES</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">Force</span><span class="o">.</span><span class="n">BUYERS</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">Force</span><span class="o">.</span><span class="n">SUPPLIERS</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">Force</span><span class="o">.</span><span class="n">RIVALRY</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_もっとも強い競争要因を定義の順に返す</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">assessment</span> <span class="o">=</span> <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="n">RATINGS</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">assessment</span><span class="o">.</span><span class="n">strongest</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="n">Force</span><span class="o">.</span><span class="n">SUBSTITUTES</span><span class="p">,</span> <span class="n">Force</span><span class="o">.</span><span class="n">BUYERS</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_競争の圧力は5つの評価の合計</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="n">RATINGS</span><span class="p">)</span><span class="o">.</span><span class="n">pressure</span><span class="p">()</span> <span class="o">==</span> <span class="mi">14</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_5つの競争要因をすべて評価する</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ratings</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">Force</span><span class="p">)[:</span><span class="mi">4</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"5 つの競争要因をすべて評価する"</span><span class="p">):</span>
+        <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="n">ratings</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_評価は1以上5以下</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"低い"</span><span class="p">,</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">Force</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"高い"</span><span class="p">,</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">Force</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"評価は 1 以上 5 以下"</span><span class="p">):</span>
+        <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="n">RATINGS</span> <span class="o">|</span> <span class="p">{</span><span class="n">Force</span><span class="o">.</span><span class="n">BUYERS</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"評価は 1 以上 5 以下"</span><span class="p">):</span>
+        <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="n">RATINGS</span> <span class="o">|</span> <span class="p">{</span><span class="n">Force</span><span class="o">.</span><span class="n">BUYERS</span><span class="p">:</span> <span class="mi">6</span><span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_評価は作った後で変えられない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">assessment</span> <span class="o">=</span> <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="n">RATINGS</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">dataclasses</span><span class="o">.</span><span class="n">FrozenInstanceError</span><span class="p">):</span>
+        <span class="n">assessment</span><span class="o">.</span><span class="n">industry</span> <span class="o">=</span> <span class="s2">"業務用厨房機器"</span>  <span class="c1"># type: ignore[misc]</span>
+</code></pre></div>
+<ul>
+<li><code>RATINGS | {Force.BUYERS: 0}</code> は、辞書 <code>RATINGS</code> の買い手の交渉力だけを 0 に置き換えた、新しい辞書です（<code>|</code> は辞書を合わせます。<code>RATINGS</code> は変わりません）</li>
+<li><code>list(Force)[:4]</code> は、列挙型の値を定義の順に並べて、先頭の 4 つを取り出します。業界内の競争の評価がない辞書になります</li>
+</ul>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter08.forces'
+</code></pre></div>
+<h3 id="green">Green: 評価を値オブジェクトにする<a class="headerlink" href="#green" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter08/forces.py</code> を作ります。</p>
+<!-- replay: set practice/chapter08/forces.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Force</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""競争要因"""</span>
+
+    <span class="n">NEW_ENTRANTS</span> <span class="o">=</span> <span class="s2">"新規参入の脅威"</span>
+    <span class="n">SUBSTITUTES</span> <span class="o">=</span> <span class="s2">"代替品の脅威"</span>
+    <span class="n">BUYERS</span> <span class="o">=</span> <span class="s2">"買い手の交渉力"</span>
+    <span class="n">SUPPLIERS</span> <span class="o">=</span> <span class="s2">"売り手の交渉力"</span>
+    <span class="n">RIVALRY</span> <span class="o">=</span> <span class="s2">"業界内の競争"</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FiveForcesAssessment</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""5 つの競争要因の評価"""</span>
+
+    <span class="n">industry</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">ratings</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Force</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ratings</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="n">Force</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"5 つの競争要因をすべて評価する"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">rating</span> <span class="o">&lt;=</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">rating</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratings</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"評価は 1 以上 5 以下でなければならない"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">strongest</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Force</span><span class="p">]:</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ratings</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">force</span> <span class="k">for</span> <span class="n">force</span> <span class="ow">in</span> <span class="n">Force</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratings</span><span class="p">[</span><span class="n">force</span><span class="p">]</span> <span class="o">==</span> <span class="n">top</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">pressure</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ratings</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>5 passed
+</code></pre></div>
+<ul>
+<li><code>ratings: Mapping[Force, int]</code> は、「競争要因をキー、整数を値とする辞書のようなもの」の型です。<code>Mapping</code> は、読むだけの辞書を表します</li>
+<li><code>set(self.ratings) != set(Force)</code> は、辞書のキーの集合と、5 つの競争要因の集合が違う、です。足りなくても、余分でも、エラーにします</li>
+<li><code>not 1 &lt;= rating &lt;= 5</code> は、「1 以上 5 以下ではない」です。Python では、比較を <code>1 &lt;= x &lt;= 5</code> のように続けて書けます</li>
+<li><code>strongest</code> は、最大の評価を求めてから、その評価の要因を、<code>Force</code> の定義の順に集めます。辞書の順ではなく定義の順にしたので、結果の順が、評価を書いた順に左右されません</li>
+</ul>
+<h3 id="_4">競争地位<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>競争地位は、第 5 章の PPM と同じ形の 2 軸の分類です。完成形 <code>lib/chapter08/forces.py</code> の末尾を読んでください。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_position</span><span class="p">(</span>
+    <span class="n">large_resources</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">unique_resources</span><span class="p">:</span> <span class="nb">bool</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CompetitivePosition</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""経営資源の量（多いか）と質（独自性が高いか）で、競争地位を決める。"""</span>
+    <span class="k">match</span> <span class="p">(</span><span class="n">large_resources</span><span class="p">,</span> <span class="n">unique_resources</span><span class="p">):</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">LEADER</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">CHALLENGER</span>
+        <span class="k">case</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">NICHER</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">FOLLOWER</span>
+
+
+<span class="n">POSITION_POLICY</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">LEADER</span><span class="p">:</span> <span class="s2">"市場全体を広げ、全方位でシェアを守る"</span><span class="p">,</span>
+    <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">CHALLENGER</span><span class="p">:</span> <span class="s2">"リーダーと違う価値で、シェアを奪う"</span><span class="p">,</span>
+    <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">NICHER</span><span class="p">:</span> <span class="s2">"特定の市場に集中し、その中で首位になる"</span><span class="p">,</span>
+    <span class="n">CompetitivePosition</span><span class="o">.</span><span class="n">FOLLOWER</span><span class="p">:</span> <span class="s2">"上位の企業に学び、費用を抑えて利益を出す"</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>テスト（<code>test/chapter08/test_forces.py</code>）は、4 つのセルを 1 つずつ確かめるものと、方針の辞書のキーが 4 つの競争地位とちょうど同じかを確かめるものです。後者は、競争地位を増やしたのに方針を書き忘れると、失敗します。第 5 章と同じ形なので、<code>practice/</code> では書かずに先へ進みます（書いてみたい人は、第 5 章の手順をまねてください）。</p>
+<h3 id="_5">業界の集約<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>業界は、名前と、市場シェアの並びを持つ集約です。ハーフィンダール指数は、第 7 章の関数を使います。<code>practice/chapter08/test_repository.py</code> を作ります。</p>
+<!-- replay: set practice/chapter08/test_repository.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter08.repository</span><span class="w"> </span><span class="kn">import</span> <span class="n">Industry</span><span class="p">,</span> <span class="n">MarketShare</span>
+
+
+<span class="n">KITCHEN</span> <span class="o">=</span> <span class="n">Industry</span><span class="p">(</span>
+    <span class="s2">"家庭用調理家電"</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">MarketShare</span><span class="p">(</span><span class="s2">"架空商事"</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="n">MarketShare</span><span class="p">(</span><span class="s2">"A社"</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">MarketShare</span><span class="p">(</span><span class="s2">"B社"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)),</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_業界のハーフィンダール指数はシェアから求める</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">KITCHEN</span><span class="o">.</span><span class="n">hhi</span><span class="p">()</span> <span class="o">==</span> <span class="mi">900</span> <span class="o">+</span> <span class="mi">625</span> <span class="o">+</span> <span class="mi">400</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_シェアがもっとも大きい企業が首位</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">industry</span> <span class="o">=</span> <span class="n">Industry</span><span class="p">(</span><span class="s2">"業界"</span><span class="p">,</span> <span class="p">(</span><span class="n">MarketShare</span><span class="p">(</span><span class="s2">"A社"</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">MarketShare</span><span class="p">(</span><span class="s2">"B社"</span><span class="p">,</span> <span class="mi">35</span><span class="p">)))</span>
+    <span class="k">assert</span> <span class="n">industry</span><span class="o">.</span><span class="n">leader</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"B社"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_業界と市場シェアは作った後で変えられない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">dataclasses</span><span class="o">.</span><span class="n">FrozenInstanceError</span><span class="p">):</span>
+        <span class="n">KITCHEN</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"業務用厨房機器"</span>  <span class="c1"># type: ignore[misc]</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">dataclasses</span><span class="o">.</span><span class="n">FrozenInstanceError</span><span class="p">):</span>
+        <span class="n">KITCHEN</span><span class="o">.</span><span class="n">shares</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">share</span> <span class="o">=</span> <span class="mi">50</span>  <span class="c1"># type: ignore[misc]</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter08.repository'
+</code></pre></div>
+<p><code>practice/chapter08/repository.py</code> を作ります。</p>
+<!-- replay: set practice/chapter08/repository.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter07.industry</span><span class="w"> </span><span class="kn">import</span> <span class="n">herfindahl_index</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MarketShare</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""市場シェア"""</span>
+
+    <span class="n">company</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">share</span><span class="p">:</span> <span class="nb">float</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Industry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""業界"""</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">MarketShare</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">hhi</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">herfindahl_index</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">share</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">shares</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">leader</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shares</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">share</span><span class="p">)</span><span class="o">.</span><span class="n">company</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>8 passed
+</code></pre></div>
+<p><code>max(self.shares, key=lambda s: s.share)</code> は、シェアがもっとも大きい <code>MarketShare</code> を返します。<code>key=</code> に、比べる値を取り出す関数を渡します。<code>lambda s: s.share</code> は、「<code>s</code> を受け取って <code>s.share</code> を返す」小さな関数です。</p>
+<h2 id="85">8.5 データモデル<a class="headerlink" href="#85" title="Permanent link">&para;</a></h2>
+<h3 id="protocol">Protocol を動かす<a class="headerlink" href="#protocol" title="Permanent link">&para;</a></h3>
+<p><strong><code>typing.Protocol</code></strong> は、「この名前のメソッドを持つもの」という約束（インターフェース）を、型として書く道具です。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Greeter</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span> <span class="o">...</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Japanese</span><span class="p">(</span><span class="n">Greeter</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"こんにちは、</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">さん"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">welcome</span><span class="p">(</span><span class="n">greeter</span><span class="p">:</span> <span class="n">Greeter</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">greeter</span><span class="o">.</span><span class="n">greet</span><span class="p">(</span><span class="s2">"架空"</span><span class="p">))</span>
+
+
+<span class="n">welcome</span><span class="p">(</span><span class="n">Japanese</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>こんにちは、架空さん
+</code></pre></div>
+<ul>
+<li><code>class Greeter(Protocol):</code> の中の <code>...</code> は、「中身は書かない」です。<code>Greeter</code> は、<code>greet</code> という操作を持つ、という約束だけを表します</li>
+<li><code>class Japanese(Greeter):</code> は、「<code>Japanese</code> は <code>Greeter</code> の約束を守る」と宣言します。メソッドの名前や型を間違えると、型の検査（mypy）が教えてくれます</li>
+<li><code>welcome</code> は、<code>Greeter</code> の約束だけを使います。同じ約束を守る別のクラス（英語であいさつする、など）を作れば、<code>welcome</code> を変えずに渡せます</li>
+</ul>
+<p>Protocol は、宣言しなくても、同じメソッドを持っていれば約束を守っているとみなされます。この連載では、どのクラスがどの約束を守るのかを図とコードで追えるように、<code>(Greeter)</code> のように明示します。</p>
+<h3 id="red-2">Red: 2 つの実装に同じテストを流す<a class="headerlink" href="#red-2" title="Permanent link">&para;</a></h3>
+<p>リポジトリのテストを書きます。同じテストを、メモリの実装と SQLite の実装の <strong>両方</strong> に流したいので、pytest の <strong>フィクスチャ</strong> を使います。<code>import</code> の行を書き換えて、テストを足します。</p>
+<!-- replay: imports practice/chapter08/test_repository.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter07.industry</span><span class="w"> </span><span class="kn">import</span> <span class="n">connect</span><span class="p">,</span> <span class="n">load_sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter08.repository</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Industry</span><span class="p">,</span>
+    <span class="n">IndustryRepository</span><span class="p">,</span>
+    <span class="n">InMemoryIndustryRepository</span><span class="p">,</span>
+    <span class="n">MarketShare</span><span class="p">,</span>
+    <span class="n">SqliteIndustryRepository</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<!-- replay: add practice/chapter08/test_repository.py -->
+<div class="highlight"><pre><span></span><code><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="p">[</span><span class="s2">"メモリ"</span><span class="p">,</span> <span class="s2">"SQLite"</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">repository</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">pytest</span><span class="o">.</span><span class="n">FixtureRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IndustryRepository</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">param</span> <span class="o">==</span> <span class="s2">"メモリ"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">InMemoryIndustryRepository</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">SqliteIndustryRepository</span><span class="p">(</span><span class="n">connect</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_保存した業界を名前で取り出せる</span><span class="p">(</span><span class="n">repository</span><span class="p">:</span> <span class="n">IndustryRepository</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">repository</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">KITCHEN</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">repository</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">)</span> <span class="o">==</span> <span class="n">KITCHEN</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ない業界は取り出せない</span><span class="p">(</span><span class="n">repository</span><span class="p">:</span> <span class="n">IndustryRepository</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">LookupError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"業界 宇宙旅行 はない"</span><span class="p">):</span>
+        <span class="n">repository</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"宇宙旅行"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_同じ名前の業界を保存すると置き換わる</span><span class="p">(</span><span class="n">repository</span><span class="p">:</span> <span class="n">IndustryRepository</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">repository</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">KITCHEN</span><span class="p">)</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="n">Industry</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="p">(</span><span class="n">MarketShare</span><span class="p">(</span><span class="s2">"A社"</span><span class="p">,</span> <span class="mi">40</span><span class="p">),))</span>
+    <span class="n">repository</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">changed</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">repository</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">)</span> <span class="o">==</span> <span class="n">changed</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_共通データの業界をSQLiteから取り出せる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">connection</span> <span class="o">=</span> <span class="n">connect</span><span class="p">()</span>
+    <span class="n">load_sample</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+    <span class="n">industry</span> <span class="o">=</span> <span class="n">SqliteIndustryRepository</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">industry</span><span class="o">.</span><span class="n">leader</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"架空商事"</span>
+    <span class="k">assert</span> <span class="n">industry</span><span class="o">.</span><span class="n">hhi</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2250</span>
+</code></pre></div>
+<ul>
+<li><code>@pytest.fixture(params=[...])</code> を付けた関数 <code>repository</code> は、テストの準備をするフィクスチャです。テストの引数に <code>repository</code> と書くと、pytest がこの関数を呼び、戻り値を渡します</li>
+<li><code>params</code> に 2 つの値を書いたので、<code>repository</code> を使うテストは、<code>request.param</code> が <code>"メモリ"</code> のときと <code>"SQLite"</code> のときの、2 回ずつ実行されます</li>
+</ul>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'IndustryRepository'
+</code></pre></div>
+<h3 id="green_1">Green: メモリの実装<a class="headerlink" href="#green_1" title="Permanent link">&para;</a></h3>
+<p>先に、約束と、メモリの実装を書きます。<code>import</code> の行を書き換えて、末尾に足します。</p>
+<!-- replay: imports practice/chapter08/repository.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter07.industry</span><span class="w"> </span><span class="kn">import</span> <span class="n">herfindahl_index</span>
+</code></pre></div>
+<!-- replay: add practice/chapter08/repository.py -->
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IndustryRepository</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""業界のリポジトリ"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Industry</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">industry</span><span class="p">:</span> <span class="n">Industry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">InMemoryIndustryRepository</span><span class="p">(</span><span class="n">IndustryRepository</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""業界のリポジトリ（メモリ）"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_industries</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Industry</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Industry</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_industries</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">LookupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"業界 </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> はない"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_industries</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">industry</span><span class="p">:</span> <span class="n">Industry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_industries</span><span class="p">[</span><span class="n">industry</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">industry</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'SqliteIndustryRepository'
+</code></pre></div>
+<p>テストのファイルが、まだない <code>SqliteIndustryRepository</code> を読み込むので、まだ失敗します。メモリの実装は、業界の名前をキーにした辞書に、業界を丸ごと入れるだけです。ない名前は <code>LookupError</code>（探しても見つからないときのエラー）にします。</p>
+<h3 id="green-sqlite">Green: SQLite の実装<a class="headerlink" href="#green-sqlite" title="Permanent link">&para;</a></h3>
+<p>SQLite の実装は、第 7 章の 3 つの表から、業界を <strong>組み立て</strong> ます。末尾に足します。</p>
+<!-- replay: add practice/chapter08/repository.py -->
+<div class="highlight"><pre><span></span><code><span class="n">FIND_SHARES</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT company.name, market_share.share</span>
+<span class="s2">FROM industry</span>
+<span class="s2">JOIN market_share ON market_share.industry_id = industry.id</span>
+<span class="s2">JOIN company ON company.id = market_share.company_id</span>
+<span class="s2">WHERE industry.name = ?</span>
+<span class="s2">ORDER BY market_share.share DESC, company.name</span>
+<span class="s2">"""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SqliteIndustryRepository</span><span class="p">(</span><span class="n">IndustryRepository</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""業界のリポジトリ（SQLite）"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">connection</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_connection</span> <span class="o">=</span> <span class="n">connection</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Industry</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">FIND_SHARES</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">LookupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"業界 </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> はない"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Industry</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">MarketShare</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">industry</span><span class="p">:</span> <span class="n">Industry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">db</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connection</span>
+        <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT OR IGNORE INTO industry (name) VALUES (?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">industry</span><span class="o">.</span><span class="n">name</span><span class="p">,))</span>
+        <span class="p">(</span><span class="n">industry_id</span><span class="p">,)</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+            <span class="s2">"SELECT id FROM industry WHERE name = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">industry</span><span class="o">.</span><span class="n">name</span><span class="p">,)</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+        <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"DELETE FROM market_share WHERE industry_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">industry_id</span><span class="p">,))</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">industry</span><span class="o">.</span><span class="n">shares</span><span class="p">:</span>
+            <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT OR IGNORE INTO company (name) VALUES (?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">company</span><span class="p">,))</span>
+            <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+                <span class="s2">"INSERT INTO market_share (industry_id, company_id, share)"</span>
+                <span class="s2">" SELECT ?, id, ? FROM company WHERE name = ?"</span><span class="p">,</span>
+                <span class="p">(</span><span class="n">industry_id</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">share</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">company</span><span class="p">),</span>
+            <span class="p">)</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>15 passed
+</code></pre></div>
+<ul>
+<li><code>FIND_SHARES</code> の <strong><code>JOIN</code></strong> は、表どうしを、列の値が等しい行でつなぎます。<code>JOIN market_share ON market_share.industry_id = industry.id</code> は、「業界の行に、その業界の市場シェアの行をつなぐ」です。続けて企業の表をつなぐと、1 行に「企業の名前とシェア」がそろいます</li>
+<li><code>ORDER BY market_share.share DESC, company.name</code> は、シェアの大きい順（<code>DESC</code>）、同じなら名前の順に並べます。取り出すたびに順が変わらないようにします</li>
+<li><code>save</code> は、業界と企業を、名前がなければ足し（<code>INSERT OR IGNORE</code>）、その業界の市場シェアをいったん消して（<code>DELETE</code>）、入れ直します。集約を <strong>丸ごと置き換える</strong> ので、「同じ名前の業界を保存すると置き換わる」のテストが、メモリの実装と同じように通ります</li>
+</ul>
+<p>メモリの実装と SQLite の実装は、中身がまったく違います。それでも、同じ 3 つのテストが両方で通ります。これが、約束（Protocol）でつなぐ利点です。</p>
+<h3 id="refactor">Refactor: 完成した実装<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
+<p>完成形 <code>lib/chapter08/forces.py</code>・<code>lib/chapter08/repository.py</code> と見比べてください。章全体のテストは、<code>practice/</code> で書かなかった競争地位の 5 件を含めて、次のとおりです。</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter08
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>20 passed
+</code></pre></div>
+<h3 id="_6">予想の答え合わせ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>数値の問いを確かめます。次の内容を <code>practice/chapter08/answer.py</code> に保存して、<code>uv run python -m practice.chapter08.answer</code> で実行します。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter07.industry</span><span class="w"> </span><span class="kn">import</span> <span class="n">connect</span><span class="p">,</span> <span class="n">load_sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter08.forces</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">POSITION_POLICY</span><span class="p">,</span>
+    <span class="n">FiveForcesAssessment</span><span class="p">,</span>
+    <span class="n">Force</span><span class="p">,</span>
+    <span class="n">classify_position</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter08.repository</span><span class="w"> </span><span class="kn">import</span> <span class="n">SqliteIndustryRepository</span>
+
+<span class="n">ratings</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">Force</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>
+<span class="n">assessment</span> <span class="o">=</span> <span class="n">FiveForcesAssessment</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="n">ratings</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">force</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">force</span> <span class="ow">in</span> <span class="n">assessment</span><span class="o">.</span><span class="n">strongest</span><span class="p">()],</span> <span class="n">assessment</span><span class="o">.</span><span class="n">pressure</span><span class="p">())</span>
+<span class="n">companies</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"架空商事"</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"A社"</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"C社"</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"D社"</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">large</span><span class="p">,</span> <span class="n">unique</span> <span class="ow">in</span> <span class="n">companies</span><span class="p">:</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">classify_position</span><span class="p">(</span><span class="n">large</span><span class="p">,</span> <span class="n">unique</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">position</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">POSITION_POLICY</span><span class="p">[</span><span class="n">position</span><span class="p">])</span>
+<span class="n">connection</span> <span class="o">=</span> <span class="n">connect</span><span class="p">()</span>
+<span class="n">load_sample</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+<span class="n">industry</span> <span class="o">=</span> <span class="n">SqliteIndustryRepository</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">industry</span><span class="o">.</span><span class="n">leader</span><span class="p">(),</span> <span class="n">industry</span><span class="o">.</span><span class="n">hhi</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>['代替品の脅威', '買い手の交渉力'] 14
+架空商事 リーダー 市場全体を広げ、全方位でシェアを守る
+A社 チャレンジャー リーダーと違う価値で、シェアを奪う
+C社 ニッチャー 特定の市場に集中し、その中で首位になる
+D社 フォロワー 上位の企業に学び、費用を抑えて利益を出す
+架空商事 2250.0
+</code></pre></div>
+<ul>
+<li><code>dict(zip(Force, [2, 4, 4, 1, 3]))</code> は、5 つの競争要因を定義の順に、評価と組にした辞書です</li>
+<li>1 つ目の問い: 代替品の脅威と買い手の交渉力が、ともに 4 で、もっとも強い要因です。合計は 14 です。架空商事は、外食や調理済みの食品と比べたときの価値と、量販店との交渉に、手を打つ必要があります</li>
+<li>2 つ目の問い: 4 社は、4 つの競争地位に 1 社ずつ入ります</li>
+<li>最後の行は、第 7 章の共通データを、リポジトリから <code>Industry</code> として取り出した結果です。表から組み立てた業界に、メソッドで首位とハーフィンダール指数を聞けます</li>
+</ul>
+<p>クラス図は、実装から <strong>生成した</strong> ものです。手で描いた図と見比べてください。</p>
+<!-- diagram: ch08-repository -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjExNzNweDtoZWlnaHQ6MzA1cHg7YmFja2dyb3VuZDojRkZGRkZGOyIgd2lkdGg9IjExNzNweCIgaGVpZ2h0PSIzMDVweCIgdmlld0JveD0iMCAwIDExNzMgMzA1IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjQ4OS41OTEiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTg3LjQ4OSIgZm9udC13ZWlnaHQ9IjcwMCI+5qWt55WM44Go44Oq44Od44K444OI44Oq77yI56ysIDgg56ug77yJPC90ZXh0PjwvZz48IS0tY2xhc3MgSW5kdXN0cnktLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJJbmR1c3RyeSIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjMiPjxyZWN0IHg9IjQzLjg3IiB5PSI0NC4yOTciIHdpZHRoPSIxNDUuNTg2IiBoZWlnaHQ9Ijk2Ljg5MSIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjU4Ljg3IiBjeT0iNjAuMjk3IiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iI0FERDFCMiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwYXRoIGQ9Ik02MS44MzksNjUuOTM4IFE2MS4yNjEsNjYuMjM0IDYwLjYyLDY2LjM3NSBRNTkuOTc5LDY2LjUzMSA1OS4yNzYsNjYuNTMxIFE1Ni43NzYsNjYuNTMxIDU1LjQ0OCw2NC44OTEgUTU0LjEzNiw2My4yMzQgNTQuMTM2LDYwLjEwOSBRNTQuMTM2LDU2Ljk4NCA1NS40NDgsNTUuMzI4IFE1Ni43NzYsNTMuNjcyIDU5LjI3Niw1My42NzIgUTU5Ljk3OSw1My42NzIgNjAuNjIsNTMuODI4IFE2MS4yNzYsNTMuOTg0IDYxLjgzOSw1NC4yODEgTDYxLjgzOSw1NyBRNjEuMjE0LDU2LjQyMiA2MC42Miw1Ni4xNTYgUTYwLjAyNiw1NS44NzUgNTkuNDAxLDU1Ljg3NSBRNTguMDU4LDU1Ljg3NSA1Ny4zNyw1Ni45NTMgUTU2LjY4Myw1OC4wMTYgNTYuNjgzLDYwLjEwOSBRNTYuNjgzLDYyLjIwMyA1Ny4zNyw2My4yODEgUTU4LjA1OCw2NC4zNDQgNTkuNDAxLDY0LjM0NCBRNjAuMDI2LDY0LjM0NCA2MC42Miw2NC4wNzggUTYxLjIxNCw2My43OTcgNjEuODM5LDYzLjIxOSBMNjEuODM5LDY1LjkzOCBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjcyLjg3IiB5PSI2NS4xNDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjExMy41ODYiPkluZHVzdHJ544CM5qWt55WM44CNPC90ZXh0PjxsaW5lIHgxPSI0NC44NyIgeTE9Ijc2LjI5NyIgeDI9IjE4OC40NTYiIHkyPSI3Ni4yOTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iNTQuODciIGN5PSI4OS45NDUiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSI2My44NyIgeT0iOTMuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI2Ny40MDkiPm5hbWU6IHN0cjwvdGV4dD48bGluZSB4MT0iNDQuODciIHkxPSIxMDAuNTk0IiB4Mj0iMTg4LjQ1NiIgeTI9IjEwMC41OTQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX01FVEhPRCI+PGVsbGlwc2UgY3g9IjU0Ljg3IiBjeT0iMTE0LjI0MiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjODRCRTg0IiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjYzLjg3IiB5PSIxMTcuNTg5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI3My4xNzkiPmhoaSgpOiBmbG9hdDwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19NRVRIT0QiPjxlbGxpcHNlIGN4PSI1NC44NyIgY3k9IjEzMC41MzkiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzg0QkU4NCIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSI2My44NyIgeT0iMTMzLjg4NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODIuOTY4Ij5sZWFkZXIoKTogc3RyPC90ZXh0PjwvZz48IS0tY2xhc3MgTWFya2V0U2hhcmUtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJNYXJrZXRTaGFyZSIgaWQ9ImVudDAwMDIiIGRhdGEtc291cmNlLWxpbmU9IjgiPjxyZWN0IHg9IjciIHk9IjIxOC4xODciIHdpZHRoPSIyMTkuMzMyIiBoZWlnaHQ9IjcyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjIyIiBjeT0iMjM0LjE4NyIgcng9IjExIiByeT0iMTEiIGZpbGw9IiNBREQxQjIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cGF0aCBkPSJNMjQuOTY5LDIzOS44MjggUTI0LjM5MSwyNDAuMTI0IDIzLjc1LDI0MC4yNjUgUTIzLjEwOSwyNDAuNDIxIDIyLjQwNiwyNDAuNDIxIFExOS45MDYsMjQwLjQyMSAxOC41NzgsMjM4Ljc4MSBRMTcuMjY2LDIzNy4xMjQgMTcuMjY2LDIzMy45OTkgUTE3LjI2NiwyMzAuODc0IDE4LjU3OCwyMjkuMjE4IFExOS45MDYsMjI3LjU2MiAyMi40MDYsMjI3LjU2MiBRMjMuMTA5LDIyNy41NjIgMjMuNzUsMjI3LjcxOCBRMjQuNDA2LDIyNy44NzQgMjQuOTY5LDIyOC4xNzEgTDI0Ljk2OSwyMzAuODkgUTI0LjM0NCwyMzAuMzEyIDIzLjc1LDIzMC4wNDYgUTIzLjE1NiwyMjkuNzY1IDIyLjUzMSwyMjkuNzY1IFEyMS4xODgsMjI5Ljc2NSAyMC41LDIzMC44NDMgUTE5LjgxMywyMzEuOTA2IDE5LjgxMywyMzMuOTk5IFExOS44MTMsMjM2LjA5MyAyMC41LDIzNy4xNzEgUTIxLjE4OCwyMzguMjM0IDIyLjUzMSwyMzguMjM0IFEyMy4xNTYsMjM4LjIzNCAyMy43NSwyMzcuOTY4IFEyNC4zNDQsMjM3LjY4NyAyNC45NjksMjM3LjEwOSBMMjQuOTY5LDIzOS44MjggWiAiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSIzNiIgeT0iMjM5LjAzNCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTg3LjMzMiI+TWFya2V0U2hhcmXjgIzluILloLTjgrfjgqfjgqLjgI08L3RleHQ+PGxpbmUgeDE9IjgiIHkxPSIyNTAuMTg3IiB4Mj0iMjI1LjMzMiIgeTI9IjI1MC4xODciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIyNjMuODM1IiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjI2Ny4xODIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjkyLjIzIj5jb21wYW55OiBzdHI8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfRklFTEQiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI4MC4xMzIiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMjgzLjQ3OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNzkuNzM0Ij5zaGFyZTogZmxvYXQ8L3RleHQ+PC9nPjwhLS1jbGFzcyBJbmR1c3RyeVJlcG9zaXRvcnktLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJJbmR1c3RyeVJlcG9zaXRvcnkiIGlkPSJlbnQwMDAzIiBkYXRhLXNvdXJjZS1saW5lPSIxMiI+PHJlY3QgeD0iNTY0LjM0IiB5PSI1Ni40MzciIHdpZHRoPSIzMDQuNjU4IiBoZWlnaHQ9IjcyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjU3OS4zNCIgY3k9IjcyLjQzNyIgcng9IjExIiByeT0iMTEiIGZpbGw9IiNCNEE3RTUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cGF0aCBkPSJNNTc1LjI2Miw2OC4yMDIgTDU3NS4yNjIsNjYuMDQ2IEw1ODIuNjUzLDY2LjA0NiBMNTgyLjY1Myw2OC4yMDIgTDU4MC4xODQsNjguMjAyIEw1ODAuMTg0LDc2LjI4MSBMNTgyLjY1Myw3Ni4yODEgTDU4Mi42NTMsNzguNDM3IEw1NzUuMjYyLDc4LjQzNyBMNTc1LjI2Miw3Ni4yODEgTDU3Ny43MzEsNzYuMjgxIEw1NzcuNzMxLDY4LjIwMiBMNTc1LjI2Miw2OC4yMDIgWiAiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSI1OTMuMzQiIHk9Ijc3LjI4NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjcyLjY1OCIgZm9udC1zdHlsZT0iaXRhbGljIj5JbmR1c3RyeVJlcG9zaXRvcnnjgIzmpa3nlYzjga7jg6rjg53jgrjjg4jjg6rjgI08L3RleHQ+PGxpbmUgeDE9IjU2NS4zNCIgeTE9Ijg4LjQzNyIgeDI9Ijg2Ny45OTgiIHkyPSI4OC40MzciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX01FVEhPRCI+PGVsbGlwc2UgY3g9IjU3NS4zNCIgY3k9IjEwMi4wODUiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzg0QkU4NCIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSI1ODQuMzQiIHk9IjEwNS40MzIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE3MS42NjQiPmZpbmQobmFtZTogc3RyKTogSW5kdXN0cnk8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfTUVUSE9EIj48ZWxsaXBzZSBjeD0iNTc1LjM0IiBjeT0iMTE4LjM4MiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjODRCRTg0IiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjU4NC4zNCIgeT0iMTIxLjcyOSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjEzLjQ4NiI+c2F2ZShpbmR1c3RyeTogSW5kdXN0cnkpOiBOb25lPC90ZXh0PjwvZz48IS0tY2xhc3MgSW5NZW1vcnlJbmR1c3RyeVJlcG9zaXRvcnktLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJJbk1lbW9yeUluZHVzdHJ5UmVwb3NpdG9yeSIgaWQ9ImVudDAwMDQiIGRhdGEtc291cmNlLWxpbmU9IjE2Ij48cmVjdCB4PSIyNjEuMzciIHk9IjIxOC4xODciIHdpZHRoPSI0NDQuNTk2IiBoZWlnaHQ9IjcyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjI3Ni4zNyIgY3k9IjIzNC4xODciIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjQUREMUIyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBhdGggZD0iTTI3OS4zMzksMjM5LjgyOCBRMjc4Ljc2MSwyNDAuMTI0IDI3OC4xMiwyNDAuMjY1IFEyNzcuNDc5LDI0MC40MjEgMjc2Ljc3NiwyNDAuNDIxIFEyNzQuMjc2LDI0MC40MjEgMjcyLjk0OCwyMzguNzgxIFEyNzEuNjM2LDIzNy4xMjQgMjcxLjYzNiwyMzMuOTk5IFEyNzEuNjM2LDIzMC44NzQgMjcyLjk0OCwyMjkuMjE4IFEyNzQuMjc2LDIyNy41NjIgMjc2Ljc3NiwyMjcuNTYyIFEyNzcuNDc5LDIyNy41NjIgMjc4LjEyLDIyNy43MTggUTI3OC43NzYsMjI3Ljg3NCAyNzkuMzM5LDIyOC4xNzEgTDI3OS4zMzksMjMwLjg5IFEyNzguNzE0LDIzMC4zMTIgMjc4LjEyLDIzMC4wNDYgUTI3Ny41MjYsMjI5Ljc2NSAyNzYuOTAxLDIyOS43NjUgUTI3NS41NTgsMjI5Ljc2NSAyNzQuODcsMjMwLjg0MyBRMjc0LjE4MywyMzEuOTA2IDI3NC4xODMsMjMzLjk5OSBRMjc0LjE4MywyMzYuMDkzIDI3NC44NywyMzcuMTcxIFEyNzUuNTU4LDIzOC4yMzQgMjc2LjkwMSwyMzguMjM0IFEyNzcuNTI2LDIzOC4yMzQgMjc4LjEyLDIzNy45NjggUTI3OC43MTQsMjM3LjY4NyAyNzkuMzM5LDIzNy4xMDkgTDI3OS4zMzksMjM5LjgyOCBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjI5MC4zNyIgeT0iMjM5LjAzNCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNDEyLjU5NiI+SW5NZW1vcnlJbmR1c3RyeVJlcG9zaXRvcnnjgIzmpa3nlYzjga7jg6rjg53jgrjjg4jjg6rvvIjjg6Hjg6Ljg6rvvInjgI08L3RleHQ+PGxpbmUgeDE9IjI2Mi4zNyIgeTE9IjI1MC4xODciIHgyPSI3MDQuOTY2IiB5Mj0iMjUwLjE4NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfTUVUSE9EIj48ZWxsaXBzZSBjeD0iMjcyLjM3IiBjeT0iMjYzLjgzNSIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjODRCRTg0IiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI4MS4zNyIgeT0iMjY3LjE4MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTcxLjY2NCI+ZmluZChuYW1lOiBzdHIpOiBJbmR1c3RyeTwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19NRVRIT0QiPjxlbGxpcHNlIGN4PSIyNzIuMzciIGN5PSIyODAuMTMyIiByeD0iMyIgcnk9IjMiIGZpbGw9IiM4NEJFODQiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjgxLjM3IiB5PSIyODMuNDc5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyMTMuNDg2Ij5zYXZlKGluZHVzdHJ5OiBJbmR1c3RyeSk6IE5vbmU8L3RleHQ+PC9nPjwhLS1jbGFzcyBTcWxpdGVJbmR1c3RyeVJlcG9zaXRvcnktLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJTcWxpdGVJbmR1c3RyeVJlcG9zaXRvcnkiIGlkPSJlbnQwMDA1IiBkYXRhLXNvdXJjZS1saW5lPSIyMCI+PHJlY3QgeD0iNzQwLjY2IiB5PSIyMTguMTg3IiB3aWR0aD0iNDE4LjAxMSIgaGVpZ2h0PSI3Mi41OTQiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjxlbGxpcHNlIGN4PSI3NTUuNjYiIGN5PSIyMzQuMTg3IiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iI0FERDFCMiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwYXRoIGQ9Ik03NTguNjI5LDIzOS44MjggUTc1OC4wNTEsMjQwLjEyNCA3NTcuNDEsMjQwLjI2NSBRNzU2Ljc2OSwyNDAuNDIxIDc1Ni4wNjYsMjQwLjQyMSBRNzUzLjU2NiwyNDAuNDIxIDc1Mi4yMzgsMjM4Ljc4MSBRNzUwLjkyNiwyMzcuMTI0IDc1MC45MjYsMjMzLjk5OSBRNzUwLjkyNiwyMzAuODc0IDc1Mi4yMzgsMjI5LjIxOCBRNzUzLjU2NiwyMjcuNTYyIDc1Ni4wNjYsMjI3LjU2MiBRNzU2Ljc2OSwyMjcuNTYyIDc1Ny40MSwyMjcuNzE4IFE3NTguMDY2LDIyNy44NzQgNzU4LjYyOSwyMjguMTcxIEw3NTguNjI5LDIzMC44OSBRNzU4LjAwNCwyMzAuMzEyIDc1Ny40MSwyMzAuMDQ2IFE3NTYuODE2LDIyOS43NjUgNzU2LjE5MSwyMjkuNzY1IFE3NTQuODQ4LDIyOS43NjUgNzU0LjE2LDIzMC44NDMgUTc1My40NzMsMjMxLjkwNiA3NTMuNDczLDIzMy45OTkgUTc1My40NzMsMjM2LjA5MyA3NTQuMTYsMjM3LjE3MSBRNzU0Ljg0OCwyMzguMjM0IDc1Ni4xOTEsMjM4LjIzNCBRNzU2LjgxNiwyMzguMjM0IDc1Ny40MSwyMzcuOTY4IFE3NTguMDA0LDIzNy42ODcgNzU4LjYyOSwyMzcuMTA5IEw3NTguNjI5LDIzOS44MjggWiAiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSI3NjkuNjYiIHk9IjIzOS4wMzQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjM4Ni4wMTEiPlNxbGl0ZUluZHVzdHJ5UmVwb3NpdG9yeeOAjOalreeVjOOBruODquODneOCuOODiOODqu+8iFNRTGl0Ze+8ieOAjTwvdGV4dD48bGluZSB4MT0iNzQxLjY2IiB5MT0iMjUwLjE4NyIgeDI9IjExNTcuNjcxIiB5Mj0iMjUwLjE4NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfTUVUSE9EIj48ZWxsaXBzZSBjeD0iNzUxLjY2IiBjeT0iMjYzLjgzNSIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjODRCRTg0IiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9Ijc2MC42NiIgeT0iMjY3LjE4MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTcxLjY2NCI+ZmluZChuYW1lOiBzdHIpOiBJbmR1c3RyeTwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19NRVRIT0QiPjxlbGxpcHNlIGN4PSI3NTEuNjYiIGN5PSIyODAuMTMyIiByeD0iMyIgcnk9IjMiIGZpbGw9IiM4NEJFODQiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNzYwLjY2IiB5PSIyODMuNDc5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyMTMuNDg2Ij5zYXZlKGluZHVzdHJ5OiBJbmR1c3RyeSk6IE5vbmU8L3RleHQ+PC9nPjwhLS1saW5rIEluZHVzdHJ5IHRvIE1hcmtldFNoYXJlLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDIiIGlkPSJsbms2IiBkYXRhLXNvdXJjZS1saW5lPSIyNCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0xMTYuNjcsMTQxLjY2NyBDMTE2LjY3LDE2Ni4xMDcgMTE2LjY3LDE5MC4zMzcgMTE2LjY3LDIxMi43NzciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJJbmR1c3RyeS10by1NYXJrZXRTaGFyZSIgY29kZUxpbmU9IjI0Ii8+PHBvbHlnb24gcG9pbnRzPSIxMTYuNjcsMjE3Ljc3NywxMjAuNjcsMjA4Ljc3NywxMTYuNjcsMjEyLjc3NywxMTIuNjcsMjA4Ljc3NywxMTYuNjcsMjE3Ljc3NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIxMTcuNjciIHk9IjE4NC4yNTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjQzLjA5NCI+c2hhcmVzPC90ZXh0Pjx0ZXh0IHg9IjExMC4xOTgiIHk9IjIwNy4yNTciIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiPio8L3RleHQ+PC9nPjwhLS1yZXZlcnNlIGxpbmsgSW5kdXN0cnlSZXBvc2l0b3J5IHRvIEluTWVtb3J5SW5kdXN0cnlSZXBvc2l0b3J5LS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDMiIGRhdGEtZW50aXR5LTI9ImVudDAwMDQiIGlkPSJsbms3IiBkYXRhLXNvdXJjZS1saW5lPSIyNSIgZGF0YS1saW5rLXR5cGU9ImV4dGVuc2lvbiI+PHBhdGggZD0iTTY0OS44MjMsMTM5LjU2NCBDNjExLjMyMywxNjUuOTU0IDU3My45NiwxOTEuNTc3IDUzNS41MSwyMTcuOTM3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWRhc2hhcnJheTo3LDc7IiBmaWxsPSJub25lIiBpZD0iSW5kdXN0cnlSZXBvc2l0b3J5LWJhY2t0by1Jbk1lbW9yeUluZHVzdHJ5UmVwb3NpdG9yeSIgY29kZUxpbmU9IjI1Ii8+PHBvbHlnb24gcG9pbnRzPSI2NjQuNjcsMTI5LjM4Nyw2NDYuNDMxLDEzNC42MTUsNjUzLjIxNSwxNDQuNTEzLDY2NC42NywxMjkuMzg3IiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tcmV2ZXJzZSBsaW5rIEluZHVzdHJ5UmVwb3NpdG9yeSB0byBTcWxpdGVJbmR1c3RyeVJlcG9zaXRvcnktLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNSIgaWQ9ImxuazgiIGRhdGEtc291cmNlLWxpbmU9IjI2IiBkYXRhLWxpbmstdHlwZT0iZXh0ZW5zaW9uIj48cGF0aCBkPSJNNzgzLjUxNiwxMzkuNTY2IEM4MjIuMDA2LDE2NS45NTYgODU5LjM3LDE5MS41NzcgODk3LjgyLDIxNy45MzciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtZGFzaGFycmF5OjcsNzsiIGZpbGw9Im5vbmUiIGlkPSJJbmR1c3RyeVJlcG9zaXRvcnktYmFja3RvLVNxbGl0ZUluZHVzdHJ5UmVwb3NpdG9yeSIgY29kZUxpbmU9IjI2Ii8+PHBvbHlnb24gcG9pbnRzPSI3NjguNjcsMTI5LjM4Nyw3ODAuMTIzLDE0NC41MTQsNzg2LjkwOSwxMzQuNjE3LDc2OC42NywxMjkuMzg3IiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48P3BsYW50dW1sLXNyYyBoTEJESWlEMDRCeGRBT1FTZWpBVWZPWnRXWE1xSngwY0t4QU9SNjlzNU84TXNrSklHWnJ3NTZmMTVBc1UxN2xlc29tcm54dzJjemVxaUhZWHc2cmNQLVJ4Y0hyMVhPRm1TVi1JdDBuYXpyNzZKcEEtYlQ1NG5acUxwd1V6UDNvNk5LWVVYX0RmTnhFZlhPMmtCcTltcUp0MVc2a2NHcFc3bFN3aVNvdzJLN082SXgzRWpHdzRHclEwSXNxNzY3Nm4xWWZMaU1ySk93aTZCU1NaR2dLRTRXazN6MktqanBGUzFXYkVLSkhqNGcyMmRhc1lzVjFESGt5b1VmM0hBRUNlRDJyZUpDX3IyR2lwOWZ1TUNnUXNIZmQwZTRMQ3A1S1ZlLXpuQWhvWV9reGhzWkJNN1VMMzJ6OE1QUFFuQ2dYeVA3c2YwZEExMWJ0Y1VLS3I3TmVDU3hUcnJhMU4wTXdhSXRzSVpFemFGNWg0X0xuYzZUUV9vTXNVRUxKV2ZjQVJIbVRnZ2cycTNFUmxFYlY3THdkaVd4d2pWeGtLc2pUWFNFcTd2aHNoUWxNTjNQUUViNWR2MTAwMD8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+<p>見比べる観点です。</p>
+<ul>
+<li><strong>インターフェースと実現</strong>: <code>IndustryRepository</code> は <code>interface</code> の箱で、2 つの実装から点線の白い三角の矢印が向かいます。矢印は「約束を守る側」から「約束」へ向かいます</li>
+<li><strong>集約の中身</strong>: <code>Industry</code> から <code>MarketShare</code> へ、多重度 <code>*</code> の関連があります。リポジトリは、業界を <code>MarketShare</code> ごと保存し、取り出します。<code>MarketShare</code> だけを保存する操作はありません</li>
+<li><strong>リポジトリと業界の関係</strong>: リポジトリの操作の引数と戻り値に、<code>Industry</code> が出てきます。リポジトリは業界を「持つ」のではなく「出し入れする」ので、関連の線ではなく、操作の型として現れます</li>
+</ul>
+<h2 id="86">8.6 規則で言うと<a class="headerlink" href="#86" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>集約は、リポジトリで丸ごと出し入れする。</strong> 表への分け方と SQL は、リポジトリの中に閉じ込める</li>
+<li><strong>リポジトリの約束を Protocol で書き、実装を差し替えられるようにする。</strong> テストは約束に向けて書き、すべての実装に流す</li>
+<li><strong>2 軸の分類は、どの枠組みでも同じ形で書く。</strong> PPM（第 5 章）と競争地位は、軸が違うだけ</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混同しやすい点</th>
+<th style="text-align: left;">モデルの違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">チャレンジャーとニッチャー</td>
+<td style="text-align: left;">2 軸のどちらが「高い」か。チャレンジャーは量が多く質が高くない、ニッチャーは量が少なく質が高い</td>
+</tr>
+<tr>
+<td style="text-align: left;">新規参入の脅威と業界内の競争</td>
+<td style="text-align: left;">新規参入は業界の外から入ってくる企業の力、業界内の競争はすでにいる企業どうしの力</td>
+</tr>
+<tr>
+<td style="text-align: left;">リポジトリとテーブル</td>
+<td style="text-align: left;">テーブルは表 1 つ、リポジトリは集約 1 つ（複数の表にまたがる）を単位にする</td>
+</tr>
+</tbody>
+</table>
+<p><strong>このモデルが成り立たない場面</strong>: 5 つの競争要因の評価は、評価する人の判断です。1〜5 の数値を足した合計は目安で、要因どうしの重みの違い（ある業界では買い手の力が決定的、など）を表しません。また、競争地位の 2 軸の「多い・高い」も、判断を <code>bool</code> にしたものです。判断の根拠（何をもって独自性が高いとしたか）は、別に記録しておく必要があります。</p>
+<h2 id="87">8.7 練習問題<a class="headerlink" href="#87" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想起</td>
+<td style="text-align: left;">本文を閉じて、<code>IndustryRepository</code> と <code>InMemoryIndustryRepository</code> を書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">業界の名前の一覧を返す操作 <code>names() -&gt; list[str]</code> を、メモリの実装に足してください。名前の順に並べます</td>
+</tr>
+<tr>
+<td style="text-align: left;">交互</td>
+<td style="text-align: left;">第 6 章の <code>Portfolio</code>（事業ポートフォリオ）も集約でした。事業ポートフォリオのリポジトリを作るとき、<code>Business</code> だけを保存する操作を作らないのは、なぜでしょうか</td>
+</tr>
+<tr>
+<td style="text-align: left;">図</td>
+<td style="text-align: left;">5 つの競争要因の評価（<code>FiveForcesAssessment</code>）を保存する表を、ER 図に描いてください。業界ごとに、5 つの要因の評価を 1 行ずつ持ちます</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>解答（先に自分で取り組んでから、開いてください）</summary>
+<p><strong>想起</strong>: 約束（<code>Protocol</code>）の 2 つの操作の名前と型が、実装と一致しているか、実装が <code>(IndustryRepository)</code> を明示しているかを確かめてください。</p>
+<p><strong>生成</strong>: 辞書のキーを並べ替えます。約束にも足すなら、SQLite の実装にも足す必要があります。</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">NamedRepository</span><span class="p">(</span><span class="n">InMemoryIndustryRepository</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_industries</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_業界の名前を名前の順に返す</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">repository</span> <span class="o">=</span> <span class="n">NamedRepository</span><span class="p">()</span>
+    <span class="n">repository</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Industry</span><span class="p">(</span><span class="s2">"業務用厨房機器"</span><span class="p">,</span> <span class="p">()))</span>
+    <span class="n">repository</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Industry</span><span class="p">(</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="p">()))</span>
+    <span class="k">assert</span> <span class="n">repository</span><span class="o">.</span><span class="n">names</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"家庭用調理家電"</span><span class="p">,</span> <span class="s2">"業務用厨房機器"</span><span class="p">]</span>
+</code></pre></div>
+<p><strong>交互</strong>: <code>Business</code> だけを保存すると、事業の番号が重ならない、という規則（第 6 章）を、集約の根（<code>Portfolio</code>）が確かめないまま変えられてしまいます。集約は、規則を守る単位なので、丸ごと出し入れします。</p>
+<p><strong>図</strong>: 業界と競争要因の組が主キーで、評価に <code>CHECK</code> を付けます。</p>
+<p><!-- diagram: manual -->
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjI3OHB4O2hlaWdodDoyNjVweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iMjc4cHgiIGhlaWdodD0iMjY1cHgiIHZpZXdCb3g9IjAgMCAyNzggMjY1IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48IS0tY2xhc3MgaW5kdXN0cnktLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJpbmR1c3RyeSIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjIiPjxyZWN0IHg9IjU4LjU4IiB5PSI3IiB3aWR0aD0iMTUzLjAxOSIgaGVpZ2h0PSI3NC44OTEiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9Ijc4LjQxNiIgeT0iMjQuOTk1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMTMuMzQ2Ij5pbmR1c3RyeeOAjOalreeVjOOAjTwvdGV4dD48bGluZSB4MT0iNTkuNTgiIHkxPSIzMy4yOTciIHgyPSIyMTAuNTk5IiB5Mj0iMzMuMjk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjY5LjU4IiBjeT0iNDYuOTQ1IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNzguNTgiIHk9IjUwLjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTI3LjAxOSI+aWQgOiBJTlRFR0VSIMKrUEvCuzwvdGV4dD48bGluZSB4MT0iNTkuNTgiIHkxPSI1Ny41OTQiIHgyPSIyMTAuNTk5IiB5Mj0iNTcuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSI2OS41OCIgY3k9IjcxLjI0MiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9Ijc4LjU4IiB5PSI3NC41ODkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijg4Ljg2Ij5uYW1lIDogVEVYVDwvdGV4dD48L2c+PCEtLWNsYXNzIGZvcmNlX3JhdGluZy0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9ImZvcmNlX3JhdGluZyIgaWQ9ImVudDAwMDIiIGRhdGEtc291cmNlLWxpbmU9IjciPjxyZWN0IHg9IjciIHk9IjE1OC44OSIgd2lkdGg9IjI1Ni4xOCIgaGVpZ2h0PSI5MS4xODgiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjMwLjA3MyIgeT0iMTc2Ljg4NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjEwLjAzNCI+Zm9yY2VfcmF0aW5n44CM56u25LqJ6KaB5Zug44Gu6KmV5L6h44CNPC90ZXh0PjxsaW5lIHgxPSI4IiB5MT0iMTg1LjE4NyIgeDI9IjI2Mi4xOCIgeTI9IjE4NS4xODciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIxOTguODM1IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjIwMi4xODIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjIzMC4xOCI+aW5kdXN0cnlfaWQgOiBJTlRFR0VSIMKrUEvCuyDCq0ZLwrs8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjIxNS4xMzIiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMjE4LjQ3OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTIzLjkyMiI+Zm9yY2UgOiBURVhUIMKrUEvCuzwvdGV4dD48bGluZSB4MT0iOCIgeTE9IjIyNS43ODEiIHgyPSIyNjIuMTgiIHkyPSIyMjUuNzgxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjIzOS40MjkiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMjQyLjc3NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTE2LjUxMiI+cmF0aW5nIDogSU5URUdFUjwvdGV4dD48L2c+PCEtLWxpbmsgaW5kdXN0cnkgdG8gZm9yY2VfcmF0aW5nLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDIiIGlkPSJsbmszIiBkYXRhLXNvdXJjZS1saW5lPSIxMyIgZGF0YS1saW5rLXR5cGU9ImNyb3dmb290Ij48cGF0aCBkPSJNMTM1LjA5LDkwLjEgQzEzNS4wOSwxMTIuOSAxMzUuMDksMTE2LjM3IDEzNS4wOSwxNDAuNTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJpbmR1c3RyeS1mb3JjZV9yYXRpbmciIGNvZGVMaW5lPSIxMyIvPjxsaW5lIHgxPSIxMzEuMDkiIHkxPSI4Ni4xIiB4Mj0iMTM5LjA5IiB5Mj0iODYuMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxMzEuMDkiIHkxPSI4OS4xIiB4Mj0iMTM5LjA5IiB5Mj0iODkuMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxMzUuMDkiIHkxPSI5MC4xIiB4Mj0iMTM1LjA5IiB5Mj0iODIuMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxMzUuMDkiIHkxPSIxNTAuNTciIHgyPSIxNDEuMDkiIHkyPSIxNTguNTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTM1LjA5IiB5MT0iMTUwLjU3IiB4Mj0iMTI5LjA5IiB5Mj0iMTU4LjU3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjEzNS4wOSIgeTE9IjE1MC41NyIgeDI9IjEzNS4wOSIgeTI9IjE1OC41NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxlbGxpcHNlIGN4PSIxMzUuMDkiIGN5PSIxNDQuNTciIHJ4PSI0IiByeT0iNCIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjx0ZXh0IHg9IjEzNi4wOSIgeT0iMTI0Ljk1NyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNzEuNjE0Ij5pbmR1c3RyeV9pZDwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgb3lYQ0lMTDhwWW5BcGFkYklpcWhvSW9mTDUzQXA0aWZCSXVmZ2RwU3FGRGl3VGhkS3RpVURfR2dBSUdNQXkwYTVBZ3ZqMUdvS25JaTUzcHpHYnBUTk9DS1I2bTJsRXRpazdIcldIOXZZUmNmR0FhR3J1V0doYmd1ZU1kdkhTY2Z5S005OVBidndLMjNkd19VemNITnZ1amJaS3pkQnRaU2tFeDVvZ2JGellzNHNPRWk1YzhOckU5dUI5TzJBSlVHdExlR1JMMlJLTG00REdjazQtV2lrNVRnUWRIcnl3akhoUkgyalgwMD8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+</details>
+<h2 id="88">8.8 振り返り<a class="headerlink" href="#88" title="Permanent link">&para;</a></h2>
+<ul>
+<li>予想のクラス図で、リポジトリと業界を、関連の線で結びませんでしたか。リポジトリは業界を「持つ」ものでしょうか</li>
+</ul>
+<h2 id="89">8.9 まとめ<a class="headerlink" href="#89" title="Permanent link">&para;</a></h2>
+<ul>
+<li>5 つの競争要因の評価を値オブジェクトにし、競争地位を 2 軸の <code>match</code> で分けた</li>
+<li>業界を集約にし、Protocol で約束したリポジトリを、メモリと SQLite の 2 つで実装した</li>
+<li>フィクスチャで同じテストを両方の実装に流し、<code>JOIN</code> で 3 つの表から業界を組み立てた</li>
+</ul>
+<p>第 9 章では、表の分け方の規則である <strong>正規化</strong> と、表に持たずに計算で求める <strong>導出属性</strong> を学び、価値連鎖のマージンを SQL で求めます。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-business-management-theory" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
