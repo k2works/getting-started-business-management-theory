@@ -41,8 +41,9 @@
 
 - UML の図は PlantUML で書く。図の直前に目印を置く。`<!-- diagram: 名前 -->` は実装から生成する図（手で書き換えない。`render_diagrams` で作り直す）、`<!-- diagram: manual -->` は手で書く図（アクティビティ図、予想の白紙の枠、練習問題の解答の図など）
 - 「予想する」で読者にモデルの図を手で描かせ、「予想の答え合わせ」で生成した図を見せて、見比べる観点を書く。**生成した図を「予想する」の節やそれより前に置かない**（`render_diagrams --check` が検査する）
-- 登録できる図は 4 種類（`article_tools.render_diagrams`）。`er_diagram(接続, [表…])`（スキーマを読み込んだ SQLite から。表の用語は `CREATE TABLE 名前 (  -- 用語` のコメントに書く）、`class_diagram`（`Protocol` を明示して継承したクラスは実現の矢印になる。`boundary=("名前", [クラス…])` で集約の境界を描き、境界の中どうしの関連を `*--` にする）、`object_diagram`（値の組み合わせ。同じインスタンスは 1 つの箱）、`state_diagram`（`{状態: {出来事: 次の状態}}` の遷移表から描く）
+- 登録できる図は 4 種類（`article_tools.render_diagrams`）。`er_diagram(接続, [表…])`（スキーマを読み込んだ SQLite から。表の用語は `CREATE TABLE 名前 (  -- 用語` のコメントに書く）、`class_diagram`（`Protocol` を明示して継承したクラスは実現の矢印になる。`boundary=("名前", [クラス…])` で集約の境界を描き、境界の中どうしの関連を `*--` にする。型引数を持つクラスは `History[T]` と書き、型引数を与えた型への関連には `History[Position]` を添える。図にあるクラスを返す導出属性は `/ 名前` の関連、クラスメソッドは `{static}`、呼び出せるものの型は `Callable[[A], B]` になる）、`object_diagram`（値の組み合わせ。同じインスタンスは 1 つの箱）、`state_diagram`（`{状態: {出来事: 次の状態}}` の遷移表から描く）
 - スキーマは章ごとの Python の定数（`SCHEMA` など）に書き、記事の照合の対象にする。共通データは `data/` の CSV に置き、`test/data/` で整合を確かめる
+- 履歴（有効期間）は「始まりを含み、終わりを含まない」にそろえる。表では `valid_from`・`valid_to`（`NULL` は続いている行）と、`valid_from <= :day AND (valid_to IS NULL OR :day < valid_to)` の条件にする（第 14 章）
 - 章は 700 行以内にする。2 回目以降の同じ形（2 軸の分類・遷移の表）は、`practice/` の手順にせず、完成形を読む形にする。超えたら、途中の段階のコードと図を「学びが変わるところ」だけに絞る
 - クラスの docstring の 1 行目は、理論の用語だけを書く（図の `Company「企業」` になる）
 - 記事の手順は、記事のコードブロックだけを `practice/` に書いて、各段階の出力を再現して確かめる。記事に `<!-- replay: ... -->` の目印を書く（`tools/replay_article.py`）

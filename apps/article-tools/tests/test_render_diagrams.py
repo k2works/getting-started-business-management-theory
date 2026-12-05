@@ -1,4 +1,6 @@
 import sqlite3
+import typing
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum, IntEnum
 from pathlib import Path
@@ -458,3 +460,81 @@ def test_普通の基底クラスは継承の矢印で結び図にない基底�
     diagram = class_diagram([Base, Child, MemoryStore], title="継承")
     assert "Base <|-- Child\n" in diagram
     assert "<|.." not in diagram
+
+
+def test_呼び出せるものの型は引数の並びと戻り値で表す() -> None:
+    assert type_name(Callable[[int, str], bool]) == "Callable[[int, str], bool]"
+
+
+@dataclass(frozen=True)
+class Row[T]:
+    """行"""
+
+    value: T
+
+
+class Log[T]:
+    """記録"""
+
+    def __init__(self) -> None:
+        self._rows: list[Row[T]] = []
+
+    @property
+    def rows(self) -> tuple[Row[T], ...]:
+        return tuple(self._rows)
+
+    def latest(self) -> T | None:
+        return self._rows[-1].value if self._rows else None
+
+
+@dataclass
+class Pair[T]:
+    """組"""
+
+    head: Row[T]
+
+
+@dataclass
+class Ledger:
+    """台帳"""
+
+    kinds: Log[Kind]
+    first: Row[Kind] | None
+
+    @classmethod
+    def open(cls, first: Row[Kind]) -> "Ledger":
+        return cls(Log(), first)
+
+
+def test_型引数の和はNoneとの和として表す() -> None:
+    hints = typing.get_type_hints(Log.latest)
+    assert type_name(hints["return"]) == "T | None"
+
+
+def test_型引数を持つクラスは名前に型引数を添える() -> None:
+    text = class_diagram([Log, Row], title="t")
+    assert 'class "Log[T]「記録」" as Log {' in text
+    assert 'class "Row[T]「行」" as Row {' in text
+
+
+def test_型引数を与えたクラスを指す属性は関連にし型を添える() -> None:
+    text = class_diagram([Ledger, Log, Row, Kind], title="t")
+    assert 'Ledger --> "1" Log : kinds: Log[Kind]\n' in text
+    assert 'Ledger --> "0..1" Row : first: Row[Kind]\n' in text
+
+
+def test_型引数のままの型を指す属性は型を添えない() -> None:
+    text = class_diagram([Pair, Row], title="t")
+    assert 'Pair --> "1" Row : head\n' in text
+
+
+def test_図にあるクラスを返す導出属性は関連にする() -> None:
+    text = class_diagram([Log, Row], title="t")
+    assert 'Log --> "*" Row : / rows\n' in text
+    assert "  + / rows:" not in text
+    assert "  + / rows: tuple[Row[T], ...]\n" in class_diagram([Log], title="t")
+
+
+def test_クラスメソッドはクラスの操作として下線を引く() -> None:
+    text = class_diagram([Ledger], title="t")
+    assert "  + {static} open(first: Row[Kind]): Ledger\n" in text

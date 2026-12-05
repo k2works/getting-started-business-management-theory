@@ -40,13 +40,13 @@ def connect() -> sqlite3.Connection:
 
 
 def load_csv(connection: sqlite3.Connection, table: str, path: Path) -> None:
-    """CSV の 1 行目を列の名前とし、2 行目からを表に入れる。"""
+    """CSV の 1 行目を列の名前とし、2 行目からを表に入れる。空の値は NULL にする。"""
     with path.open(encoding="utf-8", newline="") as file:
         header, *records = csv.reader(file)
     columns = ", ".join(header)
     marks = ", ".join("?" for _ in header)
     sql = f"INSERT INTO {table} ({columns}) VALUES ({marks})"
-    connection.executemany(sql, records)
+    connection.executemany(sql, [[value or None for value in r] for r in records])
 
 
 def load_sample(connection: sqlite3.Connection) -> None:
