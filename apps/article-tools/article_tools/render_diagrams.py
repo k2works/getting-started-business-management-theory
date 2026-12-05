@@ -28,7 +28,7 @@ import sqlite3
 import sys
 import types
 import typing
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -47,10 +47,12 @@ def type_name(annotation: object) -> str:
     """型ヒントを、コードに書いたとおりの短い名前にする。"""
     if annotation is type(None):
         return "None"
+    if isinstance(annotation, list):
+        return "[" + ", ".join(type_name(a) for a in annotation) + "]"
     args = typing.get_args(annotation)
-    if isinstance(annotation, types.UnionType):
-        return " | ".join(type_name(arg) for arg in args)
     origin = typing.get_origin(annotation)
+    if isinstance(annotation, types.UnionType) or origin is typing.Union:
+        return " | ".join(type_name(arg) for arg in args)
     if origin is not None:
         inner = ", ".join("..." if a is Ellipsis else type_name(a) for a in args)
         return f"{type_name(origin)}[{inner}]"
@@ -64,43 +66,78 @@ def term_of(cls: type) -> str:
 
 
 def _label(cls: type) -> str:
+    params = getattr(cls, "__type_params__", ())
+    name = cls.__name__
+    if params:
+        name += "[" + ", ".join(p.__name__ for p in params) + "]"
     term = term_of(cls)
-    return f"{cls.__name__}「{term}」" if term else cls.__name__
+    return f"{name}「{term}」" if term else name
 
 
-def _target(annotation: object, shown: set[type]) -> tuple[type, str] | None:
-    """図にあるクラスを指す型なら、そのクラスと多重度を返す。"""
+def _shown(annotation: object, shown: set[type]) -> type | None:
+    """図にあるクラスそのものか、図にあるクラスに型引数を与えた型なら、そのクラス。"""
     if annotation in shown:
-        return typing.cast(type, annotation), "1"
-    args = typing.get_args(annotation)
-    if isinstance(annotation, types.UnionType):
-        rest = [a for a in args if a is not type(None)]
-        found = _target(rest[0], shown) if len(rest) == 1 else None
-        return (found[0], "0..1") if found and found[1] == "1" else None
+        return typing.cast(type, annotation)
     origin = typing.get_origin(annotation)
-    if origin in _COLLECTIONS and args and args[0] in shown:
-        return typing.cast(type, args[0]), "*"
-    return None
+    return typing.cast(type, origin) if origin in shown else None
 
 
-def _operations(cls: type) -> list[str]:
+def _given(annotation: object) -> str:
+    """型引数を具体的な型で与えた型なら、関連に添える型の名前。そうでなければ空。"""
+    args = typing.get_args(annotation)
+    if not args or any(isinstance(a, typing.TypeVar) for a in args):
+        return ""
+    return type_name(annotation)
+
+
+def _target(annotation: object, shown: set[type]) -> tuple[type, str, str] | None:
+    """図にあるクラスを指す型なら、そのクラスと多重度と、関連に添える型を返す。"""
+    found = _shown(annotation, shown)
+    if found:
+        return found, "1", _given(annotation)
+    args = typing.get_args(annotation)
+    origin = typing.get_origin(annotation)
+    if isinstance(annotation, types.UnionType) or origin is typing.Union:
+        rest = [a for a in args if a is not type(None)]
+        one = _target(rest[0], shown) if len(rest) == 1 else None
+        return (one[0], "0..1", one[2]) if one and one[1] == "1" else None
+    element = _shown(args[0], shown) if origin in _COLLECTIONS and args else None
+    return (element, "*", "") if element else None
+
+
+def _link(cls: type, arrow: str, target: tuple[type, str, str], name: str) -> str:
+    label = f"{name}: {target[2]}" if target[2] else name
+    return f'{cls.__name__} {arrow} "{target[1]}" {target[0].__name__} : {label}'
+
+
+def _operations(cls: type, shown: set[type]) -> tuple[list[str], list[str]]:
+    """公開の操作と導出属性の行と、図にあるクラスを返す導出属性の関連の行。"""
     lines = []
+    links = []
     for name, member in cls.__dict__.items():
         if name.startswith("_"):
             continue
         if isinstance(member, property) and member.fget is not None:
             hint = typing.get_type_hints(member.fget).get("return")
-            lines.append(f"  + / {name}: {type_name(hint)}")
-        elif inspect.isfunction(member):
-            hints = typing.get_type_hints(member)
+            target = _target(hint, shown)
+            if target:
+                links.append(_link(cls, "-->", target, f"/ {name}"))
+            else:
+                lines.append(f"  + / {name}: {type_name(hint)}")
+        elif inspect.isfunction(member) or isinstance(member, classmethod):
+            function = typing.cast(
+                Callable[..., object], getattr(member, "__func__", member)
+            )
+            hints = typing.get_type_hints(function)
             params = [
                 f"{p}: {type_name(hints[p])}"
-                for p in inspect.signature(member).parameters
-                if p != "self"
+                for p in inspect.signature(function).parameters
+                if p not in ("self", "cls")
             ]
             ret = type_name(hints.get("return"))
-            lines.append(f"  + {name}({', '.join(params)}): {ret}")
-    return lines
+            mark = "{static} " if isinstance(member, classmethod) else ""
+            lines.append(f"  + {mark}{name}({', '.join(params)}): {ret}")
+    return lines, links
 
 
 def _class_block(
@@ -118,13 +155,12 @@ def _class_block(
             target = _target(hints[field.name], shown)
             if target:
                 arrow = "*--" if {cls, target[0]} <= inside else "-->"
-                links.append(
-                    f'{cls.__name__} {arrow} "{target[1]}" {target[0].__name__}'
-                    f" : {field.name}"
-                )
+                links.append(_link(cls, arrow, target, field.name))
             else:
                 body.append(f"  + {field.name}: {type_name(hints[field.name])}")
-    body.extend(_operations(cls))
+    operations, derived = _operations(cls, shown)
+    body.extend(operations)
+    links.extend(derived)
     for base in cls.__bases__:
         if base in shown:
             arrow = "<|.." if _is_protocol(base) else "<|--"
