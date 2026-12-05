@@ -43,6 +43,28 @@ from lib.chapter10.architecture import (
     Product,
 )
 from lib.chapter10.innovation import AU_TRANSITIONS, AuPhase
+from lib.chapter11.org_table import (
+    ORG_SCHEMA,
+    connect_organization,
+    load_organization_sample,
+    load_tree,
+)
+from lib.chapter11.organization import OrgUnit, UnitKind
+from lib.chapter12.change import (
+    CHANGE_TRANSITIONS,
+    LIFECYCLE_TRANSITIONS,
+    ChangePhase,
+    LifecycleStage,
+)
+from lib.chapter13.leadership import (
+    Favorableness,
+    Leader,
+    LeadershipStyle,
+    Maturity,
+    Situation,
+)
+from lib.chapter14.history import Employee, Entry, History, Period
+from lib.chapter14.history_table import HISTORY_SCHEMA
 
 
 def _schema(sql: str) -> sqlite3.Connection:
@@ -73,6 +95,14 @@ SWOT = SwotAnalysis(
         SwotItem(SwotKind.THREAT, ThreeC.COMPETITOR, "海外の安い製品"),
     ]
 )
+
+
+def _organization_tree() -> OrgUnit:
+    """共通データ（組織単位）から組み立てた、事業部の木（第 11 章）。"""
+    connection = connect_organization()
+    load_organization_sample(connection)
+    return load_tree(connection, "調理家電事業部")
+
 
 DIAGRAMS: dict[str, str] = {
     "ch01-company": class_diagram([Company], title="企業（第 1 章）"),
@@ -134,5 +164,37 @@ DIAGRAMS: dict[str, str] = {
     ),
     "ch10-au-model": state_diagram(
         AU_TRANSITIONS, title="A-U モデルの段階（第 10 章）", initial=AuPhase.FLUID
+    ),
+    "ch11-org-unit": class_diagram([OrgUnit, UnitKind], title="組織単位（第 11 章）"),
+    "ch11-org-objects": object_diagram(
+        _organization_tree(), title="調理家電事業部の組織図（第 11 章）"
+    ),
+    "ch11-org-er": er_diagram(
+        _schema(ORG_SCHEMA),
+        ["org_unit", "employee"],
+        title="組織単位と社員の表（第 11 章）",
+    ),
+    "ch12-lifecycle": state_diagram(
+        LIFECYCLE_TRANSITIONS,
+        title="組織のライフサイクル（第 12 章）",
+        initial=LifecycleStage.ENTREPRENEURIAL,
+    ),
+    "ch12-change": state_diagram(
+        CHANGE_TRANSITIONS,
+        title="組織変革の 3 段階（第 12 章）",
+        initial=ChangePhase.UNFREEZING,
+    ),
+    "ch13-leadership": class_diagram(
+        [Leader, Situation, LeadershipStyle, Favorableness, Maturity],
+        title="リーダーシップの状況モデル（第 13 章）",
+    ),
+    "ch14-history": class_diagram(
+        [Employee, History, Entry, Period],
+        title="昇進と昇格の履歴（第 14 章）",
+    ),
+    "ch14-history-er": er_diagram(
+        _schema(ORG_SCHEMA + HISTORY_SCHEMA),
+        ["employee", "position_history"],
+        title="職位の履歴の表（第 14 章）",
     ),
 }
