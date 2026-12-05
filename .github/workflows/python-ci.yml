@@ -54,7 +54,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      # カバレッジが 100% を下回ると失敗する
+      # カバレッジが 100% を下回ると失敗する。ノートブックの実行とスライダーの検査も含む
       - name: Run tests
         run: uv run tox -e test
 
