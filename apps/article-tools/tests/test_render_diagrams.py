@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from enum import Enum
+from enum import Enum, IntEnum
 from pathlib import Path
 
 from article_tools.render_diagrams import (
@@ -7,7 +7,9 @@ from article_tools.render_diagrams import (
     check_markdown,
     class_diagram,
     find_blocks,
+    object_diagram,
     replace_blocks,
+    state_diagram,
     term_of,
     type_name,
 )
@@ -205,3 +207,147 @@ def test_執筆計画は検査の対象にしない(tmp_path: Path) -> None:
         "how-to-read.md",
         "index.md",
     ]
+
+
+@dataclass(frozen=True)
+class Period:
+    """期間"""
+
+    start: int
+    years: int
+
+
+@dataclass(frozen=True)
+class Plan:
+    """計画"""
+
+    title: str
+    period: Period
+    items: tuple[Item, ...]
+    backup: Period | None = None
+
+
+def test_オブジェクト図は具体的な値と参照の先のオブジェクトを描く() -> None:
+    plan = Plan("拡大", Period(2027, 3), (Item("技術", Kind.STRENGTH),))
+    assert object_diagram(plan, title="例") == (
+        "@startuml\n"
+        "title 例\n"
+        'object ":Plan「計画」" as o1 {\n'
+        "  title = '拡大'\n"
+        "  backup = None\n"
+        "}\n"
+        'object ":Period「期間」" as o2 {\n'
+        "  start = 2027\n"
+        "  years = 3\n"
+        "}\n"
+        'object ":Item「項目」" as o3 {\n'
+        "  text = '技術'\n"
+        "  kind = STRENGTH「強み」\n"
+        "}\n"
+        "o1 --> o2 : period\n"
+        "o1 --> o3 : items\n"
+        "@enduml\n"
+    )
+
+
+def test_オブジェクト図は同じオブジェクトを1つの箱にする() -> None:
+    shared = Period(2027, 1)
+    plan = Plan("拡大", shared, (), backup=shared)
+    diagram = object_diagram(plan, title="例")
+    assert diagram.count('object ":Period「期間」"') == 1
+    assert "o1 --> o2 : period\no1 --> o2 : backup\n" in diagram
+    assert "  items = ()\n" in diagram
+
+
+@dataclass(frozen=True)
+class Mixed:
+    """混在"""
+
+    values: tuple[object, ...]
+
+
+def test_dataclassでないものが混じった並びは値として書く() -> None:
+    diagram = object_diagram(Mixed((Period(2027, 1), "メモ")), title="例")
+    assert "  values = (Period(start=2027, years=1), 'メモ')\n" in diagram
+    assert "-->" not in diagram
+
+
+class Stage(Enum):
+    """段階"""
+
+    NEW = "新規"
+    GROWING = "成長"
+    MATURE = "成熟"
+
+
+class Event(Enum):
+    """出来事"""
+
+    WIN = "勝つ"
+    SLOW = "鈍る"
+
+
+def test_状態機械図は遷移の表から状態と遷移を描く() -> None:
+    transitions = {
+        Stage.NEW: {Event.WIN: Stage.GROWING},
+        Stage.GROWING: {Event.SLOW: Stage.MATURE},
+    }
+    assert state_diagram(transitions, title="例", initial=Stage.NEW) == (
+        "@startuml\n"
+        "title 例\n"
+        'state "NEW「新規」" as NEW\n'
+        'state "GROWING「成長」" as GROWING\n'
+        'state "MATURE「成熟」" as MATURE\n'
+        "[*] --> NEW\n"
+        "NEW --> GROWING : 勝つ\n"
+        "GROWING --> MATURE : 鈍る\n"
+        "@enduml\n"
+    )
+
+
+def test_状態機械図は始まりの状態を省ける() -> None:
+    diagram = state_diagram({Stage.NEW: {Event.WIN: Stage.GROWING}}, title="例")
+    assert "[*]" not in diagram
+    assert 'state "MATURE「成熟」" as MATURE\n' in diagram
+
+
+@dataclass
+class Shelf:
+    """棚"""
+
+    name: str
+    boards: tuple[Board, ...]
+
+
+def test_集約の境界は枠で囲み境界の中への関連をコンポジションにする() -> None:
+    diagram = class_diagram(
+        [Shelf, Board, Item, Kind], title="例", boundary=("棚の集約", [Shelf, Board])
+    )
+    lines = diagram.splitlines()
+    assert lines[3] == 'package "棚の集約" <<Rectangle>> {'
+    board_end = lines.index("}", lines.index('class "Board「一覧」" as Board {'))
+    assert lines[board_end + 1 : board_end + 3] == [
+        "}",
+        'class "Item「項目」" as Item {',
+    ]
+    assert 'Shelf *-- "*" Board : boards' in lines
+    assert 'Board --> "*" Item : items' in lines
+
+
+def test_境界の外から中を指す関連はコンポジションにしない() -> None:
+    diagram = class_diagram([Shelf, Board], title="例", boundary=("一覧", [Board]))
+    assert 'Shelf --> "*" Board : boards' in diagram.splitlines()
+
+
+class Level(IntEnum):
+    """水準"""
+
+    LOW = 0
+    HIGH = 1
+
+
+def test_状態機械図の始まりは値が0の状態でも描く() -> None:
+    diagram = state_diagram(
+        {Level.LOW: {Event.WIN: Level.HIGH}}, title="例", initial=Level.LOW
+    )
+    assert "[*] --> LOW\n" in diagram

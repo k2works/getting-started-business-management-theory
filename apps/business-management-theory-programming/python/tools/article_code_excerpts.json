@@ -3,5 +3,16 @@
     "def value_added(sales: int, purchases: int) -> int:\n    return sales - purchases",
     "def value_added(sales: int, purchases: int) -> int:\n    if sales < 0:\n        raise ValueError(\"売上高は 0 以上でなければならない\")\n    if purchases < 0:\n        raise ValueError(\"外部から買った額は 0 以上でなければならない\")\n    return sales - purchases",
     "def value_added_ratio(sales: int, purchases: int) -> float:\n    if sales <= 0:\n        raise ValueError(\"売上高が 0 より大きくなければ、付加価値率は求められない\")\n    return value_added(sales, purchases) / sales"
+  ],
+  "02-value-objects-and-plans.md": [
+    "@dataclass(frozen=True)\nclass Money:\n    \"\"\"金額\"\"\"\n\n    amount: int"
+  ],
+  "03-enums-and-swot.md": [
+    "class Color(Enum):\n    RED = \"赤\"\n    BLUE = \"青\"",
+    "class SwotKind(Enum):\n    \"\"\"SWOT の区分\"\"\"\n\n    STRENGTH = \"強み\"\n    WEAKNESS = \"弱み\"\n    OPPORTUNITY = \"機会\"\n    THREAT = \"脅威\""
+  ],
+  "04-ordered-decisions-and-vrio.md": [
+    "@dataclass(frozen=True)\nclass VrioAssessment:\n    \"\"\"VRIO 分析\"\"\"\n\n    resource: str\n    valuable: bool\n    rare: bool\n    inimitable: bool\n    organized: bool",
+    "def competitive_implication(assessment: VrioAssessment) -> CompetitiveImplication:\n    answers = [\n        assessment.valuable,\n        assessment.rare,\n        assessment.inimitable,\n        assessment.organized,\n    ]\n    return list(CompetitiveImplication)[sum(answers)]"
   ]
 }

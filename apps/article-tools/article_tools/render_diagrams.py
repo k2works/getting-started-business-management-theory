@@ -101,8 +101,10 @@ def _operations(cls: type) -> list[str]:
     return lines
 
 
-def _class_block(cls: type, shown: set[type]) -> tuple[list[str], list[str]]:
-    """クラス 1 つの、箱の行と、関連の行。"""
+def _class_block(
+    cls: type, shown: set[type], inside: set[type]
+) -> tuple[list[str], list[str]]:
+    """クラス 1 つの、箱の行と、関連の行。集約の境界の中どうしはコンポジション。"""
     if issubclass(cls, Enum):
         members = [f"  {m.name}「{m.value}」" for m in cls]
         return [f'enum "{_label(cls)}" as {cls.__name__} {{', *members, "}"], []
@@ -113,8 +115,9 @@ def _class_block(cls: type, shown: set[type]) -> tuple[list[str], list[str]]:
         for field in dataclasses.fields(cls):
             target = _target(hints[field.name], shown)
             if target:
+                arrow = "*--" if {cls, target[0]} <= inside else "-->"
                 links.append(
-                    f'{cls.__name__} --> "{target[1]}" {target[0].__name__}'
+                    f'{cls.__name__} {arrow} "{target[1]}" {target[0].__name__}'
                     f" : {field.name}"
                 )
             else:
@@ -123,16 +126,100 @@ def _class_block(cls: type, shown: set[type]) -> tuple[list[str], list[str]]:
     return [f'class "{_label(cls)}" as {cls.__name__} {{', *body, "}"], links
 
 
-def class_diagram(classes: Sequence[type], title: str) -> str:
-    """クラスの一覧から、PlantUML のクラス図を生成する。"""
+def class_diagram(
+    classes: Sequence[type],
+    title: str,
+    boundary: tuple[str, Sequence[type]] | None = None,
+) -> str:
+    """クラスの一覧から、PlantUML のクラス図を生成する。
+
+    boundary（名前, クラスの一覧）を渡すと、そのクラスを集約の境界の枠で囲む。
+    """
     shown = set(classes)
+    inside = set(boundary[1]) if boundary else set()
     boxes: list[str] = []
     links: list[str] = []
-    for cls in classes:
-        box, link = _class_block(cls, shown)
-        boxes.extend(box)
-        links.extend(link)
+
+    def draw(group: Sequence[type]) -> None:
+        for cls in group:
+            box, link = _class_block(cls, shown, inside)
+            boxes.extend(box)
+            links.extend(link)
+
+    if boundary:
+        boxes.append(f'package "{boundary[0]}" <<Rectangle>> {{')
+        draw(boundary[1])
+        boxes.append("}")
+    draw([cls for cls in classes if cls not in inside])
     lines = ["@startuml", f"title {title}", "hide empty members", *boxes, *links]
+    return "\n".join([*lines, "@enduml"]) + "\n"
+
+
+def _value_text(value: object) -> str:
+    if isinstance(value, Enum):
+        return f"{value.name}「{value.value}」"
+    return repr(value)
+
+
+def _referenced(value: object) -> list[object] | None:
+    """図の箱にする、参照の先のオブジェクト。値として書くものは None。"""
+    if dataclasses.is_dataclass(value):
+        return [value]
+    if isinstance(value, (list, tuple)) and value:
+        if all(dataclasses.is_dataclass(v) for v in value):
+            return list(value)
+    return None
+
+
+def object_diagram(root: object, title: str) -> str:
+    """dataclass のインスタンスから、PlantUML のオブジェクト図を生成する。
+
+    参照の先の dataclass のインスタンスは、別の箱と、属性の名前の付いた矢印にする。
+    同じインスタンスは 1 つの箱にする。
+    """
+    aliases: dict[int, str] = {id(root): "o1"}
+    queue: list[object] = [root]
+    boxes: list[str] = []
+    links: list[str] = []
+    for obj in queue:
+        alias = aliases[id(obj)]
+        body: list[str] = []
+        for field in dataclasses.fields(typing.cast(typing.Any, obj)):
+            value = getattr(obj, field.name)
+            targets = _referenced(value)
+            if targets is None:
+                body.append(f"  {field.name} = {_value_text(value)}")
+                continue
+            for target in targets:
+                if id(target) not in aliases:
+                    aliases[id(target)] = f"o{len(aliases) + 1}"
+                    queue.append(target)
+                links.append(f"{alias} --> {aliases[id(target)]} : {field.name}")
+        label = f":{_label(type(obj))}"
+        boxes.extend([f'object "{label}" as {alias} {{', *body, "}"])
+    lines = ["@startuml", f"title {title}", *boxes, *links]
+    return "\n".join([*lines, "@enduml"]) + "\n"
+
+
+def state_diagram[S: Enum, E: Enum](
+    transitions: Mapping[S, Mapping[E, S]],
+    title: str,
+    initial: S | None = None,
+) -> str:
+    """遷移の表（状態 -> 出来事 -> 次の状態）から、PlantUML の状態機械図を生成する。
+
+    状態は、列挙型のすべての値を、定義の順に描く。initial を渡すと、始まりの矢印を描く。
+    """
+    states = list(type(next(iter(transitions))))
+    lines = ["@startuml", f"title {title}"]
+    lines.extend(f'state "{s.name}「{s.value}」" as {s.name}' for s in states)
+    if initial is not None:
+        lines.append(f"[*] --> {initial.name}")
+    for source, events in transitions.items():
+        lines.extend(
+            f"{source.name} --> {target.name} : {event.value}"
+            for event, target in events.items()
+        )
     return "\n".join([*lines, "@enduml"]) + "\n"
 
 
