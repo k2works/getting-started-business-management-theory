@@ -10,6 +10,7 @@ from lib.chapter11.org_table import (
 )
 from lib.chapter14.history_table import connect_history, load_history_sample
 from lib.chapter16.work_log import connect_work, load_work_sample
+from lib.chapter17.market_table import connect_market, load_market_sample
 
 
 def test_業界ごとのシェアの合計は100を超えない() -> None:
@@ -56,3 +57,14 @@ def test_勤務の記録は社員3人の1か月分で法定休日は日曜() -> 
     assert {employee for employee, _, _ in days} == {2, 3, 4}
     assert all(day.strftime("%Y-%m") == "2026-11" for _, day, _ in days)
     assert all(holiday == (day.weekday() == 6) for _, day, holiday in days)
+
+
+def test_顧客は12人で購買40件のどれかで必ず買っている() -> None:
+    connection = connect_market()
+    load_market_sample(connection)
+    customers = connection.execute("SELECT COUNT(*) FROM customer").fetchone()[0]
+    purchases = connection.execute("SELECT COUNT(*) FROM purchase").fetchone()[0]
+    buyers = connection.execute(
+        "SELECT COUNT(DISTINCT customer_id) FROM purchase"
+    ).fetchone()[0]
+    assert (customers, purchases, buyers) == (12, 40, 12)

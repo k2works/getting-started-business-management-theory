@@ -76,3 +76,5 @@ generated: { by: claude-code, at: 2026-12-05T00:00:00Z }
 | s | 市場シェア（%） | 第 7 章 | コードでは `share` と書きます |
 | O | VRIO の組織（Organization） | 第 4 章 | |
 | P・M | PM 理論の目標達成（Performance）と集団維持（Maintenance）。大文字が「高い」 | 第 13 章 | コードでは `performance_high`・`maintenance_high` と書きます。SL 理論の成熟度の M1〜M4 とは別です |
+| E | 需要の価格弾力性（Elasticity） | 第 19 章 | 第 13 章の期待理論の期待は `expectancy` と書き、`E` を使いません |
+| R・F・M | RFM 分析の最新の購買からの日数（Recency）・回数（Frequency）・金額（Monetary） | 第 20 章 | コードでは `RfmScore.r`・`f`・`m`。R は第 4 章の VRIO の R、M は第 13 章の PM 理論の M とは別です |

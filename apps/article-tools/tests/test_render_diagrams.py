@@ -134,6 +134,34 @@ def test_列挙型は名前と値を並べる() -> None:
     )
 
 
+class Control(Enum):
+    """統制の型
+
+    値が組で、表示の名前（label）を持つ列挙型。
+    """
+
+    WEAK = ("弱い", 1)
+    STRONG = ("強い", 2)
+
+    def __init__(self, label: str, rank: int) -> None:
+        self.label = label
+        self.rank = rank
+
+
+@dataclass(frozen=True)
+class Choice:
+    """選択"""
+
+    control: Control | None
+
+
+def test_値が組の列挙型はlabelを表示する() -> None:
+    text = class_diagram([Control], title="t")
+    assert "  WEAK「弱い」\n  STRONG「強い」\n" in text
+    choice = object_diagram(Choice(Control.STRONG), title="t")
+    assert "  control = STRONG「強い」\n" in choice
+
+
 def test_用語がないクラスは名前だけを表示する() -> None:
     assert 'class "NoDoc" as NoDoc {\n}\n' in class_diagram([NoDoc], title="t")
 

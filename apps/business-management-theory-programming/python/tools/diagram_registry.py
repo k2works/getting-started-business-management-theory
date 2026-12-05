@@ -69,6 +69,18 @@ from lib.chapter15.premium import PremiumRates
 from lib.chapter15.working_time import WorkRecord
 from lib.chapter16.overtime_limit import MonthlyHours, OvertimeLimit, Violation
 from lib.chapter16.work_log import WORK_SCHEMA
+from lib.chapter17.consumer import DECISION_TRANSITIONS, DecisionStage
+from lib.chapter17.market_table import MARKET_SCHEMA
+from lib.chapter18.product import (
+    PLC_TRANSITIONS,
+    PlcStage,
+    ProductClass,
+    ProductItem,
+    ProductMix,
+    StagePolicy,
+)
+from lib.chapter19.channel import Trader, VmsType, wholesale_channel
+from lib.chapter20.rfm import RfmScore
 
 
 def _schema(sql: str) -> sqlite3.Connection:
@@ -99,6 +111,19 @@ SWOT = SwotAnalysis(
         SwotItem(SwotKind.THREAT, ThreeC.COMPETITOR, "海外の安い製品"),
     ]
 )
+
+
+# 第 19 章: メーカー 3 社と小売 3 店が、卸 1 社を通して取引する（オブジェクト図の例）
+WHOLESALE = wholesale_channel(
+    tuple(Trader(f"メーカー{n}") for n in "ABC"),
+    tuple(Trader(f"小売{n}") for n in "XYZ"),
+    "卸",
+)
+
+# 第 20 章: 連載で作ったテーブル（章ごとのスキーマを 1 つのデータベースに入れる）
+SERIES_SCHEMA = (
+    SCHEMA + VALUE_CHAIN_SCHEMA + ORG_SCHEMA + HISTORY_SCHEMA + WORK_SCHEMA
+) + MARKET_SCHEMA
 
 
 def _organization_tree() -> OrgUnit:
@@ -213,5 +238,48 @@ DIAGRAMS: dict[str, str] = {
         _schema(ORG_SCHEMA + WORK_SCHEMA),
         ["employee", "work_record"],
         title="勤務の記録の表（第 16 章）",
+    ),
+    "ch17-decision": state_diagram(
+        DECISION_TRANSITIONS,
+        title="購買意思決定プロセス（第 17 章）",
+        initial=DecisionStage.NEED_RECOGNITION,
+    ),
+    "ch17-market-er": er_diagram(
+        _schema(MARKET_SCHEMA),
+        ["customer", "product", "purchase"],
+        title="顧客と製品と購買の表（第 17 章）",
+    ),
+    "ch18-product": class_diagram(
+        [ProductMix, ProductItem, ProductClass, StagePolicy],
+        title="プロダクト・ミックスと段階別の方針（第 18 章）",
+    ),
+    "ch18-plc": state_diagram(
+        PLC_TRANSITIONS,
+        title="製品ライフサイクル（第 18 章）",
+        initial=PlcStage.INTRODUCTION,
+    ),
+    "ch19-channel": class_diagram(
+        [Trader, VmsType], title="取引の相手と VMS（第 19 章）"
+    ),
+    "ch19-wholesale-objects": object_diagram(
+        WHOLESALE, title="卸を通した取引（第 19 章）"
+    ),
+    "ch20-rfm": class_diagram([RfmScore], title="RFM の点数（第 20 章）"),
+    "ch20-series-er": er_diagram(
+        _schema(SERIES_SCHEMA),
+        [
+            "industry",
+            "company",
+            "market_share",
+            "business",
+            "org_unit",
+            "employee",
+            "position_history",
+            "work_record",
+            "customer",
+            "product",
+            "purchase",
+        ],
+        title="連載で作ったテーブル（第 20 章）",
     ),
 }

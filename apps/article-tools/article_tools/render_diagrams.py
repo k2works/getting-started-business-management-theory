@@ -150,7 +150,7 @@ def _class_block(
 ) -> tuple[list[str], list[str]]:
     """クラス 1 つの、箱の行と、関連の行。集約の境界の中どうしはコンポジション。"""
     if issubclass(cls, Enum):
-        members = [f"  {m.name}「{m.value}」" for m in cls]
+        members = [f"  {_member_text(m)}" for m in cls]
         return [f'enum "{_label(cls)}" as {cls.__name__} {{', *members, "}"], []
     body: list[str] = []
     links: list[str] = []
@@ -207,9 +207,15 @@ def class_diagram(
     return "\n".join([*lines, "@enduml"]) + "\n"
 
 
+def _member_text(member: Enum) -> str:
+    """列挙型の値の表示。値が組のときは、表示の名前（label）を使う。"""
+    label = getattr(member, "label", None)
+    return f"{member.name}「{label if isinstance(label, str) else member.value}」"
+
+
 def _value_text(value: object) -> str:
     if isinstance(value, Enum):
-        return f"{value.name}「{value.value}」"
+        return _member_text(value)
     return repr(value)
 
 
