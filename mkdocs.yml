@@ -99,6 +99,10 @@ nav:
           - 第 4 章 順序のある判定と VRIO 分析: article/business-management-theory-programming/04-ordered-decisions-and-vrio.md
           - 第 5 章 2 軸の分類と状態の移り変わり: article/business-management-theory-programming/05-two-axes-and-ppm.md
           - 第 6 章 エンティティと集約: article/business-management-theory-programming/06-entities-and-aggregates.md
+          - 第 7 章 ER 図とテーブル: article/business-management-theory-programming/07-er-diagrams-and-hhi.md
+          - 第 8 章 リポジトリ: article/business-management-theory-programming/08-repositories-and-five-forces.md
+          - 第 9 章 正規化と導出属性: article/business-management-theory-programming/09-normalization-and-value-chain.md
+          - 第 10 章 多対多と関連クラス: article/business-management-theory-programming/10-many-to-many-and-architecture.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
