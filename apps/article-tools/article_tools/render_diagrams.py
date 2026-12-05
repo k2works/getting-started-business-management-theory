@@ -1,0 +1,230 @@
+"""記事の UML の図（PlantUML）を、実装から生成し、記事の図と一致するかを調べる。
+
+記事の図は、直前に目印を置く。
+
+- `<!-- diagram: 名前 -->`: シリーズの `tools/diagram_registry.py` の `DIAGRAMS[名前]`
+  （PlantUML の本文）から生成する図。手で書き換えない
+- `<!-- diagram: manual -->`: 手で書く図（アクティビティ図、予想の白紙の枠など）
+
+検査（`--check`）では、次を報告する。終了コードは、問題があれば 1。
+
+1. 生成する図が、今の実装から生成した図と違う（古い）
+2. 目印の名前が、登録にない
+3. 目印のない図がある
+4. 生成する図が「予想する」の節にある（読者が手で描く前に、答えを見せない）
+
+使い方（`apps/<シリーズ名>/python/` で）:
+
+    uv run python -m article_tools.render_diagrams          # 記事の図を作り直す
+    uv run python -m article_tools.render_diagrams --check  # 検査だけをする
+"""
+
+import dataclasses
+import importlib
+import inspect
+import re
+import sys
+import types
+import typing
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from enum import Enum
+from pathlib import Path
+
+from article_tools.check_articles import APP_DIR, DOCS_DIR
+
+MANUAL = "manual"
+_BLOCK = re.compile(r"<!-- diagram: (\S+) -->\n(\s*)```plantuml\n(.*?)\2```", re.S)
+_ANY_BLOCK = re.compile(r"```plantuml\n(.*?)```", re.S)
+_PREDICT = re.compile(r"^## [\d.]* ?予想する\n(.*?)(?=^## |\Z)", re.S | re.M)
+# 多重度を付ける、要素の集まりの型
+_COLLECTIONS = (list, tuple, set, frozenset, Sequence)
+
+
+def type_name(annotation: object) -> str:
+    """型ヒントを、コードに書いたとおりの短い名前にする。"""
+    if annotation is type(None):
+        return "None"
+    args = typing.get_args(annotation)
+    if isinstance(annotation, types.UnionType):
+        return " | ".join(type_name(arg) for arg in args)
+    origin = typing.get_origin(annotation)
+    if origin is not None:
+        inner = ", ".join("..." if a is Ellipsis else type_name(a) for a in args)
+        return f"{type_name(origin)}[{inner}]"
+    return getattr(annotation, "__name__", str(annotation))
+
+
+def term_of(cls: type) -> str:
+    """クラスの docstring の 1 行目（理論の用語）。なければ空。"""
+    doc = cls.__dict__.get("__doc__") or ""
+    return doc.strip().split("\n")[0].strip()
+
+
+def _label(cls: type) -> str:
+    term = term_of(cls)
+    return f"{cls.__name__}「{term}」" if term else cls.__name__
+
+
+def _target(annotation: object, shown: set[type]) -> tuple[type, str] | None:
+    """図にあるクラスを指す型なら、そのクラスと多重度を返す。"""
+    if annotation in shown:
+        return typing.cast(type, annotation), "1"
+    args = typing.get_args(annotation)
+    if isinstance(annotation, types.UnionType):
+        rest = [a for a in args if a is not type(None)]
+        found = _target(rest[0], shown) if len(rest) == 1 else None
+        return (found[0], "0..1") if found and found[1] == "1" else None
+    origin = typing.get_origin(annotation)
+    if origin in _COLLECTIONS and args and args[0] in shown:
+        return typing.cast(type, args[0]), "*"
+    return None
+
+
+def _operations(cls: type) -> list[str]:
+    lines = []
+    for name, member in cls.__dict__.items():
+        if name.startswith("_"):
+            continue
+        if isinstance(member, property) and member.fget is not None:
+            hint = typing.get_type_hints(member.fget).get("return")
+            lines.append(f"  + / {name}: {type_name(hint)}")
+        elif inspect.isfunction(member):
+            hints = typing.get_type_hints(member)
+            params = [
+                f"{p}: {type_name(hints[p])}"
+                for p in inspect.signature(member).parameters
+                if p != "self"
+            ]
+            ret = type_name(hints.get("return"))
+            lines.append(f"  + {name}({', '.join(params)}): {ret}")
+    return lines
+
+
+def _class_block(cls: type, shown: set[type]) -> tuple[list[str], list[str]]:
+    """クラス 1 つの、箱の行と、関連の行。"""
+    if issubclass(cls, Enum):
+        members = [f"  {m.name}「{m.value}」" for m in cls]
+        return [f'enum "{_label(cls)}" as {cls.__name__} {{', *members, "}"], []
+    body: list[str] = []
+    links: list[str] = []
+    if dataclasses.is_dataclass(cls):
+        hints = typing.get_type_hints(cls)
+        for field in dataclasses.fields(cls):
+            target = _target(hints[field.name], shown)
+            if target:
+                links.append(
+                    f'{cls.__name__} --> "{target[1]}" {target[0].__name__}'
+                    f" : {field.name}"
+                )
+            else:
+                body.append(f"  + {field.name}: {type_name(hints[field.name])}")
+    body.extend(_operations(cls))
+    return [f'class "{_label(cls)}" as {cls.__name__} {{', *body, "}"], links
+
+
+def class_diagram(classes: Sequence[type], title: str) -> str:
+    """クラスの一覧から、PlantUML のクラス図を生成する。"""
+    shown = set(classes)
+    boxes: list[str] = []
+    links: list[str] = []
+    for cls in classes:
+        box, link = _class_block(cls, shown)
+        boxes.extend(box)
+        links.extend(link)
+    lines = ["@startuml", f"title {title}", "hide empty members", *boxes, *links]
+    return "\n".join([*lines, "@enduml"]) + "\n"
+
+
+@dataclass(frozen=True)
+class DiagramBlock:
+    name: str
+    body: str
+
+
+def find_blocks(markdown: str) -> list[DiagramBlock]:
+    """目印の付いた図を、出てくる順に取り出す。字下げは除く。"""
+    return [
+        DiagramBlock(m.group(1), _dedent(m.group(3), m.group(2)))
+        for m in _BLOCK.finditer(markdown)
+    ]
+
+
+def _dedent(body: str, indent: str) -> str:
+    return "".join(line.removeprefix(indent) for line in body.splitlines(True))
+
+
+def replace_blocks(markdown: str, generated: Mapping[str, str]) -> str:
+    """生成する図の本文を、生成した図に置き換える。字下げは保つ。"""
+
+    def replace(match: re.Match[str]) -> str:
+        name, indent = match.group(1), match.group(2)
+        if name not in generated:
+            return match.group(0)
+        body = "".join(indent + line for line in generated[name].splitlines(True))
+        return f"<!-- diagram: {name} -->\n{indent}```plantuml\n{body}{indent}```"
+
+    return _BLOCK.sub(replace, markdown)
+
+
+def check_markdown(markdown: str, generated: Mapping[str, str]) -> list[str]:
+    """記事 1 つの図の問題を返す。"""
+    problems: list[str] = []
+    for block in find_blocks(markdown):
+        if block.name == MANUAL:
+            continue
+        if block.name not in generated:
+            problems.append(f"図 {block.name} は登録にない")
+        elif block.body != generated[block.name]:
+            problems.append(
+                f"図 {block.name} が生成した図と違う（render_diagrams で作り直す）"
+            )
+    for body in _ANY_BLOCK.findall(_BLOCK.sub("", markdown)):
+        first = body.strip().split("\n")[0]
+        problems.append(
+            f"目印のない図: {first}（<!-- diagram: 名前 --> か manual を付ける）"
+        )
+    for section in _PREDICT.finditer(markdown):
+        problems.extend(
+            f"図 {b.name} が予想する節にある（答えを先に見せない）"
+            for b in find_blocks(section.group(1))
+            if b.name != MANUAL
+        )
+    return problems
+
+
+def article_files(docs_dir: Path) -> list[Path]:
+    """図を調べる記事。執筆計画（outline.md。サイトに載せない）は除く。"""
+    return sorted(p for p in docs_dir.glob("*.md") if p.name != "outline.md")
+
+
+def load_registry(app_dir: Path) -> dict[str, str]:
+    """シリーズの `tools/diagram_registry.py` の `DIAGRAMS` を読み込む。"""
+    if str(app_dir) not in sys.path:
+        sys.path.insert(0, str(app_dir))
+    module = importlib.import_module("tools.diagram_registry")
+    diagrams: dict[str, str] = module.DIAGRAMS
+    return diagrams
+
+
+def main(argv: Sequence[str]) -> int:
+    generated = load_registry(APP_DIR)
+    check = "--check" in argv
+    problems: list[str] = []
+    for path in article_files(DOCS_DIR):
+        text = path.read_text(encoding="utf-8")
+        if not check:
+            updated = replace_blocks(text, generated)
+            if updated != text:
+                path.write_text(updated, encoding="utf-8")
+                print(f"作り直した: {path.name}")
+            text = updated
+        problems.extend(f"{path.name}: {p}" for p in check_markdown(text, generated))
+    print(f"{'NG' if problems else 'OK'}  記事の図と実装の照合")
+    for problem in problems:
+        print(f"    {problem}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
