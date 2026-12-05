@@ -14,5 +14,13 @@
   "04-ordered-decisions-and-vrio.md": [
     "@dataclass(frozen=True)\nclass VrioAssessment:\n    \"\"\"VRIO 分析\"\"\"\n\n    resource: str\n    valuable: bool\n    rare: bool\n    inimitable: bool\n    organized: bool",
     "def competitive_implication(assessment: VrioAssessment) -> CompetitiveImplication:\n    answers = [\n        assessment.valuable,\n        assessment.rare,\n        assessment.inimitable,\n        assessment.organized,\n    ]\n    return list(CompetitiveImplication)[sum(answers)]"
+  ],
+  "07-er-diagrams-and-hhi.md": [
+    "def herfindahl_index(shares: list[float]) -> float:\n    \"\"\"ハーフィンダール指数 = シェア（%）の 2 乗の合計。0〜10,000。\"\"\"\n    return sum(share * share for share in shares)"
+  ],
+  "08-repositories-and-five-forces.md": [
+    "class Greeter(Protocol):\n    def greet(self, name: str) -> str: ...",
+    "class Japanese(Greeter):\n    def greet(self, name: str) -> str:\n        return f\"こんにちは、{name}さん\"",
+    "def welcome(greeter: Greeter) -> None:\n    print(greeter.greet(\"架空\"))"
   ]
 }

@@ -1,11 +1,14 @@
+import sqlite3
 from dataclasses import dataclass
 from enum import Enum, IntEnum
 from pathlib import Path
+from typing import Protocol
 
 from article_tools.render_diagrams import (
     article_files,
     check_markdown,
     class_diagram,
+    er_diagram,
     find_blocks,
     object_diagram,
     replace_blocks,
@@ -351,3 +354,107 @@ def test_状態機械図の始まりは値が0の状態でも描く() -> None:
         {Level.LOW: {Event.WIN: Level.HIGH}}, title="例", initial=Level.LOW
     )
     assert "[*] --> LOW\n" in diagram
+
+
+_ER_SCHEMA = """
+CREATE TABLE industry (  -- 業界
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+CREATE TABLE company (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    parent_id INTEGER REFERENCES company (id),
+    industry_id INTEGER NOT NULL REFERENCES industry (id),
+    note TEXT
+);
+CREATE TABLE market_share (  -- 市場シェア
+    industry_id INTEGER NOT NULL REFERENCES industry (id),
+    company_id INTEGER NOT NULL REFERENCES company (id),
+    share REAL NOT NULL,
+    PRIMARY KEY (industry_id, company_id)
+);
+"""
+
+
+def _er_connection() -> sqlite3.Connection:
+    connection = sqlite3.connect(":memory:")
+    connection.executescript(_ER_SCHEMA)
+    return connection
+
+
+def test_ER図はテーブルを主キーとほかの列に分けて描く() -> None:
+    diagram = er_diagram(_er_connection(), ["industry", "market_share"], title="業界")
+    assert diagram.startswith("@startuml\ntitle 業界\nhide circle\n")
+    assert (
+        'entity "industry「業界」" as industry {\n'
+        "  * id : INTEGER <<PK>>\n"
+        "  --\n"
+        "  * name : TEXT\n"
+        "}\n"
+    ) in diagram
+    assert (
+        'entity "market_share「市場シェア」" as market_share {\n'
+        "  * industry_id : INTEGER <<PK>> <<FK>>\n"
+        "  * company_id : INTEGER <<PK>> <<FK>>\n"
+        "  --\n"
+        "  * share : REAL\n"
+        "}\n"
+    ) in diagram
+    assert diagram.endswith("@enduml\n")
+
+
+def test_ER図は外部キーを多重度つきの関連にし図にない表への関連は描かない() -> None:
+    diagram = er_diagram(_er_connection(), ["industry", "market_share"], title="業界")
+    assert "industry ||--o{ market_share : industry_id\n" in diagram
+    assert "company ||--o{" not in diagram
+
+
+def test_ER図はNULLを許す外部キーを0か1の関連にし用語がなければ名前だけにする() -> None:
+    diagram = er_diagram(_er_connection(), ["company"], title="企業")
+    assert 'entity "company" as company {\n' in diagram
+    assert "  parent_id : INTEGER <<FK>>\n" in diagram
+    assert "  note : TEXT\n" in diagram
+    assert "company |o--o{ company : parent_id\n" in diagram
+
+
+def test_ER図は主キーでないNOT_NULLの外部キーを1の関連にする() -> None:
+    diagram = er_diagram(_er_connection(), ["industry", "company"], title="企業")
+    assert "  * industry_id : INTEGER <<FK>>\n" in diagram
+    assert "industry ||--o{ company : industry_id\n" in diagram
+
+
+class Store(Protocol):
+    """保管庫"""
+
+    def find(self, name: str) -> str: ...
+
+
+class MemoryStore(Store):
+    def find(self, name: str) -> str:
+        return name
+
+
+class Base:
+    pass
+
+
+class Child(Base):
+    pass
+
+
+def test_Protocolはインターフェースにし明示した実装を実現の矢印で結ぶ() -> None:
+    diagram = class_diagram([Store, MemoryStore], title="保管")
+    assert (
+        'interface "Store「保管庫」" as Store {\n  + find(name: str): str\n}' in diagram
+    )
+    assert (
+        'class "MemoryStore" as MemoryStore {\n  + find(name: str): str\n}' in diagram
+    )
+    assert "Store <|.. MemoryStore\n" in diagram
+
+
+def test_普通の基底クラスは継承の矢印で結び図にない基底は描かない() -> None:
+    diagram = class_diagram([Base, Child, MemoryStore], title="継承")
+    assert "Base <|-- Child\n" in diagram
+    assert "<|.." not in diagram

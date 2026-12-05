@@ -4,7 +4,14 @@
 `uv run python -m article_tools.render_diagrams` を実行する（記事の図が置き換わる）。
 """
 
-from article_tools.render_diagrams import class_diagram, object_diagram, state_diagram
+import sqlite3
+
+from article_tools.render_diagrams import (
+    class_diagram,
+    er_diagram,
+    object_diagram,
+    state_diagram,
+)
 
 from lib.chapter01.company import Company
 from lib.chapter02.plan import ManagementPlan, Money, PlanPeriod, Strategy
@@ -18,6 +25,32 @@ from lib.chapter03.swot import (
 from lib.chapter04.vrio import CompetitiveImplication, VrioAssessment
 from lib.chapter05.ppm import PPM_TRANSITIONS, PpmCell
 from lib.chapter06.portfolio import Business, Domain, Portfolio
+from lib.chapter07.industry import SCHEMA
+from lib.chapter08.repository import (
+    Industry,
+    IndustryRepository,
+    InMemoryIndustryRepository,
+    MarketShare,
+    SqliteIndustryRepository,
+)
+from lib.chapter09.value_chain import SHEET_SCHEMA, VALUE_CHAIN_SCHEMA
+from lib.chapter10.architecture import (
+    ARCHITECTURE_SCHEMA,
+    ArchitectureType,
+    Component,
+    Connection,
+    Interface,
+    Product,
+)
+from lib.chapter10.innovation import AU_TRANSITIONS, AuPhase
+
+
+def _schema(sql: str) -> sqlite3.Connection:
+    """スキーマだけを入れた、メモリ上のデータベース。"""
+    connection = sqlite3.connect(":memory:")
+    connection.executescript(sql)
+    return connection
+
 
 # 第 2 章: 架空商事の経営計画（オブジェクト図の例）
 PLAN = ManagementPlan(
@@ -64,5 +97,42 @@ DIAGRAMS: dict[str, str] = {
         [Portfolio, Business, Domain],
         title="事業ポートフォリオ（第 6 章）",
         boundary=("事業ポートフォリオの集約", [Portfolio, Business, Domain]),
+    ),
+    "ch07-industry": er_diagram(
+        _schema(SCHEMA),
+        ["industry", "company", "market_share"],
+        title="業界と企業と市場シェア（第 7 章）",
+    ),
+    "ch08-repository": class_diagram(
+        [
+            Industry,
+            MarketShare,
+            IndustryRepository,
+            InMemoryIndustryRepository,
+            SqliteIndustryRepository,
+        ],
+        title="業界とリポジトリ（第 8 章）",
+    ),
+    "ch09-sheet": er_diagram(
+        _schema(SHEET_SCHEMA),
+        ["activity_cost_sheet"],
+        title="正規化の前（第 9 章）",
+    ),
+    "ch09-value-chain": er_diagram(
+        _schema(VALUE_CHAIN_SCHEMA),
+        ["business", "activity", "activity_cost"],
+        title="正規化の後（第 9 章）",
+    ),
+    "ch10-architecture": class_diagram(
+        [Product, Connection, Component, Interface, ArchitectureType],
+        title="製品アーキテクチャ（第 10 章）",
+    ),
+    "ch10-architecture-er": er_diagram(
+        _schema(ARCHITECTURE_SCHEMA),
+        ["component", "interface", "connection"],
+        title="部品のつながりの表（第 10 章）",
+    ),
+    "ch10-au-model": state_diagram(
+        AU_TRANSITIONS, title="A-U モデルの段階（第 10 章）", initial=AuPhase.FLUID
     ),
 }
