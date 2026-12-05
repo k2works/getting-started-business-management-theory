@@ -341,7 +341,7 @@ def point_retirement_allowance(
         months = max(0, months_between(entry.period.start, end))
         point_months += GRADE_POINTS[entry.value] * months
     points = point_months / 12
-    return math.floor(points * point_value * reason_rate)
+    return math.floor(round(points * point_value * reason_rate, 6))
 ```
 
 <!-- replay: run -->
@@ -349,7 +349,7 @@ def point_retirement_allowance(
 7 passed
 ```
 
-- `months_between` は、満了した月の数です。`math.floor` は、円未満を切り捨てます
+- `months_between` は、満了した月の数です。`math.floor` は、円未満を切り捨てます。その前の `round(…, 6)` は、小数の掛け算の誤差を丸めます。7.5 × 3,000 × 0.7 は、小数では 15,749.99… になり、そのまま切り捨てると 1 円少なくなります
 - `GRADE_POINTS` は、**ポイント表** です。等級の列挙型に、ポイントを持たせていません。ポイント表は会社の制度で、改定されることがあるからです。等級（能力の段階）と、退職金の制度を分けておくと、ポイント表だけを差し替えられます
 - `point_retirement_allowance` は、履歴の行ごとに「1 年のポイント × 満了した月の数」を足し、最後に 12 で割ります。行の終わりの日がない（今も続いている）ときと、退職日より後の行は、退職日で区切ります。`max(0, …)` は、退職日より後に始まる行を 0 か月にします
 
@@ -524,7 +524,7 @@ uv run pytest test/chapter14
 ```
 
 ```text
-30 passed
+32 passed
 ```
 
 共通データの、履歴の行がすき間なく重ならずにつながっていることは、`test/data/test_sample_data.py` が確かめています。

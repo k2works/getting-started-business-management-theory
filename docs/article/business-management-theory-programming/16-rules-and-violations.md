@@ -494,15 +494,13 @@ def load_work_records(
     records = []
     for day, start_time, end_time, break_minutes, legal_holiday in rows:
         start, end = _minutes(start_time), _minutes(end_time)
-        records.append(
-            WorkRecord(
-                date.fromisoformat(day),
-                end - start - break_minutes,
-                break_minutes,
-                night_minutes(start, end),
-                bool(legal_holiday),
-            )
+        worked = end - start - break_minutes
+        # 休憩は深夜の外に取ったものとみなす。深夜は労働時間を超えない
+        night = min(night_minutes(start, end), worked)
+        record = WorkRecord(
+            date.fromisoformat(day), worked, break_minutes, night, bool(legal_holiday)
         )
+        records.append(record)
     return records
 
 
@@ -522,7 +520,7 @@ def monthly_hours(records: Sequence[WorkRecord]) -> MonthlyHours:
 9 passed
 ```
 
-- 表には、始業と終業の **時刻** を持ちます。労働時間と深夜の時間は持たず、`load_work_records` で時刻から求めます（深夜は第 15 章の練習問題の `night_minutes`）。求められる値を列に持つと、時刻を直したときに食い違います（第 9 章の導出属性と同じ考え方）
+- 表には、始業と終業の **時刻** を持ちます。労働時間と深夜の時間は持たず、`load_work_records` で時刻から求めます（深夜は第 15 章の練習問題の `night_minutes`）。休憩は深夜の外に取ったものとみなし、深夜の時間は労働時間で頭打ちにします。求められる値を列に持つと、時刻を直したときに食い違います（第 9 章の導出属性と同じ考え方）
 - `CHECK (start_time < end_time)` は、`09:00` の形の文字列を文字の順に比べます。日をまたぐ勤務は、この表では入れられません
 - `monthly_hours` は、記録を週（月曜始まりの `isocalendar()` の年と週の番号。この会社の就業規則の決まりとする）ごとに `defaultdict(list)`（ない鍵に空の `list` を作る `dict`）で分け、第 15 章の `daily_overtime_minutes` と `weekly_overtime_minutes` を使って時間外を足します。規則は第 15 章の関数のまま、集計だけをここに書いています
 
@@ -535,7 +533,7 @@ uv run pytest test/chapter16
 ```
 
 ```text
-40 passed
+42 passed
 ```
 
 ### 予想の答え合わせ

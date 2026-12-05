@@ -115,6 +115,7 @@ JOIN interface ON interface.id = connection.interface_id
 
 
 def load_product(db: sqlite3.Connection, name: str) -> Product:
+    """表は 1 つの製品だけを持つ。つながりをすべて読み、製品に組み立てる。"""
     rows = db.execute(LOAD_CONNECTIONS).fetchall()
     connections = tuple(
         Connection(Component(a), Component(b), Interface(i, bool(s)))

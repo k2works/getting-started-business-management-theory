@@ -33,10 +33,10 @@ class Rating(Enum):
 
 
 def bonus(base_pay: int, months: float, rating: Rating) -> int:
-    """賞与 = 基本給 × 支給月数 × 評価の係数。円未満は切り捨てる。"""
+    """賞与 = 基本給 × 支給月数 × 評価の係数。誤差を丸め、円未満を切り捨てる。"""
     if months < 0:
         raise ValueError("支給月数は 0 以上でなければならない")
-    return math.floor(base_pay * months * rating.coefficient)
+    return math.floor(round(base_pay * months * rating.coefficient, 6))
 
 
 def months_between(start: date, end: date) -> int:
@@ -62,7 +62,7 @@ def point_retirement_allowance(
         months = max(0, months_between(entry.period.start, end))
         point_months += GRADE_POINTS[entry.value] * months
     points = point_months / 12
-    return math.floor(points * point_value * reason_rate)
+    return math.floor(round(points * point_value * reason_rate, 6))
 
 
 class RetirementPlan(Enum):

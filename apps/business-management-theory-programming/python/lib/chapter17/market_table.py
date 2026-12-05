@@ -48,12 +48,13 @@ def sales_by_segment(connection: sqlite3.Connection) -> list[tuple[str, int, int
 
 ADOPTION_ORDER = """
 SELECT customer_id,
-       (ROW_NUMBER() OVER (ORDER BY first_day) - 1) * 1.0 / COUNT(*) OVER ()
+       (ROW_NUMBER() OVER (ORDER BY first_day, customer_id) - 1) * 1.0
+       / COUNT(*) OVER ()
 FROM (
     SELECT customer_id, MIN(purchased_on) AS first_day
     FROM purchase WHERE product_id = ? GROUP BY customer_id
 )
-ORDER BY first_day
+ORDER BY first_day, customer_id
 """
 
 

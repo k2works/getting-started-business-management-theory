@@ -47,6 +47,10 @@ def test_週30時間以上なら週4日でも通常の日数() -> None:
     assert paid_leave_days(6, 1.0, weekly_days=4, weekly_hours=30) == 10
 
 
+def test_週30時間未満でも週5日以上なら通常の日数() -> None:
+    assert paid_leave_days(6, 1.0, weekly_days=5, weekly_hours=20) == 10
+
+
 def test_週の所定労働日数は1日から7日() -> None:
     with pytest.raises(ValueError, match="週の所定労働日数は 1〜7 日"):
         paid_leave_days(6, 1.0, weekly_days=0)

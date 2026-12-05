@@ -48,7 +48,7 @@ generated: { by: claude-code, at: 2026-12-05T00:00:00Z }
 
 ### セグメンテーションとターゲティング
 
-市場を分ける変数には、**地理的変数**（地域・気候）、**人口動態変数**（年齢・性別・所得）、**心理的変数**（ライフスタイル・価値観）、**行動変数**（使用頻度・求める便益・ロイヤルティ）があります。分けたセグメントのどれを、どう狙うかで、ターゲティングは 3 つの型に分かれます。
+市場を分ける変数には、**地理的変数**（地域・気候）、**人口動態変数**（年齢・性別・所得）、**心理的変数**（ライフスタイル・価値観）、**行動変数**（使用頻度・求める便益・ロイヤルティ）があります。分けたセグメントのどれを、どう狙うかで、ターゲティングは 3 つの型に分かれます。狙う市場に向けた製品（Product）・価格（Price）・流通（Place）・プロモーション（Promotion）の組み合わせを、**マーケティング・ミックス**（4P）と呼びます。4P は、第 18〜20 章で 1 つずつ扱います。
 
 | 型 | 狙う市場 | マーケティング・ミックス |
 | :--- | :--- | :--- |
@@ -142,7 +142,9 @@ def test_ロイヤルティは相対的な態度と再購買で決まる() -> No
         (0.025, AdopterCategory.EARLY_ADOPTERS),
         (0.159, AdopterCategory.EARLY_ADOPTERS),
         (0.16, AdopterCategory.EARLY_MAJORITY),
+        (0.499, AdopterCategory.EARLY_MAJORITY),
         (0.5, AdopterCategory.LATE_MAJORITY),
+        (0.839, AdopterCategory.LATE_MAJORITY),
         (0.84, AdopterCategory.LAGGARDS),
         (0.99, AdopterCategory.LAGGARDS),
     ],
@@ -255,7 +257,7 @@ def adopter_category(earlier_share: float) -> AdopterCategory:
 
 <!-- replay: run -->
 ```text
-12 passed
+14 passed
 ```
 
 - `assael_type` と `loyalty` は、2 つの真偽値の組を `match` で分けます。`case _` が、残りの 1 つ（両方とも `False`）です
@@ -432,12 +434,13 @@ def sales_by_segment(connection: sqlite3.Connection) -> list[tuple[str, int, int
 
 ADOPTION_ORDER = """
 SELECT customer_id,
-       (ROW_NUMBER() OVER (ORDER BY first_day) - 1) * 1.0 / COUNT(*) OVER ()
+       (ROW_NUMBER() OVER (ORDER BY first_day, customer_id) - 1) * 1.0
+       / COUNT(*) OVER ()
 FROM (
     SELECT customer_id, MIN(purchased_on) AS first_day
     FROM purchase WHERE product_id = ? GROUP BY customer_id
 )
-ORDER BY first_day
+ORDER BY first_day, customer_id
 """
 
 
@@ -470,12 +473,12 @@ def loyalty_by_customer(
 
 <!-- replay: run -->
 ```text
-16 passed
+18 passed
 ```
 
 - **表**: 購買は、顧客と製品を外部キーで指します。顧客の態度は `CHECK` で 1〜5 に、製品の分類は 3 つの値に限ります。顧客の **購買の回数** や **売上の合計** は、列に持たず、購買の行から集計します（第 9 章の正規化と同じ考え方）
 - **`sales_by_segment`**: 購買と顧客を結び、`GROUP BY c.age_group` で年代ごとにまとめます。`COUNT(DISTINCT c.id)` は、同じ顧客の何回もの購買を 1 人と数えます。`COUNT(*)` なら購買の件数になります
-- **`ADOPTION_ORDER`**: 内側のクエリで、顧客ごとに初めて買った日（`MIN(purchased_on)`）を求めます。外側の `ROW_NUMBER() OVER (ORDER BY first_day)` は、初めて買った日の順の番号（1 から）、`COUNT(*) OVER ()` は全体の人数です。`GROUP BY` と違い、**ウィンドウ関数は行をまとめずに**、行ごとに並びの中の位置を付けます。番号から 1 を引いて人数で割ると、「その人より先に買った人の割合」になります
+- **`ADOPTION_ORDER`**: 内側のクエリで、顧客ごとに初めて買った日（`MIN(purchased_on)`）を求めます。外側の `ROW_NUMBER() OVER (ORDER BY first_day, customer_id)` は、初めて買った日の順の番号（1 から。同じ日なら顧客の番号の順）、`COUNT(*) OVER ()` は全体の人数です。`GROUP BY` と違い、**ウィンドウ関数は行をまとめずに**、行ごとに並びの中の位置を付けます。番号から 1 を引いて人数で割ると、「その人より先に買った人の割合」になります
 - **`adopters`**: クエリが割合を求め、分類は `adopter_category`（ドメインモデル）がします。区分の境目を SQL に書き写さないので、境目を変えるときに直すのは 1 か所です
 - **`LOYALTY_FACTS`**: `CASE WHEN … THEN 1 ELSE 0 END` で、好みが高いか、くり返し買ったかを 1 と 0 にします。`LEFT JOIN` は、購買が 1 件もない顧客も残します（`COUNT(p.id)` は 0 になる）。普通の `JOIN` なら、買っていない顧客が消えます
 - `:attitude_from` のような名前つきの引数は、辞書で値を渡します。基準の数値を SQL の文字列に埋め込みません
@@ -489,7 +492,7 @@ uv run pytest test/chapter17
 ```
 
 ```text
-24 passed
+27 passed
 ```
 
 ### 予想の答え合わせ

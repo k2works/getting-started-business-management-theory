@@ -61,15 +61,13 @@ def load_work_records(
     records = []
     for day, start_time, end_time, break_minutes, legal_holiday in rows:
         start, end = _minutes(start_time), _minutes(end_time)
-        records.append(
-            WorkRecord(
-                date.fromisoformat(day),
-                end - start - break_minutes,
-                break_minutes,
-                night_minutes(start, end),
-                bool(legal_holiday),
-            )
+        worked = end - start - break_minutes
+        # 休憩は深夜の外に取ったものとみなす。深夜は労働時間を超えない
+        night = min(night_minutes(start, end), worked)
+        record = WorkRecord(
+            date.fromisoformat(day), worked, break_minutes, night, bool(legal_holiday)
         )
+        records.append(record)
     return records
 
 
