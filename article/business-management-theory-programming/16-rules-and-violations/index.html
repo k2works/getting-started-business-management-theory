@@ -5514,15 +5514,13 @@
     <span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">day</span><span class="p">,</span> <span class="n">start_time</span><span class="p">,</span> <span class="n">end_time</span><span class="p">,</span> <span class="n">break_minutes</span><span class="p">,</span> <span class="n">legal_holiday</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
         <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">_minutes</span><span class="p">(</span><span class="n">start_time</span><span class="p">),</span> <span class="n">_minutes</span><span class="p">(</span><span class="n">end_time</span><span class="p">)</span>
-        <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="n">WorkRecord</span><span class="p">(</span>
-                <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">day</span><span class="p">),</span>
-                <span class="n">end</span> <span class="o">-</span> <span class="n">start</span> <span class="o">-</span> <span class="n">break_minutes</span><span class="p">,</span>
-                <span class="n">break_minutes</span><span class="p">,</span>
-                <span class="n">night_minutes</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">),</span>
-                <span class="nb">bool</span><span class="p">(</span><span class="n">legal_holiday</span><span class="p">),</span>
-            <span class="p">)</span>
+        <span class="n">worked</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span> <span class="o">-</span> <span class="n">break_minutes</span>
+        <span class="c1"># 休憩は深夜の外に取ったものとみなす。深夜は労働時間を超えない</span>
+        <span class="n">night</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">night_minutes</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">),</span> <span class="n">worked</span><span class="p">)</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="n">WorkRecord</span><span class="p">(</span>
+            <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">day</span><span class="p">),</span> <span class="n">worked</span><span class="p">,</span> <span class="n">break_minutes</span><span class="p">,</span> <span class="n">night</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">legal_holiday</span><span class="p">)</span>
         <span class="p">)</span>
+        <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">records</span>
 
 
@@ -5540,7 +5538,7 @@
 <div class="highlight"><pre><span></span><code>9 passed
 </code></pre></div>
 <ul>
-<li>表には、始業と終業の <strong>時刻</strong> を持ちます。労働時間と深夜の時間は持たず、<code>load_work_records</code> で時刻から求めます（深夜は第 15 章の練習問題の <code>night_minutes</code>）。求められる値を列に持つと、時刻を直したときに食い違います（第 9 章の導出属性と同じ考え方）</li>
+<li>表には、始業と終業の <strong>時刻</strong> を持ちます。労働時間と深夜の時間は持たず、<code>load_work_records</code> で時刻から求めます（深夜は第 15 章の練習問題の <code>night_minutes</code>）。休憩は深夜の外に取ったものとみなし、深夜の時間は労働時間で頭打ちにします。求められる値を列に持つと、時刻を直したときに食い違います（第 9 章の導出属性と同じ考え方）</li>
 <li><code>CHECK (start_time &lt; end_time)</code> は、<code>09:00</code> の形の文字列を文字の順に比べます。日をまたぐ勤務は、この表では入れられません</li>
 <li><code>monthly_hours</code> は、記録を週（月曜始まりの <code>isocalendar()</code> の年と週の番号。この会社の就業規則の決まりとする）ごとに <code>defaultdict(list)</code>（ない鍵に空の <code>list</code> を作る <code>dict</code>）で分け、第 15 章の <code>daily_overtime_minutes</code> と <code>weekly_overtime_minutes</code> を使って時間外を足します。規則は第 15 章の関数のまま、集計だけをここに書いています</li>
 </ul>
@@ -5548,7 +5546,7 @@
 <p>完成形 <code>lib/chapter16/</code> と見比べてください。完成形のテストは、ここで書いたものに、年 360 時間・年 720 時間、年次有給休暇の表、効力の順、休憩が足りない日を表から見つけるテストなどを足して、次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter16
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>40 passed
+<div class="highlight"><pre><span></span><code>42 passed
 </code></pre></div>
 <h3 id="_4">予想の答え合わせ<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>次の内容を <code>practice/chapter16/answer.py</code> に保存して、<code>uv run python -m practice.chapter16.answer</code> で実行します。</p>

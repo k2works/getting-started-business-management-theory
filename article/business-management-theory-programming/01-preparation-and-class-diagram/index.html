@@ -5546,63 +5546,13 @@
 <div class="highlight"><pre><span></span><code>9 passed
 </code></pre></div>
 <p><strong>テストが通っているから、安心して書き換えられます。</strong></p>
-<p>完成形のテストです。自分で書いたものより、境界のテストが 2 つ多く入っています（売上高が 0 の付加価値、売上高が 1 の付加価値率）。<code>test/chapter01/test_company.py</code> は <code>lib.</code> から読み込みます。自分のファイルでは、<code>lib.</code> を <code>practice.</code> にします。</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter01.company</span><span class="w"> </span><span class="kn">import</span> <span class="n">Company</span><span class="p">,</span> <span class="n">value_added</span><span class="p">,</span> <span class="n">value_added_ratio</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_付加価値は売上高から外部から買った額を引いた値</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">value_added</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">1200</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">900</span><span class="p">)</span> <span class="o">==</span> <span class="mi">300</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_外部から何も買わなければ付加価値は売上高と同じ</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">value_added</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">500</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_外部から買った額が売上高を超えると付加価値は負になる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">value_added</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span> <span class="o">==</span> <span class="o">-</span><span class="mi">20</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_売上高と外部から買った額は0以上でなければならない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"売上高は 0 以上"</span><span class="p">):</span>
-        <span class="n">value_added</span><span class="p">(</span><span class="n">sales</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"外部から買った額は 0 以上"</span><span class="p">):</span>
-        <span class="n">value_added</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_売上高が0でも付加価値は求められる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<p>完成形のテスト <code>test/chapter01/test_company.py</code> は、<code>lib.</code> から読み込むほかは、自分で書いたものと同じです。境界のテストが 2 つ多く入っています。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_売上高が0でも付加価値は求められる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">value_added</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_付加価値率は付加価値を売上高で割った値</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">value_added_ratio</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">1200</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">900</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.25</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_割り切れない付加価値率は小数になる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">value_added_ratio</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_付加価値率を求めるには売上高が0より大きくなければならない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"売上高が 0 より大きく"</span><span class="p">):</span>
-        <span class="n">value_added_ratio</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_売上高が1でも付加価値率は求められる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">value_added_ratio</span><span class="p">(</span><span class="n">sales</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_企業は名前と売上高と外部から買った額を持つ</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">company</span> <span class="o">=</span> <span class="n">Company</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"架空商事"</span><span class="p">,</span> <span class="n">sales</span><span class="o">=</span><span class="mi">1200</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">900</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">company</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"架空商事"</span>
-    <span class="k">assert</span> <span class="n">company</span><span class="o">.</span><span class="n">sales</span> <span class="o">==</span> <span class="mi">1200</span>
-    <span class="k">assert</span> <span class="n">company</span><span class="o">.</span><span class="n">purchases</span> <span class="o">==</span> <span class="mi">900</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">test_企業の付加価値と付加価値率は関数と同じ値になる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">company</span> <span class="o">=</span> <span class="n">Company</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"架空商事"</span><span class="p">,</span> <span class="n">sales</span><span class="o">=</span><span class="mi">1200</span><span class="p">,</span> <span class="n">purchases</span><span class="o">=</span><span class="mi">900</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">company</span><span class="o">.</span><span class="n">value_added</span><span class="p">()</span> <span class="o">==</span> <span class="mi">300</span>
-    <span class="k">assert</span> <span class="n">company</span><span class="o">.</span><span class="n">value_added_ratio</span><span class="p">()</span> <span class="o">==</span> <span class="mf">0.25</span>
 </code></pre></div>
 <p>章全体のテストは次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter01

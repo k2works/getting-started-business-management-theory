@@ -5417,6 +5417,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">load_product</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Product</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""表は 1 つの製品だけを持つ。つながりをすべて読み、製品に組み立てる。"""</span>
     <span class="n">rows</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">LOAD_CONNECTIONS</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
     <span class="n">connections</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
         <span class="n">Connection</span><span class="p">(</span><span class="n">Component</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">Component</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">Interface</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">s</span><span class="p">)))</span>
@@ -5447,7 +5448,7 @@
 <ul>
 <li><code>JOIN component AS a ON a.id = connection.a_id</code> の <code>AS a</code> は、表の <strong>別名</strong> です。同じ <code>component</code> の表を 2 回つなぐので、1 回目を <code>a</code>、2 回目を <code>b</code> と呼び分けます</li>
 <li>4 つの表を、<code>JOIN</code> を連ねてつなぎます。1 行に、2 つの部品の名前と、インターフェースの名前と、標準かどうかがそろいます</li>
-<li><code>load_product</code> は、行からドメインモデルの <code>Connection</code> を組み立て直します。<code>bool(s)</code> で、0 と 1 を <code>False</code> と <code>True</code> に戻します</li>
+<li><code>load_product</code> は、行からドメインモデルの <code>Connection</code> を組み立て直します。<code>bool(s)</code> で、0 と 1 を <code>False</code> と <code>True</code> に戻します。表は 1 つの製品だけを持ち、製品の名前の列はないので、名前は引数で受け取ります。いくつもの製品を入れるなら、製品の表を足し、<code>connection</code> に製品の id の列を足します</li>
 </ul>
 <p><code>sql_modularity</code> の <code>AVG(interface.standardized)</code> は、0 と 1 の平均です。1 の割合、つまり標準のつながりの割合になります。Python の <code>modularity</code> と同じ値を、SQL の集約関数で求めています。</p>
 <h3 id="a-u-i-r">A-U モデルと I-R フレームワーク<a class="headerlink" href="#a-u-i-r" title="Permanent link">&para;</a></h3>
@@ -5591,7 +5592,7 @@
 <details class="note">
 <summary>解答（先に自分で取り組んでから、開いてください）</summary>
 <p><strong>想起</strong>: 3 つの外部キー、<code>CHECK (a_id &lt; b_id)</code>、組の主キーがあるかを確かめてください。</p>
-<p><strong>生成</strong>: つながりの <code>a</code> と <code>b</code> のどちらかが、その部品なら、もう片方を集めます。</p>
+<p><strong>生成</strong>: 向きのない関係なので、つながりの <code>a</code> と <code>b</code> の両方を調べ、どちらかがその部品なら、もう片方を集めます。</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">neighbors</span><span class="p">(</span><span class="n">product</span><span class="p">:</span> <span class="n">Product</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="n">Component</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
     <span class="n">names</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">product</span><span class="o">.</span><span class="n">connections</span><span class="p">:</span>
@@ -5609,7 +5610,6 @@
     <span class="k">assert</span> <span class="n">neighbors</span><span class="p">(</span><span class="n">product</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"加熱部"</span><span class="p">,</span> <span class="s2">"操作パネル"</span><span class="p">]</span>
     <span class="k">assert</span> <span class="n">neighbors</span><span class="p">(</span><span class="n">product</span><span class="p">,</span> <span class="n">heater</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"本体"</span><span class="p">]</span>
 </code></pre></div>
-<p>向きのない関係なので、<code>a</code> と <code>b</code> の両方を調べます。</p>
 <p><strong>交互</strong>: 市場シェアの表は、2 つの <strong>違う</strong> 表（業界と企業）をつなぎます。つながりの表は、<strong>同じ</strong> 表（部品）を 2 回つなぎます。そのため、つながりの表には、向きの重なりを止める制約（<code>a_id &lt; b_id</code>）が要ります。</p>
 <p><strong>図</strong>: 提携は、企業の表を 2 回指す中間の表です。提携の種類と始めた年が、関係の値です。</p>
 <p><!-- diagram: manual -->

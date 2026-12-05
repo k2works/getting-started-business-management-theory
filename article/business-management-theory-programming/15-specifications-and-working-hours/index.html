@@ -5216,6 +5216,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_月60時間を超えた時間外は5割</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span> <span class="o">==</span> <span class="mi">30000</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">3601</span><span class="p">)</span> <span class="o">==</span> <span class="mi">30017</span>
     <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">3660</span><span class="p">)</span> <span class="o">==</span> <span class="mi">31000</span>
 
 

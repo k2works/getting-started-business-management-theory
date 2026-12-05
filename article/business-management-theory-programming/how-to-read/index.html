@@ -4810,7 +4810,7 @@
 </tr>
 </tbody>
 </table>
-<p>第 1 章には、予想の前に、環境を準備する節があります。第 6・10・16・20 章の末尾には、白紙で書き出す「到達チェック」を置きます（第 6・10 章は公開済み）。</p>
+<p>第 1 章には、予想の前に、環境を準備する節があります。各部の最後の章（第 6・10・14・16・20 章）の末尾には、白紙で書き出す「到達チェック」を置きます。</p>
 <h2 id="_3">学び方<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>予想する</strong>: 手で計算できる問いに先に答え、モデルの図を紙に描きます。外れても、かまいません</li>
@@ -4820,7 +4820,10 @@
 <li><strong>Refactor</strong>: テストが通ったまま、読みやすく整える</li>
 </ul>
 </li>
-<li><strong>答え合わせ</strong>: プログラムから生成した図と、手で描いた図を見比べます。完成形（<code>lib/</code> と <code>test/</code>）とも見比べます</li>
+<li><strong>答え合わせ</strong>: プログラムから生成した図と、手で描いた図を見比べます。完成形（<code>lib/</code> と <code>test/</code>）とも見比べます<ul>
+<li>数値の答え合わせのプログラム（<code>practice/chapterNN/answer.py</code>）は、完成形の <code>lib/</code> を読み込みます。完成形を読むだけの関数は <code>practice/</code> にないので、<code>lib.</code> のまま実行します</li>
+</ul>
+</li>
 </ol>
 <h2 id="_4">図について<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>この連載の図は、UML（ソフトウェアの設計を図で表す、決まった書き方）で描きます。</p>
@@ -4857,6 +4860,11 @@
 <td style="text-align: left;">ER 図</td>
 <td style="text-align: left;">データベースの表と、表どうしの関係</td>
 <td style="text-align: left;">第 7 章</td>
+</tr>
+<tr>
+<td style="text-align: left;">パッケージ図</td>
+<td style="text-align: left;">章（モジュール）のまとまりと、まとまりどうしの依存</td>
+<td style="text-align: left;">第 20 章</td>
 </tr>
 </tbody>
 </table>

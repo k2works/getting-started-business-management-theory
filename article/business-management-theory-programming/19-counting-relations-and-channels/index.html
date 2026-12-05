@@ -5047,7 +5047,7 @@
 <h3 id="_2">需要の価格弾力性<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p><strong>需要の価格弾力性</strong> は、需要の変化率を、価格の変化率で割った値です。価格を下げると需要は増えるので、比は負になります。この記事は、大きさ（絶対値）で表します。</p>
 <div class="arithmatex">\[E = \left| \frac{(新しい需要 - 元の需要) \div 元の需要}{(新しい価格 - 元の価格) \div 元の価格} \right|\]</div>
-<p>弾力性が 1 より大きい製品（<strong>弾力的</strong>）は、値下げで売上が増えます。1 より小さい製品（<strong>非弾力的</strong>）は、値下げで売上が減ります。代わりの製品が多いほど、必需品でないほど、弾力性は大きくなります。</p>
+<p>弾力性が 1 より大きい製品（<strong>弾力的</strong>）は、値下げで売上が増えます。1 より小さい製品（<strong>非弾力的</strong>）は、値下げで売上が減ります。この言い方は、小さな値下げ（弾力性を 1 点で測ったとき）に成り立ちます。値下げ幅が大きいと、売上が増えるには弾力性が 1 よりもう少し大きい必要があります（19.4 で確かめます）。代わりの製品が多いほど、必需品でないほど、弾力性は大きくなります。</p>
 <h3 id="_3">新製品の価格<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5137,12 +5137,19 @@
     <span class="k">assert</span> <span class="n">price_elasticity</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">test_弾力性が1より大きければ値下げで売上が増える</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_値下げの後の売上の倍率を見積もる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="c1"># 価格を 10% 下げると、需要は 10% × 弾力性だけ増える（直線で近づけた見積もり）</span>
     <span class="k">assert</span> <span class="n">revenue_ratio</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.9</span> <span class="o">*</span> <span class="mf">1.3</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">revenue_ratio</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.99</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">revenue_ratio</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.9</span> <span class="o">*</span> <span class="mf">1.05</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">revenue_ratio</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_売上が増える境目は弾力性が1より少し大きいところ</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># 10% の値下げで売上が変わらない弾力性は 1 ÷ (1 − 0.1) = 10/9</span>
+    <span class="k">assert</span> <span class="n">revenue_ratio</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">9</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">revenue_ratio</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">revenue_ratio</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_値下げ幅と弾力性の範囲</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -5157,6 +5164,7 @@
 <ul>
 <li><code>test_割り切れない変化率</code> は、300 円から 200 円（−1/3）のように、小数で割り切れない変化率を並べます。1/3 を小数で持つと、比がちょうど 1 になりません</li>
 <li><code>revenue_ratio</code> は、弾力性が一定とみて、値下げ幅から売上の倍率を見積もります。弾力性がちょうど 1 なら、10% の値下げで 0.99 倍です。1 倍ではありません</li>
+<li><code>test_売上が増える境目は弾力性が1より少し大きいところ</code> は、10% の値下げで売上が変わらない弾力性 <span class="arithmatex">\(1 \div (1 - 0.1) = 10/9\)</span> を境に、倍率が 1 をまたぐことを確かめます。弾力性 1.1 は 1 より大きくても、売上は少し減ります</li>
 </ul>
 <!-- replay: run -->
 <div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter19.price'
@@ -5192,12 +5200,12 @@
     <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">price_cut</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">elasticity</span> <span class="o">*</span> <span class="n">price_cut</span><span class="p">)</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>6 passed
+<div class="highlight"><pre><span></span><code>7 passed
 </code></pre></div>
 <ul>
 <li><code>Fraction(分子, 分母)</code> は、分数をそのまま持ちます。<code>Fraction(-100, 300)</code> は <code>-1/3</code> で、2 つの分数の割り算も分数のままです。最後に 1 回だけ <code>float</code> にします。第 15 章の <code>Decimal</code> は 10 進の小数を正確に、<code>Fraction</code> は分数を正確に扱います</li>
 <li>価格が変わらないと、分母の価格の変化率が 0 になり、割れません。例外で止めます</li>
-<li><code>revenue_ratio</code> は、価格が <span class="arithmatex">\((1 - 値下げ幅)\)</span> 倍、需要が <span class="arithmatex">\((1 + 弾力性 \times 値下げ幅)\)</span> 倍になるとみて、掛け合わせます。弾力性 1 では <span class="arithmatex">\((1 - c)(1 + c) = 1 - c^2\)</span> で、どの値下げ幅でも 1 倍を下回ります</li>
+<li><code>revenue_ratio</code> は、価格が <span class="arithmatex">\((1 - 値下げ幅)\)</span> 倍、需要が <span class="arithmatex">\((1 + 弾力性 \times 値下げ幅)\)</span> 倍になるとみて、掛け合わせます。弾力性 1 では <span class="arithmatex">\((1 - c)(1 + c) = 1 - c^2\)</span> で、値下げすれば必ず 1 倍を下回ります</li>
 </ul>
 <h3 id="_5">完成形を読む: 新製品の価格<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pricing_policy</span><span class="p">(</span>
@@ -5310,7 +5318,7 @@
     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">trader</span><span class="o">.</span><span class="n">trades_with</span><span class="p">)</span> <span class="k">for</span> <span class="n">trader</span> <span class="ow">in</span> <span class="n">traders</span><span class="p">)</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>10 passed
+<div class="highlight"><pre><span></span><code>11 passed
 </code></pre></div>
 <ul>
 <li><code>Trader</code> は、取引の相手の組（<code>trades_with</code>）を持ちます。型の <code>"Trader"</code> は、まだ定義の途中の自分の型を、文字列で書いたものです（第 11 章の組織単位の <code>children</code> と同じ）</li>
@@ -5348,7 +5356,7 @@
 <p>完成形 <code>lib/chapter19/</code> と見比べてください。完成形のテストは、ここで書いたものに、新製品の価格、取引の相手が変えられないこと、チャネルの幅、VMS の統制の順、ノートブックの図（<code>lib/chapter19/plot.py</code>）のテストを足して、次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter19
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>17 passed
+<div class="highlight"><pre><span></span><code>18 passed
 </code></pre></div>
 <h3 id="_6">予想の答え合わせ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>次の内容を <code>practice/chapter19/answer.py</code> に保存して、<code>uv run python -m practice.chapter19.answer</code> で実行します。</p>
@@ -5382,14 +5390,14 @@
 <!-- diagram: ch19-channel -->
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjY3MnB4O2hlaWdodDoxNDhweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNjcycHgiIGhlaWdodD0iMTQ4cHgiIHZpZXdCb3g9IjAgMCA2NzIgMTQ4IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjIyOC4yNzEiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjA4Ljk1MyIgZm9udC13ZWlnaHQ9IjcwMCI+5Y+W5byV44Gu55u45omL44GoIFZNU++8iOesrCAxOSDnq6DvvIk8L3RleHQ+PC9nPjwhLS1jbGFzcyBUcmFkZXItLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJUcmFkZXIiIGlkPSJlbnQwMDAxIiBkYXRhLXNvdXJjZS1saW5lPSIzIj48cmVjdCB4PSI3IiB5PSI2MC41OTciIHdpZHRoPSIxNzYuMTQyIiBoZWlnaHQ9IjU2LjI5NyIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjIyIiBjeT0iNzYuNTk3IiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iI0FERDFCMiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwYXRoIGQ9Ik0yNC45NjksODIuMjM4IFEyNC4zOTEsODIuNTM0IDIzLjc1LDgyLjY3NSBRMjMuMTA5LDgyLjgzMSAyMi40MDYsODIuODMxIFExOS45MDYsODIuODMxIDE4LjU3OCw4MS4xOTEgUTE3LjI2Niw3OS41MzQgMTcuMjY2LDc2LjQwOSBRMTcuMjY2LDczLjI4NCAxOC41NzgsNzEuNjI4IFExOS45MDYsNjkuOTcyIDIyLjQwNiw2OS45NzIgUTIzLjEwOSw2OS45NzIgMjMuNzUsNzAuMTI4IFEyNC40MDYsNzAuMjg0IDI0Ljk2OSw3MC41ODEgTDI0Ljk2OSw3My4zIFEyNC4zNDQsNzIuNzIyIDIzLjc1LDcyLjQ1NiBRMjMuMTU2LDcyLjE3NSAyMi41MzEsNzIuMTc1IFEyMS4xODgsNzIuMTc1IDIwLjUsNzMuMjUzIFExOS44MTMsNzQuMzE2IDE5LjgxMyw3Ni40MDkgUTE5LjgxMyw3OC41MDMgMjAuNSw3OS41ODEgUTIxLjE4OCw4MC42NDQgMjIuNTMxLDgwLjY0NCBRMjMuMTU2LDgwLjY0NCAyMy43NSw4MC4zNzggUTI0LjM0NCw4MC4wOTcgMjQuOTY5LDc5LjUxOSBMMjQuOTY5LDgyLjIzOCBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjM2IiB5PSI4MS40NDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE0NC4xNDIiPlRyYWRlcuOAjOWPluW8leOBruebuOaJi+OAjTwvdGV4dD48bGluZSB4MT0iOCIgeTE9IjkyLjU5NyIgeDI9IjE4Mi4xNDIiIHkyPSI5Mi41OTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIxMDYuMjQ1IiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjEwOS41OTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjY3LjQwOSI+bmFtZTogc3RyPC90ZXh0PjwvZz48IS0tY2xhc3MgVm1zVHlwZS0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlZtc1R5cGUiIGlkPSJlbnQwMDAyIiBkYXRhLXNvdXJjZS1saW5lPSI2Ij48cmVjdCB4PSIzMjIuNjUiIHk9IjQ0LjI5NyIgd2lkdGg9IjMzNC44NDUiIGhlaWdodD0iODguODkxIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48ZWxsaXBzZSBjeD0iMzM3LjY1IiBjeT0iNjAuMjk3IiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iI0VCOTM3RiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwYXRoIGQ9Ik0zNDEuNzU5LDY2LjI5NyBMMzM0LjA0MSw2Ni4yOTcgTDMzNC4wNDEsNTMuOTA2IEwzNDEuNzU5LDUzLjkwNiBMMzQxLjc1OSw1Ni4wNjMgTDMzNi40OTQsNTYuMDYzIEwzMzYuNDk0LDU4LjczNCBMMzQxLjI1OSw1OC43MzQgTDM0MS4yNTksNjAuODkxIEwzMzYuNDk0LDYwLjg5MSBMMzM2LjQ5NCw2NC4xNDEgTDM0MS43NTksNjQuMTQxIEwzNDEuNzU5LDY2LjI5NyBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjM1MS42NSIgeT0iNjUuMTQ0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIzMDIuODQ1Ij5WbXNUeXBl44CM5Z6C55u055qE44Oe44O844Kx44OG44Kj44Oz44Kw44O744K344K544OG44Og44CNPC90ZXh0PjxsaW5lIHgxPSIzMjMuNjUiIHkxPSI3Ni4yOTciIHgyPSI2NTYuNDk1IiB5Mj0iNzYuMjk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIzMjguNjUiIHk9IjkzLjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTc2LjgwNCI+QURNSU5JU1RFUkVE44CM566h55CG5Z6L44CNPC90ZXh0Pjx0ZXh0IHg9IjMyOC42NSIgeT0iMTA5LjU4OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTc1LjA3NSI+Q09OVFJBQ1RVQUzjgIzlpZHntITlnovjgI08L3RleHQ+PHRleHQgeD0iMzI4LjY1IiB5PSIxMjUuODg2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNTYuNjg2Ij5DT1JQT1JBVEXjgIzkvIHmpa3lnovjgI08L3RleHQ+PC9nPjwhLS1saW5rIFRyYWRlciB0byBUcmFkZXItLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMSIgaWQ9ImxuazMiIGRhdGEtc291cmNlLWxpbmU9IjExIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTE4My41Nyw3OC40NDcgQzIwMy41NCw3OS4zNjcgMjE4LjE0LDgyLjgwNyAyMTguMTQsODguNzM3IEMyMTguMTQsOTQuNjc3IDIwOC41MzUsOTcuODc0IDE4OC41NjUsOTguODA0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iVHJhZGVyLXRvLVRyYWRlciIgY29kZUxpbmU9IjExIi8+PHBvbHlnb24gcG9pbnRzPSIxODMuNTcsOTkuMDM3LDE5Mi43NDYsMTAyLjYxNCwxODguNTY1LDk4LjgwNCwxOTIuMzc0LDk0LjYyMywxODMuNTcsOTkuMDM3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjIyNC4xNCIgeT0iOTMuMzA0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI3NS41MTIiPnRyYWRlc193aXRoPC90ZXh0Pjx0ZXh0IHg9IjE5MS4xNjgiIHk9Ijk2LjM0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIj4qPC90ZXh0PjwvZz48P3BsYW50dW1sLXNyYyBBeWFpb0tiTFVEZV94VWNVZ095UnJwc1ZsVURQUF9WWm5YS0FPUngxeF9UcUY1LXBIaTdHS2s3dndXTmx6dEhvUE1JY2YyZ2F2WFFLTDJoYWZrT2NmSE9MU29OZDkxT05Bb1k1NTJNY2YxT3pSa1gxRHdjWExxYVhpTFcxOGd6R3BRTWphOVVPY3NnYks1bkluNU5CYlBmTmNna1c1OVBSNzU5UGEwaElGUV9mLVVtanBzVXJGNndVenhYdnAtRWNaTy1Sc251dEJOeFNsRmJucXVSN3BSaVZEc3JfdEJHSjlEWXkwNk9zTDNsR1M0U05OcXlfcC0wR3JvMU41dzFmcHpTalYzd1h4VWF5YTJrdWRGdHpHZThTZEtEMjdOcjA1WXNULTduQjJybWdBQzBfbzM3NDVJWm5QNF9aaXdMaGVIQXJONTF0dy1oUUFJWGZBUzZ5T1FMRzBjOEtudlRkYmNHMDAwMDA/PjwvZz48L3N2Zz4=" class="uml" alt="uml diagram" title="" /></p>
 <ul>
-<li><code>Trader</code> から <code>Trader</code> 自身への関連（多重度 <code>*</code>）が、自分と同じ型を指す属性です。第 11 章の組織単位の木と同じ形ですが、こちらは木ではなく、網の目（ネットワーク）になれます</li>
+<li><code>Trader</code> から <code>Trader</code> 自身への関連（多重度 <code>*</code>）が、自分と同じ型を指す属性です。第 11 章の組織単位の木と同じ、自己参照の関連です。ただし木ではありません。1 つのメーカーを、いくつもの小売や卸が指します。また、<code>Trader</code> は変えられないので、作った後に相手を足せません。先に作った相手だけを指すので、輪（A が B を指し、B が A を指す）はできません</li>
 </ul>
 <h3 id="_7">ノートブックで試す<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>弾力性と取引の数を、スライダーで動かして確かめます。ノートブックは <code>notebooks/ch19_price_and_channel.ipynb</code> です。アプリのディレクトリ（<code>apps/business-management-theory-programming/python</code>）で、次のコマンドで JupyterLab を起動し、メニューの Run → Run All Cells で上から順に実行します。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>jupyter<span class="w"> </span>lab<span class="w"> </span>--notebook-dir<span class="w"> </span>notebooks
 </code></pre></div>
 <ul>
-<li><strong>値下げ幅と弾力性</strong>: 弾力性を 1.0 にすると、どの値下げ幅でも売上の倍率の線は 1 を下回ります。3.0 にすると、値下げ幅 30% あたりで線がいちばん高くなり、それより下げると倍率が戻ります</li>
+<li><strong>値下げ幅と弾力性</strong>: 弾力性を 1.0 にすると、値下げすれば売上の倍率の線は必ず 1 を下回ります。3.0 にすると、値下げ幅 30% あたりで線がいちばん高くなり、それより下げると倍率が戻ります</li>
 <li><strong>メーカー・小売・卸の数</strong>: メーカーと小売を増やすほど、直接取引（左の棒）は掛け算で増え、卸を通した取引（右の棒）は足し算でしか増えません。卸の数を 3 にすると、右の棒が左を超える組み合わせがあります</li>
 </ul>
 <p>図の中の文字は英語です（日本語のフォントがない環境でも表示できるように）。図を描く関数は <code>lib/chapter19/plot.py</code> にあり、テスト（<code>test/sliders/</code>）がスライダーの端の値でも図が描けることを確かめています。</p>
@@ -5456,14 +5464,14 @@
 <details class="note">
 <summary>解答（先に自分で取り組んでから、開いてください）</summary>
 <p><strong>想起</strong>: 卸なしは <span class="arithmatex">\(m \times r\)</span>、卸ありは <span class="arithmatex">\(w \times (m + r)\)</span> です。12 本と 7 本です。</p>
-<p><strong>生成</strong>: 2 つの式を比べます。メーカーか小売が 1 なら、卸を通しても減りません。</p>
+<p><strong>生成</strong>: 2 つの式を比べます。メーカーか小売が 1 社のときと、どちらも 2 社のときは、卸を通しても減りません。</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">wholesaler_reduces</span><span class="p">(</span><span class="n">makers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">retailers</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">transaction_count</span><span class="p">(</span><span class="n">makers</span><span class="p">,</span> <span class="n">retailers</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">transaction_count</span><span class="p">(</span>
         <span class="n">makers</span><span class="p">,</span> <span class="n">retailers</span>
     <span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">test_どちらかが1社なら卸を通しても減らない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_卸を通しても取引の数が減らない組み合わせ</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">wholesaler_reduces</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
     <span class="k">assert</span> <span class="ow">not</span> <span class="n">wholesaler_reduces</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
     <span class="k">assert</span> <span class="ow">not</span> <span class="n">wholesaler_reduces</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>

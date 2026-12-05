@@ -5378,13 +5378,13 @@
         <span class="n">months</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">months_between</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">period</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">))</span>
         <span class="n">point_months</span> <span class="o">+=</span> <span class="n">GRADE_POINTS</span><span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">value</span><span class="p">]</span> <span class="o">*</span> <span class="n">months</span>
     <span class="n">points</span> <span class="o">=</span> <span class="n">point_months</span> <span class="o">/</span> <span class="mi">12</span>
-    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">points</span> <span class="o">*</span> <span class="n">point_value</span> <span class="o">*</span> <span class="n">reason_rate</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">points</span> <span class="o">*</span> <span class="n">point_value</span> <span class="o">*</span> <span class="n">reason_rate</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 </code></pre></div>
 <!-- replay: run -->
 <div class="highlight"><pre><span></span><code>7 passed
 </code></pre></div>
 <ul>
-<li><code>months_between</code> は、満了した月の数です。<code>math.floor</code> は、円未満を切り捨てます</li>
+<li><code>months_between</code> は、満了した月の数です。<code>math.floor</code> は、円未満を切り捨てます。その前の <code>round(…, 6)</code> は、小数の掛け算の誤差を丸めます。7.5 × 3,000 × 0.7 は、小数では 15,749.99… になり、そのまま切り捨てると 1 円少なくなります</li>
 <li><code>GRADE_POINTS</code> は、<strong>ポイント表</strong> です。等級の列挙型に、ポイントを持たせていません。ポイント表は会社の制度で、改定されることがあるからです。等級（能力の段階）と、退職金の制度を分けておくと、ポイント表だけを差し替えられます</li>
 <li><code>point_retirement_allowance</code> は、履歴の行ごとに「1 年のポイント × 満了した月の数」を足し、最後に 12 で割ります。行の終わりの日がない（今も続いている）ときと、退職日より後の行は、退職日で区切ります。<code>max(0, …)</code> は、退職日より後に始まる行を 0 か月にします</li>
 </ul>
@@ -5540,7 +5540,7 @@
 <p>完成形 <code>lib/chapter14/</code> と見比べてください。完成形のテストは、ここで書いたものに、行や制度の値の検査（作った後で変えられない、支給月数が負ならエラー、ない職位の行は入らない、など）を足して、次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter14
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>30 passed
+<div class="highlight"><pre><span></span><code>32 passed
 </code></pre></div>
 <p>共通データの、履歴の行がすき間なく重ならずにつながっていることは、<code>test/data/test_sample_data.py</code> が確かめています。</p>
 <h3 id="_7">予想の答え合わせ<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>

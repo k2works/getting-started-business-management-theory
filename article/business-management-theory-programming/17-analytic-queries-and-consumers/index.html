@@ -5035,7 +5035,7 @@
 </ol>
 <h2 id="173">17.3 消費者行動とターゲティングの考え方<a class="headerlink" href="#173" title="Permanent link">&para;</a></h2>
 <h3 id="_2">セグメンテーションとターゲティング<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
-<p>市場を分ける変数には、<strong>地理的変数</strong>（地域・気候）、<strong>人口動態変数</strong>（年齢・性別・所得）、<strong>心理的変数</strong>（ライフスタイル・価値観）、<strong>行動変数</strong>（使用頻度・求める便益・ロイヤルティ）があります。分けたセグメントのどれを、どう狙うかで、ターゲティングは 3 つの型に分かれます。</p>
+<p>市場を分ける変数には、<strong>地理的変数</strong>（地域・気候）、<strong>人口動態変数</strong>（年齢・性別・所得）、<strong>心理的変数</strong>（ライフスタイル・価値観）、<strong>行動変数</strong>（使用頻度・求める便益・ロイヤルティ）があります。分けたセグメントのどれを、どう狙うかで、ターゲティングは 3 つの型に分かれます。狙う市場に向けた製品（Product）・価格（Price）・流通（Place）・プロモーション（Promotion）の組み合わせを、<strong>マーケティング・ミックス</strong>（4P）と呼びます。4P は、第 18〜20 章で 1 つずつ扱います。</p>
 <table>
 <thead>
 <tr>
@@ -5195,7 +5195,9 @@
         <span class="p">(</span><span class="mf">0.025</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">EARLY_ADOPTERS</span><span class="p">),</span>
         <span class="p">(</span><span class="mf">0.159</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">EARLY_ADOPTERS</span><span class="p">),</span>
         <span class="p">(</span><span class="mf">0.16</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">EARLY_MAJORITY</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">0.499</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">EARLY_MAJORITY</span><span class="p">),</span>
         <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">LATE_MAJORITY</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">0.839</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">LATE_MAJORITY</span><span class="p">),</span>
         <span class="p">(</span><span class="mf">0.84</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">LAGGARDS</span><span class="p">),</span>
         <span class="p">(</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">AdopterCategory</span><span class="o">.</span><span class="n">LAGGARDS</span><span class="p">),</span>
     <span class="p">],</span>
@@ -5301,7 +5303,7 @@
     <span class="k">return</span> <span class="n">last</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>12 passed
+<div class="highlight"><pre><span></span><code>14 passed
 </code></pre></div>
 <ul>
 <li><code>assael_type</code> と <code>loyalty</code> は、2 つの真偽値の組を <code>match</code> で分けます。<code>case _</code> が、残りの 1 つ（両方とも <code>False</code>）です</li>
@@ -5465,12 +5467,13 @@
 
 <span class="n">ADOPTION_ORDER</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">SELECT customer_id,</span>
-<span class="s2">       (ROW_NUMBER() OVER (ORDER BY first_day) - 1) * 1.0 / COUNT(*) OVER ()</span>
+<span class="s2">       (ROW_NUMBER() OVER (ORDER BY first_day, customer_id) - 1) * 1.0</span>
+<span class="s2">       / COUNT(*) OVER ()</span>
 <span class="s2">FROM (</span>
 <span class="s2">    SELECT customer_id, MIN(purchased_on) AS first_day</span>
 <span class="s2">    FROM purchase WHERE product_id = ? GROUP BY customer_id</span>
 <span class="s2">)</span>
-<span class="s2">ORDER BY first_day</span>
+<span class="s2">ORDER BY first_day, customer_id</span>
 <span class="s2">"""</span>
 
 
@@ -5501,12 +5504,12 @@
     <span class="k">return</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">loyalty</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">high</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">repeat</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">repeat</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>16 passed
+<div class="highlight"><pre><span></span><code>18 passed
 </code></pre></div>
 <ul>
 <li><strong>表</strong>: 購買は、顧客と製品を外部キーで指します。顧客の態度は <code>CHECK</code> で 1〜5 に、製品の分類は 3 つの値に限ります。顧客の <strong>購買の回数</strong> や <strong>売上の合計</strong> は、列に持たず、購買の行から集計します（第 9 章の正規化と同じ考え方）</li>
 <li><strong><code>sales_by_segment</code></strong>: 購買と顧客を結び、<code>GROUP BY c.age_group</code> で年代ごとにまとめます。<code>COUNT(DISTINCT c.id)</code> は、同じ顧客の何回もの購買を 1 人と数えます。<code>COUNT(*)</code> なら購買の件数になります</li>
-<li><strong><code>ADOPTION_ORDER</code></strong>: 内側のクエリで、顧客ごとに初めて買った日（<code>MIN(purchased_on)</code>）を求めます。外側の <code>ROW_NUMBER() OVER (ORDER BY first_day)</code> は、初めて買った日の順の番号（1 から）、<code>COUNT(*) OVER ()</code> は全体の人数です。<code>GROUP BY</code> と違い、<strong>ウィンドウ関数は行をまとめずに</strong>、行ごとに並びの中の位置を付けます。番号から 1 を引いて人数で割ると、「その人より先に買った人の割合」になります</li>
+<li><strong><code>ADOPTION_ORDER</code></strong>: 内側のクエリで、顧客ごとに初めて買った日（<code>MIN(purchased_on)</code>）を求めます。外側の <code>ROW_NUMBER() OVER (ORDER BY first_day, customer_id)</code> は、初めて買った日の順の番号（1 から。同じ日なら顧客の番号の順）、<code>COUNT(*) OVER ()</code> は全体の人数です。<code>GROUP BY</code> と違い、<strong>ウィンドウ関数は行をまとめずに</strong>、行ごとに並びの中の位置を付けます。番号から 1 を引いて人数で割ると、「その人より先に買った人の割合」になります</li>
 <li><strong><code>adopters</code></strong>: クエリが割合を求め、分類は <code>adopter_category</code>（ドメインモデル）がします。区分の境目を SQL に書き写さないので、境目を変えるときに直すのは 1 か所です</li>
 <li><strong><code>LOYALTY_FACTS</code></strong>: <code>CASE WHEN … THEN 1 ELSE 0 END</code> で、好みが高いか、くり返し買ったかを 1 と 0 にします。<code>LEFT JOIN</code> は、購買が 1 件もない顧客も残します（<code>COUNT(p.id)</code> は 0 になる）。普通の <code>JOIN</code> なら、買っていない顧客が消えます</li>
 <li><code>:attitude_from</code> のような名前つきの引数は、辞書で値を渡します。基準の数値を SQL の文字列に埋め込みません</li>
@@ -5515,7 +5518,7 @@
 <p>完成形 <code>lib/chapter17/</code> と見比べてください。完成形のテストは、ここで書いたものに、ターゲティングの型、購買意思決定の遷移、表の制約（態度は 1〜5、ない製品の分類、いない顧客の購買）のテストを足して、次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter17
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>24 passed
+<div class="highlight"><pre><span></span><code>27 passed
 </code></pre></div>
 <h3 id="_7">予想の答え合わせ<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>次の内容を <code>practice/chapter17/answer.py</code> に保存して、<code>uv run python -m practice.chapter17.answer</code> で実行します。</p>
