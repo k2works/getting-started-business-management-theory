@@ -68,3 +68,11 @@ def test_顧客は12人で購買40件のどれかで必ず買っている() -> N
         "SELECT COUNT(DISTINCT customer_id) FROM purchase"
     ).fetchone()[0]
     assert (customers, purchases, buyers) == (12, 40, 12)
+
+
+def test_購買はRFM分析の基準日より前() -> None:
+    # 第 20 章は 2026 年 12 月 1 日を基準日にする。それより後の購買があると日数が負になる
+    connection = connect_market()
+    load_market_sample(connection)
+    last = connection.execute("SELECT MAX(purchased_on) FROM purchase").fetchone()[0]
+    assert date.fromisoformat(last) <= date(2026, 12, 1)

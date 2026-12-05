@@ -55,6 +55,16 @@ def test_表の行から勤務の記録を組み立てる(connection: sqlite3.Co
     assert sunday.legal_holiday
 
 
+def test_深夜の時間は労働時間を超えない(connection: sqlite3.Connection) -> None:
+    # 休憩は深夜の外に取ったものとみなし、深夜の時間を労働時間で頭打ちにする
+    connection.execute(
+        "INSERT INTO work_record VALUES (5, '2026-11-02', '22:00', '24:00', 30, 0)"
+    )
+    (record,) = load_work_records(connection, employee_id=5, month="2026-11")
+    assert record.worked_minutes == 90
+    assert record.night_minutes == 90
+
+
 def test_月の時間外は1日と1週の超過を足し休日労働は分けて数える(
     connection: sqlite3.Connection,
 ) -> None:

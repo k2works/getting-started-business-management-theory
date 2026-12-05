@@ -31,6 +31,11 @@ def test_賞与の円未満は切り捨てる() -> None:
     assert bonus(100_001, 1.5, Rating.B) == 150_001
 
 
+def test_小数の掛け算の誤差で1円少なくならない() -> None:
+    # 100,000 × 2.3 × 1.2 は 276,000。浮動小数点では 275,999.99… になる
+    assert bonus(100_000, 2.3, Rating.S) == 276_000
+
+
 def test_支給月数が0なら賞与は0() -> None:
     assert bonus(300_000, 0, Rating.S) == 0
 
@@ -81,6 +86,13 @@ def test_月割りのポイントは端数を残して単価を掛ける() -> No
     grades.change(Grade.G1, date(2020, 4, 1))
     # 1 か月は 10 / 12 ポイント。単価 1,200 円で 1,000 円
     assert point_retirement_allowance(grades, date(2020, 5, 1), 1_200) == 1_000
+
+
+def test_退職金も小数の掛け算の誤差で1円少なくならない() -> None:
+    grades: History[Grade] = History()
+    grades.change(Grade.G3, date(2020, 4, 1))
+    # 7.5 ポイント × 3,000 円 × 0.7 は 15,750 円
+    assert point_retirement_allowance(grades, date(2020, 7, 1), 3_000, 0.7) == 15_750
 
 
 def test_退職日より後の履歴は数えない() -> None:

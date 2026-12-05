@@ -60,12 +60,19 @@ def test_新製品の価格は3つの条件の多いほうで決める() -> None
     )
 
 
-def test_弾力性が1より大きければ値下げで売上が増える() -> None:
+def test_値下げの後の売上の倍率を見積もる() -> None:
     # 価格を 10% 下げると、需要は 10% × 弾力性だけ増える（直線で近づけた見積もり）
     assert revenue_ratio(0.1, 3.0) == pytest.approx(0.9 * 1.3)
     assert revenue_ratio(0.1, 1.0) == pytest.approx(0.99)
     assert revenue_ratio(0.1, 0.5) == pytest.approx(0.9 * 1.05)
     assert revenue_ratio(0.0, 2.0) == 1.0
+
+
+def test_売上が増える境目は弾力性が1より少し大きいところ() -> None:
+    # 10% の値下げで売上が変わらない弾力性は 1 ÷ (1 − 0.1) = 10/9
+    assert revenue_ratio(0.1, 10 / 9) == pytest.approx(1.0)
+    assert revenue_ratio(0.1, 1.1) < 1
+    assert revenue_ratio(0.1, 1.2) > 1
 
 
 def test_値下げ幅と弾力性の範囲() -> None:

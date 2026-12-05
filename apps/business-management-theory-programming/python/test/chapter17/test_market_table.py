@@ -61,6 +61,18 @@ def test_新製品を最初に買った順に採用者区分を決める(
     ]
 
 
+def test_同じ日に初めて買った顧客は番号の順に並べる(
+    connection: sqlite3.Connection,
+) -> None:
+    connection.execute("INSERT INTO product VALUES (6, '鍋', '買回品')")
+    for purchase_id, customer_id in [(41, 3), (42, 2), (43, 1)]:
+        connection.execute(
+            "INSERT INTO purchase VALUES (?, ?, 6, '2026-11-30', 3000)",
+            (purchase_id, customer_id),
+        )
+    assert [customer for customer, _ in adopters(connection, product_id=6)] == [1, 2, 3]
+
+
 def test_誰も買っていない製品には採用者がいない(connection: sqlite3.Connection) -> None:
     connection.execute("INSERT INTO product VALUES (6, '鍋', '買回品')")
     assert adopters(connection, product_id=6) == []
