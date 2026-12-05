@@ -39,6 +39,11 @@ MANUAL = "manual"
 _BLOCK = re.compile(r"<!-- diagram: (\S+) -->\n(\s*)```plantuml\n(.*?)\2```", re.S)
 _ANY_BLOCK = re.compile(r"```plantuml\n(.*?)```", re.S)
 _PREDICT = re.compile(r"^## [\d.]* ?予想する\n(.*?)(?=^## |\Z)", re.S | re.M)
+# 関連の行: 端、（多重度）、矢印、（多重度）、端、（: ラベル）
+_RELATION = re.compile(
+    r'^(\S+)\s+(?:"[^"]*"\s+)?\S*(?:--|\.\.|-\w+-)\S*\s+(?:"[^"]*"\s+)?(\S+?)(?:\s*:.*)?$'
+)
+_END = re.compile(r"\w+|\[\*\]")
 # 多重度を付ける、要素の集まりの型
 _COLLECTIONS = (list, tuple, set, frozenset, Sequence)
 
@@ -344,6 +349,20 @@ def replace_blocks(markdown: str, generated: Mapping[str, str]) -> str:
     return _BLOCK.sub(replace, markdown)
 
 
+def _relation_problems(markdown: str) -> list[str]:
+    """手書きの図も含めて、関連の端が名前でない行（PlantUML が描けない）を返す。"""
+    problems = []
+    for body in _ANY_BLOCK.findall(markdown):
+        for line in body.split("\n"):
+            relation = _RELATION.match(line.strip())
+            if relation and not all(_END.fullmatch(end) for end in relation.groups()):
+                problems.append(
+                    f"関連の端が名前でない: {line.strip()}"
+                    "（? などは描けない。仮の名前を付ける）"
+                )
+    return problems
+
+
 def check_markdown(markdown: str, generated: Mapping[str, str]) -> list[str]:
     """記事 1 つの図の問題を返す。"""
     problems: list[str] = []
@@ -361,6 +380,7 @@ def check_markdown(markdown: str, generated: Mapping[str, str]) -> list[str]:
         problems.append(
             f"目印のない図: {first}（<!-- diagram: 名前 --> か manual を付ける）"
         )
+    problems.extend(_relation_problems(markdown))
     for section in _PREDICT.finditer(markdown):
         problems.extend(
             f"図 {b.name} が予想する節にある（答えを先に見せない）"

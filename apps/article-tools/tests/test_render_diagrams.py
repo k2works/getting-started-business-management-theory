@@ -194,6 +194,22 @@ def test_目印のない図を報告する() -> None:
     ]
 
 
+def test_関連の端が名前でない手書きの図を報告する() -> None:
+    article = (
+        "<!-- diagram: manual -->\n```plantuml\n@startuml\n"
+        'class "A「甲」" as A\nA --> "?" ? : ?\nA --> "*" B : b\n'
+        "[*] --> A\nA -left-> B\n@enduml\n```\n"
+    )
+    assert check_markdown(article, {}) == [
+        '関連の端が名前でない: A --> "?" ? : ?（? などは描けない。仮の名前を付ける）'
+    ]
+
+
+def test_字下げした手書きの図の関連も調べる() -> None:
+    article = "    <!-- diagram: manual -->\n    ```plantuml\n    A ..> ?\n    ```\n"
+    assert len(check_markdown(article, {})) == 1
+
+
 def test_予想する節に生成した図を置くと報告する() -> None:
     article = (
         "## 1.3 予想する\n\n<!-- diagram: ch01-company -->\n"
