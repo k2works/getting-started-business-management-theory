@@ -1,0 +1,5397 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="労働時間・休憩・割増賃金の規則を、判定の関数（仕様）として書き、規則の数値のちょうど境目を境界値のテストで確かめる。法律の数値は、既定値つきの引数にして差し替えられるようにする。お金の計算には Decimal を使う。">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../14-history-and-compensation/">
+      
+      
+        <link rel="next" href="../16-rules-and-violations/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 15 章: 仕様と境界値（労働時間と割増賃金） - 企業経営理論入門</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#15" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="企業経営理論入門" class="md-header__button md-logo" aria-label="企業経営理論入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            企業経営理論入門
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 15 章: 仕様と境界値（労働時間と割増賃金）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-business-management-theory" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-management-theory
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="企業経営理論入門" class="md-nav__button md-logo" aria-label="企業経営理論入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    企業経営理論入門
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-business-management-theory" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-management-theory
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営理論のためのプログラミング入門
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    企業経営理論のためのプログラミング入門
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    この記事の読み方
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-preparation-and-class-diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 準備とはじめてのクラス図
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-value-objects-and-plans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 値オブジェクトと経営計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-enums-and-swot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 列挙型とコレクションで SWOT 分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ordered-decisions-and-vrio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 順序のある判定と VRIO 分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-two-axes-and-ppm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 2 軸の分類と状態の移り変わり
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-entities-and-aggregates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 エンティティと集約
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-er-diagrams-and-hhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 ER 図とテーブル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-repositories-and-five-forces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 リポジトリ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-normalization-and-value-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 正規化と導出属性
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-many-to-many-and-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 多対多と関連クラス
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-self-reference-and-organization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 自己参照の関連と木構造
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-state-machines-and-organizational-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 状態機械と遷移表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-strategy-and-leadership/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 方針の差し替え
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-history-and-compensation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 履歴と有効期間
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章 仕様と境界値
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章 仕様と境界値
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#151" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 この章の地図
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.1 この章の地図">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語とコードの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#152" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 予想する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#153" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 労働時間と賃金の考え方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.3 労働時間と賃金の考え方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        労働時間・休憩・休日
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        賃金
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#154" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 労働時間の仕様
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.4 労働時間の仕様">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 休憩と時間外のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 規則を判定の関数にする
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#155" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.5 割増賃金の仕様
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.5 割増賃金の仕様">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 割増賃金のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 率を既定値つきの引数にする
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactor: 完成した実装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        予想の答え合わせ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#156" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.6 規則で言うと
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#157" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.7 練習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#158" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.8 振り返り
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#159" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.9 まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-rules-and-violations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章 規則の組み合わせと違反の報告
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="15">第 15 章: 仕様と境界値（労働時間と割増賃金）<a class="headerlink" href="#15" title="Permanent link">&para;</a></h1>
+<h2 id="151">15.1 この章の地図<a class="headerlink" href="#151" title="Permanent link">&para;</a></h2>
+<p>第 4 部では、労働関連法規を扱います。法律の規則は、「6 時間を <strong>超える</strong> と 45 分」「8 時間を超えた分」のように、数値の <strong>境目</strong> で結果が変わります。境目の 1 分の違いで、休憩が足りるかどうか、時間外になるかどうかが変わります。</p>
+<p>この章では、規則を、条件を満たすかを答える関数（<strong>仕様</strong>）として書き、規則の数値のちょうど上と下を <strong>境界値</strong> のテストで確かめます。法律の数値は、関数の <strong>既定値つきの引数</strong> にします。法律が改正されたり、会社がより有利な率を決めたりしても、呼ぶ側が値を差し替えられます。</p>
+<p>題材は、労働時間・休憩・休日と、割増賃金です。1 日の勤務の記録から、休憩が足りるか、時間外がどれだけかを判定し、1 か月の時間外・休日・深夜の時間から割増の額を計算します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">企業経営理論の題材</td>
+<td style="text-align: left;">労働基準法の労働時間（法定労働時間、変形労働時間制）、休憩、休日、賃金の支払の 5 原則、休業手当、割増賃金（時間外・休日・深夜、月 60 時間超）</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;">既定値つきの引数、<code>decimal.Decimal</code> と丸め（<code>ROUND_HALF_UP</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使うモデリング</td>
+<td style="text-align: left;">仕様（判定の関数）と境界値、規則の数値を引数にする、アクティビティ図（判定の流れ）</td>
+</tr>
+<tr>
+<td style="text-align: left;">完成形</td>
+<td style="text-align: left;"><code>DAILY_LIMIT_MINUTES</code>・<code>WEEKLY_LIMIT_MINUTES</code>・<code>required_break_minutes</code>・<code>WorkRecord</code>・<code>has_enough_break</code>・<code>daily_overtime_minutes</code>・<code>weekly_overtime_minutes</code>、<code>MONTHLY_THRESHOLD_MINUTES</code>・<code>PremiumRates</code>・<code>round_yen</code>・<code>premium_pay</code>。そのテスト</td>
+</tr>
+<tr>
+<td style="text-align: left;">ファイル</td>
+<td style="text-align: left;">実装: <code>lib/chapter15/working_time.py</code>・<code>lib/chapter15/premium.py</code>／テスト: <code>test/chapter15/</code>（自分で書くときは <code>practice/chapter15/</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">前提</td>
+<td style="text-align: left;">第 2 章（値オブジェクトと <code>__post_init__</code> の検査）、第 14 章（<code>datetime.date</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>この連載は学習用の教材です。法令の数値は、2026 年 12 月 5 日に厚生労働省の資料で確かめたものです。実際の労務の判断には、最新の法令と専門家の確認が要ります。</p>
+<h3 id="_1">用語とコードの対応<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">企業経営理論の言葉</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: left;">コードの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">法定労働時間</td>
+<td style="text-align: left;">法律が決める労働時間の上限（1 日 8 時間・1 週 40 時間）</td>
+<td style="text-align: left;"><code>DAILY_LIMIT_MINUTES</code>、<code>WEEKLY_LIMIT_MINUTES</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">休憩</td>
+<td style="text-align: left;">労働時間の途中に与える、労働から離れる時間</td>
+<td style="text-align: left;"><code>required_break_minutes</code>、<code>has_enough_break</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">時間外労働</td>
+<td style="text-align: left;">法定労働時間を超えた労働</td>
+<td style="text-align: left;"><code>daily_overtime_minutes</code>、<code>weekly_overtime_minutes</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">法定休日・休日労働</td>
+<td style="text-align: left;">法律が求める休日と、その日の労働</td>
+<td style="text-align: left;"><code>WorkRecord.legal_holiday</code>、<code>WorkRecord.holiday_minutes</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">深夜労働</td>
+<td style="text-align: left;">22 時から翌 5 時までの労働</td>
+<td style="text-align: left;"><code>WorkRecord.night_minutes</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">割増賃金</td>
+<td style="text-align: left;">時間外・休日・深夜の労働に、通常の賃金に上乗せして払う賃金</td>
+<td style="text-align: left;"><code>PremiumRates</code>、<code>premium_pay</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="152">15.2 予想する<a class="headerlink" href="#152" title="Permanent link">&para;</a></h2>
+<ol>
+<li>9 時に始業し、19 時 30 分に終業しました。途中の休憩は 45 分です。労働時間は何分ですか。休憩は足りていますか</li>
+<li>月曜から土曜まで、毎日 7 時間ずつ働きました（日曜が法定休日）。この週の時間外は何時間ですか</li>
+<li>時給 2,000 円の人が、ある月に時間外を 61 時間働きました。そのうち 2 時間は深夜でした。通常の賃金に上乗せする割増の分は、いくらですか（率は 15.3 の表の、法律の最低の率とします）</li>
+<li><strong>図を描く</strong>: 1 日の勤務の記録から、「休憩が足りるか」と「時間外・休日労働の時間」を判定する流れを、アクティビティ図に描いてください。どの判定を先にしますか</li>
+</ol>
+<h2 id="153">15.3 労働時間と賃金の考え方<a class="headerlink" href="#153" title="Permanent link">&para;</a></h2>
+<h3 id="_2">労働時間・休憩・休日<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>労働基準法は、労働時間の上限（<strong>法定労働時間</strong>）を、休憩を除いて <strong>1 日 8 時間・1 週 40 時間</strong> と決めています（第 32 条）。これを超えて働かせるには、労使の協定（36 協定、第 16 章）が要り、超えた分には割増賃金を払います。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">規則</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">条文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">法定労働時間</td>
+<td style="text-align: left;">1 日 8 時間、1 週 40 時間</td>
+<td style="text-align: left;">第 32 条</td>
+</tr>
+<tr>
+<td style="text-align: left;">休憩</td>
+<td style="text-align: left;">労働時間が 6 時間を <strong>超える</strong> と 45 分以上、8 時間を <strong>超える</strong> と 1 時間以上。労働時間の途中に、一斉に与え、自由に利用させる</td>
+<td style="text-align: left;">第 34 条</td>
+</tr>
+<tr>
+<td style="text-align: left;">休日</td>
+<td style="text-align: left;">毎週少なくとも 1 日、または 4 週間を通じて 4 日以上</td>
+<td style="text-align: left;">第 35 条</td>
+</tr>
+</tbody>
+</table>
+<p>「超える」は、その数値ちょうどを含みません。労働時間がちょうど 6 時間なら休憩は要らず、6 時間 1 分なら 45 分が要ります。この <strong>境目</strong> を、テストでそのまま確かめます。</p>
+<p>法定労働時間を、ある期間の平均で守る仕組みが <strong>変形労働時間制</strong> です。1 か月単位・1 年単位・1 週間単位の非定型的な変形労働時間制と、始業と終業の時刻を労働者が決める <strong>フレックスタイム制</strong> があります。繁忙期に長く、閑散期に短く働けます。この章では、変形労働時間制はモデルにしません。</p>
+<h3 id="_3">賃金<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>賃金は、<strong>通貨</strong> で、<strong>直接</strong> 労働者に、その <strong>全額</strong> を、<strong>毎月 1 回以上</strong>、<strong>一定の期日</strong> を定めて払います（<strong>賃金の支払の 5 原則</strong>、第 24 条）。会社の都合で労働者を休ませたときは、平均賃金の 6 割以上の <strong>休業手当</strong> を払います（第 26 条）。</p>
+<p>時間外・休日・深夜の労働には、通常の賃金に <strong>割増</strong> を上乗せして払います（第 37 条）。率は、次が最低です。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">労働</th>
+<th style="text-align: left;">割増の率（最低）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">時間外（法定労働時間を超えた分）</td>
+<td style="text-align: left;">2 割 5 分</td>
+</tr>
+<tr>
+<td style="text-align: left;">時間外のうち、1 か月 60 時間を超えた分</td>
+<td style="text-align: left;">5 割</td>
+</tr>
+<tr>
+<td style="text-align: left;">休日（法定休日の労働）</td>
+<td style="text-align: left;">3 割 5 分</td>
+</tr>
+<tr>
+<td style="text-align: left;">深夜（22 時から翌 5 時まで）</td>
+<td style="text-align: left;">2 割 5 分</td>
+</tr>
+</tbody>
+</table>
+<p>深夜の割増は、時間外や休日の割増に <strong>重ねて</strong> 払います。時間外で深夜なら、2 割 5 分 ＋ 2 割 5 分で 5 割です。月 60 時間を超える時間外の 5 割は、中小企業にも 2023 年 4 月 1 日から適用されています。</p>
+<p>1 か月の割増の合計に生じた円未満の端数は、50 銭未満を切り捨て、50 銭以上を 1 円に切り上げてよい、とされています。この記事は、この丸め方で 1 か月分を計算します。</p>
+<p>出典（2026 年 12 月 5 日に確認）: 厚生労働省の労働基準法の解説と、各都道府県労働局の資料（法定労働時間・休憩・休日・割増賃金・休業手当）。数値と出典は、執筆計画の判断の記録に残しています。</p>
+<h2 id="154">15.4 労働時間の仕様<a class="headerlink" href="#154" title="Permanent link">&para;</a></h2>
+<h3 id="red">Red: 休憩と時間外のテストを書く<a class="headerlink" href="#red" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter15/</code> を作り、<code>practice/chapter15/test_working_time.py</code> に次の内容を書きます。時間は、すべて <strong>分</strong> で持ちます。</p>
+<!-- replay: set practice/chapter15/test_working_time.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter15.working_time</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">WorkRecord</span><span class="p">,</span>
+    <span class="n">daily_overtime_minutes</span><span class="p">,</span>
+    <span class="n">required_break_minutes</span><span class="p">,</span>
+    <span class="n">weekly_overtime_minutes</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_6時間までは休憩がいらない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">required_break_minutes</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">required_break_minutes</span><span class="p">(</span><span class="mi">360</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_6時間を超えると45分</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">required_break_minutes</span><span class="p">(</span><span class="mi">361</span><span class="p">)</span> <span class="o">==</span> <span class="mi">45</span>
+    <span class="k">assert</span> <span class="n">required_break_minutes</span><span class="p">(</span><span class="mi">480</span><span class="p">)</span> <span class="o">==</span> <span class="mi">45</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_8時間を超えると1時間</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">required_break_minutes</span><span class="p">(</span><span class="mi">481</span><span class="p">)</span> <span class="o">==</span> <span class="mi">60</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_1日8時間を超えた分が時間外</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">daily_overtime_minutes</span><span class="p">(</span><span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">daily_overtime_minutes</span><span class="p">(</span><span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span> <span class="o">==</span> <span class="mi">60</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_法定休日の労働は時間外ではなく休日労働</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">legal_holiday</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">daily_overtime_minutes</span><span class="p">(</span><span class="n">record</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">record</span><span class="o">.</span><span class="n">holiday_minutes</span> <span class="o">==</span> <span class="mi">540</span>
+    <span class="k">assert</span> <span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">holiday_minutes</span> <span class="o">==</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_1週40時間を超えた分は1日の時間外と重ねずに数える</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># 月〜土に 7 時間ずつ 6 日で 42 時間。1 日の時間外はなく、週の時間外が 2 時間</span>
+    <span class="n">week</span> <span class="o">=</span> <span class="p">[</span><span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">d</span><span class="p">),</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="n">weekly_overtime_minutes</span><span class="p">(</span><span class="n">week</span><span class="p">)</span> <span class="o">==</span> <span class="mi">120</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_1日の時間外を除いて週40時間を数える</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># 9 時間 × 5 日 = 45 時間。1 日の時間外が 5 時間で、残りは 8 時間 × 5 日 = 40 時間</span>
+    <span class="n">week</span> <span class="o">=</span> <span class="p">[</span><span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">d</span><span class="p">),</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">11</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">daily_overtime_minutes</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">week</span><span class="p">)</span> <span class="o">==</span> <span class="mi">300</span>
+    <span class="k">assert</span> <span class="n">weekly_overtime_minutes</span><span class="p">(</span><span class="n">week</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+</code></pre></div>
+<ul>
+<li>休憩のテストは、規則の数値の <strong>ちょうど</strong> と <strong>1 分上</strong> を並べます（360 と 361、480 と 481）。「超える」を「以上」と書き間違えると、ちょうどの値のテストが落ちます</li>
+<li>週のテストは 2 つあります。1 日 7 時間 × 6 日は、1 日の時間外がなく、週の時間外が 2 時間です。1 日 9 時間 × 5 日は、1 日の時間外が 5 時間で、それを除くと週 40 時間ちょうどなので、週の時間外はありません。同じ時間を、1 日と 1 週で 2 回数えません</li>
+</ul>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter15.working_time'
+</code></pre></div>
+<h3 id="green">Green: 規則を判定の関数にする<a class="headerlink" href="#green" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter15/working_time.py</code> を作ります。</p>
+<!-- replay: set practice/chapter15/working_time.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="n">DAILY_LIMIT_MINUTES</span> <span class="o">=</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">60</span>
+<span class="n">WEEKLY_LIMIT_MINUTES</span> <span class="o">=</span> <span class="mi">40</span> <span class="o">*</span> <span class="mi">60</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">required_break_minutes</span><span class="p">(</span><span class="n">worked_minutes</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""休憩の最低の長さ。6 時間を超えると 45 分、8 時間を超えると 1 時間。"""</span>
+    <span class="k">if</span> <span class="n">worked_minutes</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"労働時間は 0 分以上でなければならない"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">worked_minutes</span> <span class="o">&gt;</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">60</span>
+    <span class="k">if</span> <span class="n">worked_minutes</span> <span class="o">&gt;</span> <span class="mi">6</span> <span class="o">*</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">45</span>
+    <span class="k">return</span> <span class="mi">0</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WorkRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""勤務の記録"""</span>
+
+    <span class="n">day</span><span class="p">:</span> <span class="n">date</span>
+    <span class="n">worked_minutes</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">break_minutes</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">night_minutes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">legal_holiday</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">night_minutes</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">worked_minutes</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"深夜の時間は労働時間を超えない"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">holiday_minutes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""法定休日の労働の時間。法定休日でなければ 0。"""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">worked_minutes</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">legal_holiday</span> <span class="k">else</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">has_enough_break</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="n">WorkRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">record</span><span class="o">.</span><span class="n">break_minutes</span> <span class="o">&gt;=</span> <span class="n">required_break_minutes</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">worked_minutes</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">daily_overtime_minutes</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="n">WorkRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""1 日 8 時間を超えた時間。法定休日の労働は、時間外ではなく休日労働。"""</span>
+    <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">legal_holiday</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">worked_minutes</span> <span class="o">-</span> <span class="n">DAILY_LIMIT_MINUTES</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">weekly_overtime_minutes</span><span class="p">(</span><span class="n">week</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">WorkRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""1 週 40 時間を超えた時間。1 日の時間外と法定休日の労働は除いて数える。"""</span>
+    <span class="n">within_daily</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="nb">min</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">worked_minutes</span><span class="p">,</span> <span class="n">DAILY_LIMIT_MINUTES</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">week</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">r</span><span class="o">.</span><span class="n">legal_holiday</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">within_daily</span> <span class="o">-</span> <span class="n">WEEKLY_LIMIT_MINUTES</span><span class="p">)</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>7 passed
+</code></pre></div>
+<ul>
+<li><code>required_break_minutes</code> は、15.3 の表をそのまま <code>if</code> にした関数です。<strong>大きい境目から</strong> 調べます。6 時間の判定を先に書くと、9 時間の労働にも 45 分と答えてしまいます</li>
+<li><code>WorkRecord</code> は、1 日の勤務の記録です。労働時間・休憩・深夜の時間を分で持ちます。<code>__post_init__</code> は、深夜の時間が労働時間を超える記録を止めます（第 2 章と同じ、作るときの検査）</li>
+<li><code>holiday_minutes</code> は、法定休日なら労働時間のすべて、そうでなければ 0 です。休日労働は、時間外とは別の率で払うので、別に数えます</li>
+<li><code>daily_overtime_minutes</code> は、法定休日の労働を時間外に数えません。<code>weekly_overtime_minutes</code> は、1 日の時間外を除いた分（<code>min(…, DAILY_LIMIT_MINUTES)</code>）を週で足し、40 時間を超えた分を返します</li>
+<li>判定の関数は、どれも <code>True</code>・<code>False</code> か分を返すだけで、記録を書き換えません。同じ記録に、何度でも、どの順でも使えます</li>
+</ul>
+<h2 id="155">15.5 割増賃金の仕様<a class="headerlink" href="#155" title="Permanent link">&para;</a></h2>
+<h3 id="red_1">Red: 割増賃金のテストを書く<a class="headerlink" href="#red_1" title="Permanent link">&para;</a></h3>
+<p>割増賃金は、お金の計算です。<code>practice/chapter15/test_premium.py</code> に次の内容を書きます。</p>
+<!-- replay: set practice/chapter15/test_premium.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter15.premium</span><span class="w"> </span><span class="kn">import</span> <span class="n">PremiumRates</span><span class="p">,</span> <span class="n">premium_pay</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_時間外は2割5分</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="mi">500</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_休日は3割5分で深夜は2割5分を重ねる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">holiday_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="mi">700</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">night_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="mi">500</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">night_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1000</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_月60時間を超えた時間外は5割</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span> <span class="o">==</span> <span class="mi">30000</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">3660</span><span class="p">)</span> <span class="o">==</span> <span class="mi">31000</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_率は引数で差し替えられる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">rates</span> <span class="o">=</span> <span class="n">PremiumRates</span><span class="p">(</span><span class="n">overtime</span><span class="o">=</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.3"</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">rates</span><span class="o">=</span><span class="n">rates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">600</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_1分単位で計算する</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># 2,000 円 × 25% × 1/60 時間 = 8.33… 円</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">8</span>
+    <span class="c1"># 2 分は 16.66… 円で、50 銭以上なので切り上げる</span>
+    <span class="k">assert</span> <span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">17</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_法律の最低の率を下回る率は作れない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"時間外の率は 0.25 以上"</span><span class="p">):</span>
+        <span class="n">PremiumRates</span><span class="p">(</span><span class="n">overtime</span><span class="o">=</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.2"</span><span class="p">))</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"休日の率は 0.35 以上"</span><span class="p">):</span>
+        <span class="n">PremiumRates</span><span class="p">(</span><span class="n">holiday</span><span class="o">=</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.3"</span><span class="p">))</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"深夜の率は 0.25 以上"</span><span class="p">):</span>
+        <span class="n">PremiumRates</span><span class="p">(</span><span class="n">night</span><span class="o">=</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.2"</span><span class="p">))</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"月 60 時間超の率は 0.5 以上"</span><span class="p">):</span>
+        <span class="n">PremiumRates</span><span class="p">(</span><span class="n">over_60_hours</span><span class="o">=</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.4"</span><span class="p">))</span>
+    <span class="n">PremiumRates</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.25"</span><span class="p">),</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.35"</span><span class="p">),</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.25"</span><span class="p">),</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.5"</span><span class="p">))</span>
+</code></pre></div>
+<ul>
+<li>月 60 時間のテストは、ちょうど 60 時間（3,600 分）と、1 時間上（3,660 分）を並べます。60 時間を超えた 1 時間だけが 5 割です</li>
+<li><code>test_率は引数で差し替えられる</code> は、会社が法律より高い率（3 割）を決めた場合です。<code>test_法律の最低の率を下回る率は作れない</code> は、最低を下回る率を止めます</li>
+<li>2,000 円の 2 割 5 分の 1 分は 8.33… 円です。割り切れない値のテストを、最初から入れます</li>
+</ul>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter15.premium'
+</code></pre></div>
+<h3 id="green_1">Green: 率を既定値つきの引数にする<a class="headerlink" href="#green_1" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter15/premium.py</code> を作ります。</p>
+<!-- replay: set practice/chapter15/premium.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROUND_HALF_UP</span><span class="p">,</span> <span class="n">Decimal</span>
+
+<span class="n">MONTHLY_THRESHOLD_MINUTES</span> <span class="o">=</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PremiumRates</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""割増賃金の率"""</span>
+
+    <span class="n">overtime</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.25"</span><span class="p">)</span>
+    <span class="n">holiday</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.35"</span><span class="p">)</span>
+    <span class="n">night</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.25"</span><span class="p">)</span>
+    <span class="n">over_60_hours</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.5"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">minimums</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"時間外"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">overtime</span><span class="p">,</span> <span class="s2">"0.25"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"休日"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">holiday</span><span class="p">,</span> <span class="s2">"0.35"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"深夜"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">night</span><span class="p">,</span> <span class="s2">"0.25"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"月 60 時間超"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">over_60_hours</span><span class="p">,</span> <span class="s2">"0.5"</span><span class="p">),</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">minimum</span> <span class="ow">in</span> <span class="n">minimums</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rate</span> <span class="o">&lt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">minimum</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">の率は </span><span class="si">{</span><span class="n">minimum</span><span class="si">}</span><span class="s2"> 以上でなければならない"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">round_yen</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""円未満は、50 銭未満を切り捨て、50 銭以上を切り上げる。"""</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">amount</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">rounding</span><span class="o">=</span><span class="n">ROUND_HALF_UP</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">premium_pay</span><span class="p">(</span>
+    <span class="n">hourly_wage</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">,</span>
+    <span class="n">overtime_minutes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">holiday_minutes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">night_minutes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">rates</span><span class="p">:</span> <span class="n">PremiumRates</span> <span class="o">=</span> <span class="n">PremiumRates</span><span class="p">(),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""1 か月の割増の分（通常の賃金に上乗せする額）。深夜の割増は重ねる。"""</span>
+    <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">overtime_minutes</span><span class="p">,</span> <span class="n">holiday_minutes</span><span class="p">,</span> <span class="n">night_minutes</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"時間は 0 分以上でなければならない"</span><span class="p">)</span>
+    <span class="n">normal</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">overtime_minutes</span><span class="p">,</span> <span class="n">MONTHLY_THRESHOLD_MINUTES</span><span class="p">)</span>
+    <span class="n">over</span> <span class="o">=</span> <span class="n">overtime_minutes</span> <span class="o">-</span> <span class="n">normal</span>
+    <span class="n">weighted</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">normal</span> <span class="o">*</span> <span class="n">rates</span><span class="o">.</span><span class="n">overtime</span>
+        <span class="o">+</span> <span class="n">over</span> <span class="o">*</span> <span class="n">rates</span><span class="o">.</span><span class="n">over_60_hours</span>
+        <span class="o">+</span> <span class="n">holiday_minutes</span> <span class="o">*</span> <span class="n">rates</span><span class="o">.</span><span class="n">holiday</span>
+        <span class="o">+</span> <span class="n">night_minutes</span> <span class="o">*</span> <span class="n">rates</span><span class="o">.</span><span class="n">night</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">round_yen</span><span class="p">(</span><span class="n">hourly_wage</span> <span class="o">*</span> <span class="n">weighted</span> <span class="o">/</span> <span class="mi">60</span><span class="p">)</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>13 passed
+</code></pre></div>
+<ul>
+<li><code>Decimal</code> は、10 進数の小数を、誤差なく扱う型です。<code>float</code> の <code>0.1 + 0.2</code> は <code>0.30000000000000004</code> になりますが、<code>Decimal("0.1") + Decimal("0.2")</code> は <code>0.3</code> です。お金の計算には <code>Decimal</code> を使います。文字列から作ると、書いたとおりの値になります</li>
+<li><code>round_yen</code> の <code>ROUND_HALF_UP</code> は、0.5 を切り上げる丸めです（Python の組み込みの <code>round</code> は、0.5 を偶数の側に丸めるので、<code>round(100.5)</code> は 100 です）。<code>quantize(Decimal(1))</code> は、1 円の桁にそろえます</li>
+<li><code>PremiumRates</code> の 4 つの率は、既定値が法律の最低の率です。<code>PremiumRates()</code> と書けば法律の率、<code>PremiumRates(overtime=Decimal("0.3"))</code> と書けば時間外だけ 3 割にできます。<code>__post_init__</code> で、最低を下回る率を止めます</li>
+<li><code>premium_pay</code> の <code>rates: PremiumRates = PremiumRates()</code> が、<strong>既定値つきの引数</strong> です。呼ぶ側が渡さなければ、法律の率を使います。<code>frozen=True</code> で変えられない値なので、既定値に 1 つのインスタンスを共有しても安全です（第 14 章の <code>History()</code> は変えられる値なので、<code>default_factory</code> にしました）</li>
+<li>時間外は、60 時間までと、それを超えた分に分けて、それぞれの率を掛けます。深夜は、時間外かどうかに関係なく、深夜の率を足します（重ねる）。最後に 60 で割って時間にし、時給を掛けて、1 回だけ丸めます。丸めを途中でくり返すと、端数が積み重なります</li>
+</ul>
+<h3 id="refactor">Refactor: 完成した実装<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
+<p>完成形 <code>lib/chapter15/</code> と見比べてください。完成形のテストは、ここで書いたものに、勤務の記録の検査（作った後で変えられない、深夜の時間が労働時間を超えない、法定休日は週の時間外に数えない、など）と、丸めの境目のテストを足して、次のとおりです。</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter15
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>21 passed
+</code></pre></div>
+<h3 id="_4">予想の答え合わせ<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>次の内容を <code>practice/chapter15/answer.py</code> に保存して、<code>uv run python -m practice.chapter15.answer</code> で実行します。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter15.premium</span><span class="w"> </span><span class="kn">import</span> <span class="n">premium_pay</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter15.working_time</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">WorkRecord</span><span class="p">,</span>
+    <span class="n">has_enough_break</span><span class="p">,</span>
+    <span class="n">weekly_overtime_minutes</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">worked</span> <span class="o">=</span> <span class="p">(</span><span class="mi">19</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">+</span> <span class="mi">30</span><span class="p">)</span> <span class="o">-</span> <span class="mi">9</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">-</span> <span class="mi">45</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">worked</span><span class="p">,</span> <span class="n">has_enough_break</span><span class="p">(</span><span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">worked</span><span class="p">,</span> <span class="mi">45</span><span class="p">)))</span>
+<span class="n">week</span> <span class="o">=</span> <span class="p">[</span><span class="n">WorkRecord</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">d</span><span class="p">),</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">weekly_overtime_minutes</span><span class="p">(</span><span class="n">week</span><span class="p">)</span> <span class="o">/</span> <span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">premium_pay</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">2000</span><span class="p">),</span> <span class="n">overtime_minutes</span><span class="o">=</span><span class="mi">61</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="n">night_minutes</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">60</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>585 False
+2.0
+32000
+</code></pre></div>
+<ul>
+<li>1 つ目の問い: 10 時間 30 分から休憩 45 分を引いて、585 分（9 時間 45 分）です。8 時間を超えるので 1 時間の休憩が要り、45 分では足りません。「6 時間を超えたら 45 分」だけを思い浮かべると、足りると答えてしまいます</li>
+<li>2 つ目の問い: 1 日 8 時間を超えた日はありませんが、週 42 時間で、40 時間を超えた 2 時間が時間外です</li>
+<li>3 つ目の問い: 60 時間 × 2 割 5 分 ＝ 15 時間分、60 時間を超えた 1 時間 × 5 割 ＝ 0.5 時間分、深夜 2 時間 × 2 割 5 分 ＝ 0.5 時間分で、合わせて 16 時間分です。16 × 2,000 ＝ 32,000 円です</li>
+</ul>
+<p>判定の流れのアクティビティ図です。予想で描いた図と見比べてください。</p>
+<!-- diagram: manual -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJBQ1RJVklUWSIgc3R5bGU9IndpZHRoOjQ1MXB4O2hlaWdodDo2MzdweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNDUxcHgiIGhlaWdodD0iNjM3cHgiIHZpZXdCb3g9IjAgMCA0NTEgNjM3IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjEyNi4wNTQiIHk9IjMyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTk3Ljg0NSIgZm9udC13ZWlnaHQ9IjcwMCI+MSDml6Xjga7li6Tli5njga7liKTlrprvvIjnrKwgMTUg56ug77yJPC90ZXh0PjwvZz48ZWxsaXBzZSBjeD0iMjE5LjM2NCIgY3k9IjYyLjI5NyIgcng9IjEwIiByeT0iMTAiIGZpbGw9IiMyMjIiIHN0eWxlPSJzdHJva2U6IzIyMjtzdHJva2Utd2lkdGg6MTsiLz48cmVjdCB4PSIxMjIuODM4IiB5PSI5Mi4yOTciIHdpZHRoPSIxOTMuMDUyIiBoZWlnaHQ9IjMzLjk2OSIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48dGV4dCB4PSIxMzIuODM4IiB5PSIxMTMuNDM2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEyIiB0ZXh0TGVuZ3RoPSIxNzMuMDUyIj7lirTlg43mmYLplpMgPSDntYLmpa0g4oiSIOWni+alrSDiiJIg5LyR5oapPC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iMzcsMTQ2LjI2NiwxNDAuNzA1LDE0Ni4yNjYsMTUyLjcwNSwxNTguMjY2LDE0MC43MDUsMTcwLjI2NiwzNywxNzAuMjY2LDI1LDE1OC4yNjYsMzcsMTQ2LjI2NiIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjkyLjg1MiIgeT0iMTgwLjQ3NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMSIgdGV4dExlbmd0aD0iMjIiPuOBr+OBhDwvdGV4dD48dGV4dCB4PSIzNyIgeT0iMTYyLjA3NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMSIgdGV4dExlbmd0aD0iMTAzLjcwNSI+5Yq05YON5pmC6ZaTID4gOCDmmYLplpPvvJ88L3RleHQ+PHJlY3QgeD0iMjguMjg2IiB5PSIyMDMuMDciIHdpZHRoPSIxMjEuMTMzIiBoZWlnaHQ9IjMzLjk2OSIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48dGV4dCB4PSIzOC4yODYiIHk9IjIyNC4yMDkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTIiIHRleHRMZW5ndGg9IjEwMS4xMzMiPuimgeOCi+S8keaGqSA9IDEg5pmC6ZaTPC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iMTg0LjcwNSwxNDYuMjY2LDI4OC40MDksMTQ2LjI2NiwzMDAuNDA5LDE1OC4yNjYsMjg4LjQwOSwxNzAuMjY2LDE4NC43MDUsMTcwLjI2NiwxNzIuNzA1LDE1OC4yNjYsMTg0LjcwNSwxNDYuMjY2IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMjQwLjU1NyIgeT0iMTgwLjQ3NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMSIgdGV4dExlbmd0aD0iMjIiPuOBr+OBhDwvdGV4dD48dGV4dCB4PSIxODQuNzA1IiB5PSIxNjIuMDc0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjExIiB0ZXh0TGVuZ3RoPSIxMDMuNzA1Ij7lirTlg43mmYLplpMgPiA2IOaZgumWk++8nzwvdGV4dD48dGV4dCB4PSIzMDAuNDA5IiB5PSIxNTUuNjcxIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjExIiB0ZXh0TGVuZ3RoPSIzMyI+44GE44GE44GIPC90ZXh0PjxyZWN0IHg9IjE3OC4xNzMiIHk9IjIwMy4wNyIgd2lkdGg9IjExNi43NjgiIGhlaWdodD0iMzMuOTY5IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjx0ZXh0IHg9IjE4OC4xNzMiIHk9IjIyNC4yMDkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTIiIHRleHRMZW5ndGg9Ijk2Ljc2OCI+6KaB44KL5LyR5oapID0gNDUg5YiGPC90ZXh0PjxyZWN0IHg9IjMyMC40MDkiIHk9IjE5OS42NjgiIHdpZHRoPSI5My4zMTkiIGhlaWdodD0iMzMuOTY5IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjx0ZXh0IHg9IjMzMC40MDkiIHk9IjIyMC44MDciIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTIiIHRleHRMZW5ndGg9IjczLjMxOSI+6KaB44KL5LyR5oapID0gMDwvdGV4dD48cmVjdCB4PSIxNjcuMzY0IiB5PSIzMjUuNDQxIiB3aWR0aD0iMTA0LjAwMSIgaGVpZ2h0PSIzMy45NjkiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PHRleHQgeD0iMTc3LjM2NCIgeT0iMzQ2LjU4IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEyIiB0ZXh0TGVuZ3RoPSI4NC4wMDEiPuS8keaGqeOBjOi2s+OCiuOBquOBhDwvdGV4dD48cG9seWdvbiBwb2ludHM9IjE3Mi43NTksMjc3LjAzOSwyNjUuOTY5LDI3Ny4wMzksMjc3Ljk2OSwyODkuMDM5LDI2NS45NjksMzAxLjAzOSwxNzIuNzU5LDMwMS4wMzksMTYwLjc1OSwyODkuMDM5LDE3Mi43NTksMjc3LjAzOSIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjIyMy4zNjQiIHk9IjMxMS4yNSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMSIgdGV4dExlbmd0aD0iMzMiPuOBhOOBhOOBiDwvdGV4dD48dGV4dCB4PSIxNzIuNzU5IiB5PSIyOTIuODQ3IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjExIiB0ZXh0TGVuZ3RoPSI5My4yMDkiPuS8keaGqSDiiaUg6KaB44KL5LyR5oap77yfPC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iMjE5LjM2NCwzNzkuNDEsMjMxLjM2NCwzOTEuNDEsMjE5LjM2NCw0MDMuNDEsMjA3LjM2NCwzOTEuNDEsMjE5LjM2NCwzNzkuNDEiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48cG9seWdvbiBwb2ludHM9IjE5MS44NjQsNDIzLjQxLDI0Ni44NjQsNDIzLjQxLDI1OC44NjQsNDM1LjQxLDI0Ni44NjQsNDQ3LjQxLDE5MS44NjQsNDQ3LjQxLDE3OS44NjQsNDM1LjQxLDE5MS44NjQsNDIzLjQxIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMTkxLjg2NCIgeT0iNDM5LjIxOCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMSIgdGV4dExlbmd0aD0iNTUiPuazleWumuS8keaXpe+8nzwvdGV4dD48dGV4dCB4PSIxNTcuODY0IiB5PSI0MzIuODE2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjExIiB0ZXh0TGVuZ3RoPSIyMiI+44Gv44GEPC90ZXh0Pjx0ZXh0IHg9IjI1OC44NjQiIHk9IjQzMi44MTYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTEiIHRleHRMZW5ndGg9IjMzIj7jgYTjgYTjgYg8L3RleHQ+PHJlY3QgeD0iMjQuNSIgeT0iNDU3LjQxIiB3aWR0aD0iMTc2LjAwMSIgaGVpZ2h0PSIzMy45NjkiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PHRleHQgeD0iMzQuNSIgeT0iNDc4LjU0OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMiIgdGV4dExlbmd0aD0iMTU2LjAwMSI+5Yq05YON5pmC6ZaT44Gu44GZ44G544Gm44GM5LyR5pel5Yq05YONPC90ZXh0PjxyZWN0IHg9IjIyNC44NyIgeT0iNDU3LjQxIiB3aWR0aD0iMjAyLjcxNCIgaGVpZ2h0PSIzMy45NjkiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PHRleHQgeD0iMjM0Ljg3IiB5PSI0NzguNTQ5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEyIiB0ZXh0TGVuZ3RoPSIxODIuNzE0Ij44IOaZgumWk+OCkui2heOBiOOBn+WIhuOBjCAxIOaXpeOBruaZgumWk+WkljwvdGV4dD48cmVjdCB4PSIyMjAuNTAyIiB5PSI1MTEuMzc5IiB3aWR0aD0iMjExLjQ1MSIgaGVpZ2h0PSIzMy45NjkiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PHRleHQgeD0iMjMwLjUwMiIgeT0iNTMyLjUxOCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMiIgdGV4dExlbmd0aD0iMTkxLjQ1MSI+OCDmmYLplpPjgb7jgafjga7liIbjgpLjgIHpgLHjga7lkIjoqIjjgavotrPjgZk8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSIyMTkuMzY0LDU1MS4zNDgsMjMxLjM2NCw1NjMuMzQ4LDIxOS4zNjQsNTc1LjM0OCwyMDcuMzY0LDU2My4zNDgsMjE5LjM2NCw1NTEuMzQ4IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PGVsbGlwc2UgY3g9IjIxOS4zNjQiIGN5PSI2MDYuMzQ4IiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMjIyO3N0cm9rZS13aWR0aDoxOyIvPjxlbGxpcHNlIGN4PSIyMTkuMzY0IiBjeT0iNjA2LjM0OCIgcng9IjYiIHJ5PSI2IiBmaWxsPSIjMjIyIiBzdHlsZT0ic3Ryb2tlOiMyMjI7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjIxOS4zNjQiIHkxPSI3Mi4yOTciIHgyPSIyMTkuMzY0IiB5Mj0iOTIuMjk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIyMTUuMzY0LDgyLjI5NywyMTkuMzY0LDkyLjI5NywyMjMuMzY0LDgyLjI5NywyMTkuMzY0LDg2LjI5NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iODguODUyIiB5MT0iMTcwLjI2NiIgeDI9Ijg4Ljg1MiIgeTI9IjIwMy4wNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIHBvaW50cz0iODQuODUyLDE5My4wNyw4OC44NTIsMjAzLjA3LDkyLjg1MiwxOTMuMDcsODguODUyLDE5Ny4wNyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iODguODUyIiB5MT0iMjM3LjAzOSIgeDI9Ijg4Ljg1MiIgeTI9IjI1Ny4wMzkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBwb2ludHM9Ijg0Ljg1MiwyNDcuMDM5LDg4Ljg1MiwyNTcuMDM5LDkyLjg1MiwyNDcuMDM5LDg4Ljg1MiwyNTEuMDM5IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxsaW5lIHgxPSIyMzYuNTU3IiB5MT0iMTcwLjI2NiIgeDI9IjIzNi41NTciIHkyPSIyMDMuMDciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBwb2ludHM9IjIzMi41NTcsMTkzLjA3LDIzNi41NTcsMjAzLjA3LDI0MC41NTcsMTkzLjA3LDIzNi41NTcsMTk3LjA3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxsaW5lIHgxPSIyMzYuNTU3IiB5MT0iMjM3LjAzOSIgeDI9IjIzNi41NTciIHkyPSIyNTcuMDM5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIyMzIuNTU3LDI0Ny4wMzksMjM2LjU1NywyNTcuMDM5LDI0MC41NTcsMjQ3LjAzOSwyMzYuNTU3LDI1MS4wMzkiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PGxpbmUgeDE9IjE1Mi43MDUiIHkxPSIxNTguMjY2IiB4Mj0iMTcyLjcwNSIgeTI9IjE1OC4yNjYiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBwb2ludHM9IjE2Mi43MDUsMTU0LjI2NiwxNzIuNzA1LDE1OC4yNjYsMTYyLjcwNSwxNjIuMjY2LDE2Ni43MDUsMTU4LjI2NiIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iMjE5LjM2NCIgeTE9IjEyNi4yNjYiIHgyPSIyMTkuMzY0IiB5Mj0iMTMxLjI2NiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIyMTkuMzY0IiB5MT0iMTMxLjI2NiIgeDI9Ijg4Ljg1MiIgeTI9IjEzMS4yNjYiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iODguODUyIiB5MT0iMTMxLjI2NiIgeDI9Ijg4Ljg1MiIgeTI9IjE0Ni4yNjYiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBwb2ludHM9Ijg0Ljg1MiwxMzYuMjY2LDg4Ljg1MiwxNDYuMjY2LDkyLjg1MiwxMzYuMjY2LDg4Ljg1MiwxNDAuMjY2IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxsaW5lIHgxPSIzMDAuNDA5IiB5MT0iMTU4LjI2NiIgeDI9IjM2Ny4wNjgiIHkyPSIxNTguMjY2IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjM2Ny4wNjgiIHkxPSIxNTguMjY2IiB4Mj0iMzY3LjA2OCIgeTI9IjE5OS42NjgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBwb2ludHM9IjM2My4wNjgsMTg5LjY2OCwzNjcuMDY4LDE5OS42NjgsMzcxLjA2OCwxODkuNjY4LDM2Ny4wNjgsMTkzLjY2OCIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iMzY3LjA2OCIgeTE9IjIzMy42MzciIHgyPSIzNjcuMDY4IiB5Mj0iMjU3LjAzOSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIHBvaW50cz0iMzYzLjA2OCwyNDcuMDM5LDM2Ny4wNjgsMjU3LjAzOSwzNzEuMDY4LDI0Ny4wMzksMzY3LjA2OCwyNTEuMDM5IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxsaW5lIHgxPSI4OC44NTIiIHkxPSIyNTcuMDM5IiB4Mj0iMzY3LjA2OCIgeTI9IjI1Ny4wMzkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMjE5LjM2NCIgeTE9IjMwMS4wMzkiIHgyPSIyMTkuMzY0IiB5Mj0iMzI1LjQ0MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIHBvaW50cz0iMjE1LjM2NCwzMTUuNDQxLDIxOS4zNjQsMzI1LjQ0MSwyMjMuMzY0LDMxNS40NDEsMjE5LjM2NCwzMTkuNDQxIiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxsaW5lIHgxPSIyNzcuOTY5IiB5MT0iMjg5LjAzOSIgeDI9IjI4OS45NjkiIHkyPSIyODkuMDM5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIyODUuOTY5LDMzMi40MjYsMjg5Ljk2OSwzNDIuNDI2LDI5My45NjksMzMyLjQyNiwyODkuOTY5LDMzNi40MjYiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PGxpbmUgeDE9IjI4OS45NjkiIHkxPSIyODkuMDM5IiB4Mj0iMjg5Ljk2OSIgeTI9IjM5MS40MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIyODkuOTY5IiB5MT0iMzkxLjQxIiB4Mj0iMjMxLjM2NCIgeTI9IjM5MS40MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIHBvaW50cz0iMjQxLjM2NCwzODcuNDEsMjMxLjM2NCwzOTEuNDEsMjQxLjM2NCwzOTUuNDEsMjM3LjM2NCwzOTEuNDEiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PGxpbmUgeDE9IjIxOS4zNjQiIHkxPSIzNTkuNDEiIHgyPSIyMTkuMzY0IiB5Mj0iMzc5LjQxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIyMTUuMzY0LDM2OS40MSwyMTkuMzY0LDM3OS40MSwyMjMuMzY0LDM2OS40MSwyMTkuMzY0LDM3My40MSIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iMjE5LjM2NCIgeTE9IjI1Ny4wMzkiIHgyPSIyMTkuMzY0IiB5Mj0iMjc3LjAzOSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIHBvaW50cz0iMjE1LjM2NCwyNjcuMDM5LDIxOS4zNjQsMjc3LjAzOSwyMjMuMzY0LDI2Ny4wMzksMjE5LjM2NCwyNzEuMDM5IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxsaW5lIHgxPSIzMjYuMjI3IiB5MT0iNDkxLjM3OSIgeDI9IjMyNi4yMjciIHkyPSI1MTEuMzc5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIzMjIuMjI3LDUwMS4zNzksMzI2LjIyNyw1MTEuMzc5LDMzMC4yMjcsNTAxLjM3OSwzMjYuMjI3LDUwNS4zNzkiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PGxpbmUgeDE9IjE3OS44NjQiIHkxPSI0MzUuNDEiIHgyPSIxMTIuNTAxIiB5Mj0iNDM1LjQxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjExMi41MDEiIHkxPSI0MzUuNDEiIHgyPSIxMTIuNTAxIiB5Mj0iNDU3LjQxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIxMDguNTAxLDQ0Ny40MSwxMTIuNTAxLDQ1Ny40MSwxMTYuNTAxLDQ0Ny40MSwxMTIuNTAxLDQ1MS40MSIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iMjU4Ljg2NCIgeTE9IjQzNS40MSIgeDI9IjMyNi4yMjciIHkyPSI0MzUuNDEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMzI2LjIyNyIgeTE9IjQzNS40MSIgeDI9IjMyNi4yMjciIHkyPSI0NTcuNDEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBwb2ludHM9IjMyMi4yMjcsNDQ3LjQxLDMyNi4yMjcsNDU3LjQxLDMzMC4yMjcsNDQ3LjQxLDMyNi4yMjcsNDUxLjQxIiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxsaW5lIHgxPSIxMTIuNTAxIiB5MT0iNDkxLjM3OSIgeDI9IjExMi41MDEiIHkyPSI1NjMuMzQ4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjExMi41MDEiIHkxPSI1NjMuMzQ4IiB4Mj0iMjA3LjM2NCIgeTI9IjU2My4zNDgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cG9seWdvbiBwb2ludHM9IjE5Ny4zNjQsNTU5LjM0OCwyMDcuMzY0LDU2My4zNDgsMTk3LjM2NCw1NjcuMzQ4LDIwMS4zNjQsNTYzLjM0OCIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iMzI2LjIyNyIgeTE9IjU0NS4zNDgiIHgyPSIzMjYuMjI3IiB5Mj0iNTYzLjM0OCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIzMjYuMjI3IiB5MT0iNTYzLjM0OCIgeDI9IjIzMS4zNjQiIHkyPSI1NjMuMzQ4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIyNDEuMzY0LDU1OS4zNDgsMjMxLjM2NCw1NjMuMzQ4LDI0MS4zNjQsNTY3LjM0OCwyMzcuMzY0LDU2My4zNDgiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PGxpbmUgeDE9IjIxOS4zNjQiIHkxPSI0MDMuNDEiIHgyPSIyMTkuMzY0IiB5Mj0iNDIzLjQxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gcG9pbnRzPSIyMTUuMzY0LDQxMy40MSwyMTkuMzY0LDQyMy40MSwyMjMuMzY0LDQxMy40MSwyMTkuMzY0LDQxNy40MSIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48bGluZSB4MT0iMjE5LjM2NCIgeTE9IjU3NS4zNDgiIHgyPSIyMTkuMzY0IiB5Mj0iNTk1LjM0OCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIHBvaW50cz0iMjE1LjM2NCw1ODUuMzQ4LDIxOS4zNjQsNTk1LjM0OCwyMjMuMzY0LDU4NS4zNDgsMjE5LjM2NCw1ODkuMzQ4IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjw/cGxhbnR1bWwtc3JjIFpQNzFKaTkwNDhSbFZPZXZtaXFjT1dvRGxlazk5Sk9YUTZtVldBZE81QWc5T2VKSzJudlFLNDZDR0tiQzZYLTZTVGpvd1lrdXhPQU1zOEY5N2NQZGxfX1ZfTlNDcFFZaDg0Rk96bWNkcEY2T3V3UTV4UjdmTkhCT3FNRzJTV01ZeU5xSWoyTlRFM1dyZjJoaGxCNnBvejByYnhxUnM4RmV0R3B6UHJaT05NMFpQcnItMVRVWHpRWDhNV3JBNnU5enMwTEg5aTZXM0NRSHNlMEl1R2pYZ29uTHVvNkl3R1duenZQTmcyQWZUTHFqeURodmx6VHMxUFhqMlFVS1FjTkJfV2prU1FQbmdETW9qdy13WXhPRlVNcFpsYnlkU0tYdTRTemRQN084ZF9YSHRZd1N0VkFWSlI2LU5fSmNWM20tMjQ4LVpXXzI4UlNLOFc0S2ZMWF9BdmRUVTd4RVV1RzM3ZldoVm1PaTBFUnJiMW9FZHVJWlJFV01icjhKYnl0TlQ3amJubV9TT3ZuNkdOU1RHWlVFSnh1MT8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+<ul>
+<li>休憩の判定は、大きい境目（8 時間）から調べます。<code>required_break_minutes</code> の <code>if</code> の順と同じです</li>
+<li>法定休日の判定は、時間外の判定より先です。法定休日の労働は、何時間働いても、時間外ではなく休日労働です</li>
+<li>週 40 時間の判定は、1 日の記録だけではできません。週の記録がそろってから <code>weekly_overtime_minutes</code> で判定します</li>
+</ul>
+<p>勤務の記録と率のクラス図は、実装から <strong>生成した</strong> ものです。</p>
+<!-- diagram: ch15-working-time -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjUxOXB4O2hlaWdodDoxOTdweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTE5cHgiIGhlaWdodD0iMTk3cHgiIHZpZXdCb3g9IjAgMCA1MTkgMTk3IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjEyOS40MDEiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjUzLjIyOSIgZm9udC13ZWlnaHQ9IjcwMCI+5Yuk5YuZ44Gu6KiY6Yyy44Go5Ymy5aKX6LOD6YeR44Gu546H77yI56ysIDE1IOeroO+8iTwvdGV4dD48L2c+PCEtLWNsYXNzIFdvcmtSZWNvcmQtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJXb3JrUmVjb3JkIiBpZD0iZW50MDAwMSIgZGF0YS1zb3VyY2UtbGluZT0iMyI+PHJlY3QgeD0iNyIgeT0iNDQuMjk3IiB3aWR0aD0iMjE1LjUxNyIgaGVpZ2h0PSIxMzcuNzgxIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48ZWxsaXBzZSBjeD0iMjIiIGN5PSI2MC4yOTciIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjQUREMUIyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBhdGggZD0iTTI0Ljk2OSw2NS45MzggUTI0LjM5MSw2Ni4yMzQgMjMuNzUsNjYuMzc1IFEyMy4xMDksNjYuNTMxIDIyLjQwNiw2Ni41MzEgUTE5LjkwNiw2Ni41MzEgMTguNTc4LDY0Ljg5MSBRMTcuMjY2LDYzLjIzNCAxNy4yNjYsNjAuMTA5IFExNy4yNjYsNTYuOTg0IDE4LjU3OCw1NS4zMjggUTE5LjkwNiw1My42NzIgMjIuNDA2LDUzLjY3MiBRMjMuMTA5LDUzLjY3MiAyMy43NSw1My44MjggUTI0LjQwNiw1My45ODQgMjQuOTY5LDU0LjI4MSBMMjQuOTY5LDU3IFEyNC4zNDQsNTYuNDIyIDIzLjc1LDU2LjE1NiBRMjMuMTU2LDU1Ljg3NSAyMi41MzEsNTUuODc1IFEyMS4xODgsNTUuODc1IDIwLjUsNTYuOTUzIFExOS44MTMsNTguMDE2IDE5LjgxMyw2MC4xMDkgUTE5LjgxMyw2Mi4yMDMgMjAuNSw2My4yODEgUTIxLjE4OCw2NC4zNDQgMjIuNTMxLDY0LjM0NCBRMjMuMTU2LDY0LjM0NCAyMy43NSw2NC4wNzggUTI0LjM0NCw2My43OTcgMjQuOTY5LDYzLjIxOSBMMjQuOTY5LDY1LjkzOCBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjM2IiB5PSI2NS4xNDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE4My41MTciPldvcmtSZWNvcmTjgIzli6Tli5njga7oqJjpjLLjgI08L3RleHQ+PGxpbmUgeDE9IjgiIHkxPSI3Ni4yOTciIHgyPSIyMjEuNTE3IiB5Mj0iNzYuMjk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19GSUVMRCI+PGVsbGlwc2UgY3g9IjE4IiBjeT0iODkuOTQ1IiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjkzLjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNjYuNDg2Ij5kYXk6IGRhdGU8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfRklFTEQiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjEwNi4yNDIiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMTA5LjU4OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTQyLjQ2OCI+d29ya2VkX21pbnV0ZXM6IGludDwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19GSUVMRCI+PGVsbGlwc2UgY3g9IjE4IiBjeT0iMTIyLjUzOSIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIxMjUuODg2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzEuMDMxIj5icmVha19taW51dGVzOiBpbnQ8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfRklFTEQiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjEzOC44MzYiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMTQyLjE4MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTI3LjEwMSI+bmlnaHRfbWludXRlczogaW50PC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIxNTUuMTMzIiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjE1OC40NzkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEzMC45MDEiPmxlZ2FsX2hvbGlkYXk6IGJvb2w8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfRklFTEQiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjE3MS40MyIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIxNzQuNzc2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNTEuMjI1Ij4vIGhvbGlkYXlfbWludXRlczogaW50PC90ZXh0PjwvZz48IS0tY2xhc3MgUHJlbWl1bVJhdGVzLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iUHJlbWl1bVJhdGVzIiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iMTEiPjxyZWN0IHg9IjI1Ny40OCIgeT0iNjAuNTk3IiB3aWR0aD0iMjQ2LjU1MiIgaGVpZ2h0PSIxMDUuMTg4IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48ZWxsaXBzZSBjeD0iMjcyLjQ4IiBjeT0iNzYuNTk3IiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iI0FERDFCMiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwYXRoIGQ9Ik0yNzUuNDQ5LDgyLjIzOCBRMjc0Ljg3MSw4Mi41MzQgMjc0LjIzLDgyLjY3NSBRMjczLjU4OSw4Mi44MzEgMjcyLjg4Niw4Mi44MzEgUTI3MC4zODYsODIuODMxIDI2OS4wNTgsODEuMTkxIFEyNjcuNzQ2LDc5LjUzNCAyNjcuNzQ2LDc2LjQwOSBRMjY3Ljc0Niw3My4yODQgMjY5LjA1OCw3MS42MjggUTI3MC4zODYsNjkuOTcyIDI3Mi44ODYsNjkuOTcyIFEyNzMuNTg5LDY5Ljk3MiAyNzQuMjMsNzAuMTI4IFEyNzQuODg2LDcwLjI4NCAyNzUuNDQ5LDcwLjU4MSBMMjc1LjQ0OSw3My4zIFEyNzQuODI0LDcyLjcyMiAyNzQuMjMsNzIuNDU2IFEyNzMuNjM2LDcyLjE3NSAyNzMuMDExLDcyLjE3NSBRMjcxLjY2OCw3Mi4xNzUgMjcwLjk4LDczLjI1MyBRMjcwLjI5Myw3NC4zMTYgMjcwLjI5Myw3Ni40MDkgUTI3MC4yOTMsNzguNTAzIDI3MC45OCw3OS41ODEgUTI3MS42NjgsODAuNjQ0IDI3My4wMTEsODAuNjQ0IFEyNzMuNjM2LDgwLjY0NCAyNzQuMjMsODAuMzc4IFEyNzQuODI0LDgwLjA5NyAyNzUuNDQ5LDc5LjUxOSBMMjc1LjQ0OSw4Mi4yMzggWiAiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSIyODYuNDgiIHk9IjgxLjQ0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjE0LjU1MiI+UHJlbWl1bVJhdGVz44CM5Ymy5aKX6LOD6YeR44Gu546H44CNPC90ZXh0PjxsaW5lIHgxPSIyNTguNDgiIHkxPSI5Mi41OTciIHgyPSI1MDMuMDMyIiB5Mj0iOTIuNTk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19GSUVMRCI+PGVsbGlwc2UgY3g9IjI2OC40OCIgY3k9IjEwNi4yNDUiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNzcuNDgiIHk9IjEwOS41OTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyOS4xMDQiPm92ZXJ0aW1lOiBEZWNpbWFsPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMjY4LjQ4IiBjeT0iMTIyLjU0MiIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3Ny40OCIgeT0iMTI1Ljg4OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTE3LjIyMyI+aG9saWRheTogRGVjaW1hbDwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19GSUVMRCI+PGVsbGlwc2UgY3g9IjI2OC40OCIgY3k9IjEzOC44MzkiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNzcuNDgiIHk9IjE0Mi4xODYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEwMi4yNjYiPm5pZ2h0OiBEZWNpbWFsPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMjY4LjQ4IiBjeT0iMTU1LjEzNiIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3Ny40OCIgeT0iMTU4LjQ4MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTY4LjY0OSI+b3Zlcl82MF9ob3VyczogRGVjaW1hbDwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgQXlhaW9LYkxVRGd6djZkdHBDVUR3cndpY0Y2b1B6RlpuWExGRXBTek5KSnpuVVJjYi1xSldVQkYtemhWeC1idWxjUURXZzZmbWxGTDJ6eGx3VUpBbzRuOUxLWkRCSVlmTENYRHBLckFCSWhjSWl2OUIydk1LMGhGQnllRUlhdEVCcWZ2dEQyM1JkUDNodjkyT2g0MkdlcjJEUFVzR2FmWWZITUdBNGE1aWlrMUtnYWZ5UmNQVVFLYmdTTE0yZmJ2OUszSGZBQktuNm5xbVJwQ3o4bUlUQzZTckZKNGRGWUNfOW5DaUFiOS1WYXZHNTV6MVFXOGdsOVFjQUMzWWI5cENxanBXdTFrQTBPdjZvQzBPMnY3TFdYc1V0dlBRYjU5UGN3Z2JPOUJRZDljUllCOERoWmoyMjZtTXY0NUdGaFlwR28wQllxakFhUDhyMDgwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<ul>
+<li><code>holiday_minutes</code> の <code>/</code> は、ほかの属性から求める導出属性の印です。表に列として持たず、<code>legal_holiday</code> と <code>worked_minutes</code> から求めます</li>
+<li>判定の関数（<code>required_break_minutes</code> など）は、クラスの外の関数なので、図に出ません。仕様は、データ（<code>WorkRecord</code>）と判定（関数）を分けて書いています</li>
+</ul>
+<h2 id="156">15.6 規則で言うと<a class="headerlink" href="#156" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>法律の規則は、判定の関数（仕様）として書き、境目のちょうどと 1 つ上をテストする。</strong> 「超える」「以上」「未満」の違いが、境目のテストで分かれる</li>
+<li><strong>法律の数値は、既定値つきの引数にする。</strong> 呼ぶ側が渡さなければ法律の値、会社の決まりがあれば差し替える。最低を下回る値は、作るときに止める</li>
+<li><strong>お金は <code>Decimal</code> で計算し、丸めは最後に 1 回だけする。</strong> 丸め方（四捨五入・切り捨て）も規則の一部として、関数の名前とテストに書く</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混同しやすい点</th>
+<th style="text-align: left;">モデルの違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">「6 時間を超える」と「6 時間以上」</td>
+<td style="text-align: left;"><code>&gt; 360</code> と <code>&gt;= 360</code>。ちょうど 360 分の結果が違う</td>
+</tr>
+<tr>
+<td style="text-align: left;">時間外労働と休日労働</td>
+<td style="text-align: left;">法定休日の労働は時間外に数えず、<code>holiday_minutes</code> として別の率を掛ける</td>
+</tr>
+<tr>
+<td style="text-align: left;">法定休日と所定休日</td>
+<td style="text-align: left;">法律が求める休日（<code>legal_holiday</code>）と、会社が決めた休日。所定休日（例: 土曜）の労働は、週 40 時間を超えた分が時間外</td>
+</tr>
+<tr>
+<td style="text-align: left;">深夜の割増と時間外の割増</td>
+<td style="text-align: left;">深夜は時間帯、時間外は長さ。重なれば両方を足す</td>
+</tr>
+</tbody>
+</table>
+<p><strong>このモデルが成り立たない場面</strong>: この章の 1 週は、記録の並びをそのまま 1 週として数えます。実際には、就業規則で決めた週の始まり（決めなければ日曜）で区切ります。変形労働時間制やフレックスタイム制では、1 日 8 時間・1 週 40 時間の代わりに、期間の平均で判定します。管理監督者には、労働時間・休憩・休日の規則が適用されません（深夜の割増は適用されます）。</p>
+<h2 id="157">15.7 練習問題<a class="headerlink" href="#157" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想起</td>
+<td style="text-align: left;">本文を閉じて、<code>required_break_minutes</code> と、そのテストの 4 つの値（境目のちょうどと 1 分上）を書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">始業と終業の時刻（0 時からの分）から、深夜（22 時〜翌 5 時）に当たる分を求める関数 <code>night_minutes(start, end) -&gt; int</code> を、テストから書いてください。日をまたがない勤務だけを考えます</td>
+</tr>
+<tr>
+<td style="text-align: left;">交互</td>
+<td style="text-align: left;">第 13 章では、リーダーシップの選び方を、関数を値として渡して差し替えました。この章では、率を値（<code>PremiumRates</code>）として渡して差し替えました。関数を渡すほうがよいのは、どんなときですか</td>
+</tr>
+<tr>
+<td style="text-align: left;">図</td>
+<td style="text-align: left;">15.4 の 2 つの週のテスト（7 時間 × 6 日、9 時間 × 5 日）を、1 日の時間外と週の時間外に分ける流れとして、アクティビティ図に描いてください</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>解答（先に自分で取り組んでから、開いてください）</summary>
+<p><strong>想起</strong>: 360 → 0、361 → 45、480 → 45、481 → 60 です。<code>if</code> は 8 時間から先に書きます。</p>
+<p><strong>生成</strong>: 深夜の 2 つの区間（0 時〜5 時、22 時〜24 時）と、勤務の区間の重なりを足します。第 16 章の <code>lib/chapter16/work_log.py</code> に同じ関数があります。</p>
+<div class="highlight"><pre><span></span><code><span class="n">NIGHTS</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">60</span><span class="p">),</span> <span class="p">(</span><span class="mi">22</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">night_minutes</span><span class="p">(</span><span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">to</span><span class="p">)</span> <span class="o">-</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">since</span><span class="p">))</span> <span class="k">for</span> <span class="n">since</span><span class="p">,</span> <span class="n">to</span> <span class="ow">in</span> <span class="n">NIGHTS</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_深夜は22時から5時まで</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">night_minutes</span><span class="p">(</span><span class="mi">9</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">18</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">night_minutes</span><span class="p">(</span><span class="mi">9</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">23</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="mi">60</span>
+    <span class="k">assert</span> <span class="n">night_minutes</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">9</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="mi">60</span>
+</code></pre></div>
+<p><strong>交互</strong>: 率は数だけが変わり、計算の形は変わりません。値を渡せば足ります。計算の <strong>形</strong> そのものが変わる（例: 会社ごとに、月 60 時間超の数え方や、深夜の重ね方が違う）なら、関数（方針）を渡します。変わる部分が値か手順かで選びます。</p>
+<p><strong>図</strong>: 1 日ごとに「8 時間を超えた分を時間外に、8 時間までの分を週の合計に」と分け、週の終わりに「合計 − 40 時間」を時間外に足す、2 段の流れになります。7 時間 × 6 日は 2 段目だけ、9 時間 × 5 日は 1 段目だけが時間外を生みます。</p>
+</details>
+<h2 id="158">15.8 振り返り<a class="headerlink" href="#158" title="Permanent link">&para;</a></h2>
+<ul>
+<li>予想の 1 つ目で、「6 時間を超えたら 45 分」だけを使いませんでしたか。複数の境目がある規則は、大きい境目から調べます</li>
+<li>予想の図で、法定休日の判定を、時間外の判定の後に置きませんでしたか。法定休日の 9 時間を、1 時間の時間外と 8 時間の休日労働に分けてしまいます</li>
+</ul>
+<h2 id="159">15.9 まとめ<a class="headerlink" href="#159" title="Permanent link">&para;</a></h2>
+<ul>
+<li>休憩・時間外・休日労働の規則を、判定の関数として書き、境目のちょうどと 1 分上をテストした</li>
+<li>割増の率を、法律の最低の率を既定値にした <code>PremiumRates</code> にし、引数で差し替えられるようにした</li>
+<li>お金を <code>Decimal</code> で計算し、50 銭以上を切り上げる丸めを、最後に 1 回だけした</li>
+</ul>
+<p>第 16 章では、36 協定の上限のように、いくつもの規則を組み合わせて判定し、違反を一覧で報告します。勤務の記録を表に入れ、1 か月の時間外を集計します。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-business-management-theory" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
