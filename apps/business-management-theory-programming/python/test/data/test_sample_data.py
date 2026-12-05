@@ -1,3 +1,4 @@
+from datetime import date
 from itertools import pairwise
 
 from lib.chapter07.industry import connect, load_sample
@@ -8,6 +9,7 @@ from lib.chapter11.org_table import (
     subtree,
 )
 from lib.chapter14.history_table import connect_history, load_history_sample
+from lib.chapter16.work_log import connect_work, load_work_sample
 
 
 def test_業界ごとのシェアの合計は100を超えない() -> None:
@@ -41,3 +43,16 @@ def test_履歴の行は社員ごとに途切れず重ならない() -> None:
         assert rows[-1][2] is None
         employees = {row[0] for row in rows}
         assert employees == set(range(1, 16))
+
+
+def test_勤務の記録は社員3人の1か月分で法定休日は日曜() -> None:
+    connection = connect_work()
+    load_work_sample(connection)
+    rows = connection.execute("SELECT employee_id, day, legal_holiday FROM work_record")
+    days = {
+        (employee, date.fromisoformat(day), bool(holiday))
+        for employee, day, holiday in rows
+    }
+    assert {employee for employee, _, _ in days} == {2, 3, 4}
+    assert all(day.strftime("%Y-%m") == "2026-11" for _, day, _ in days)
+    assert all(holiday == (day.weekday() == 6) for _, day, holiday in days)

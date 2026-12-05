@@ -65,6 +65,10 @@ from lib.chapter13.leadership import (
 )
 from lib.chapter14.history import Employee, Entry, History, Period
 from lib.chapter14.history_table import HISTORY_SCHEMA
+from lib.chapter15.premium import PremiumRates
+from lib.chapter15.working_time import WorkRecord
+from lib.chapter16.overtime_limit import MonthlyHours, OvertimeLimit, Violation
+from lib.chapter16.work_log import WORK_SCHEMA
 
 
 def _schema(sql: str) -> sqlite3.Connection:
@@ -196,5 +200,18 @@ DIAGRAMS: dict[str, str] = {
         _schema(ORG_SCHEMA + HISTORY_SCHEMA),
         ["employee", "position_history"],
         title="職位の履歴の表（第 14 章）",
+    ),
+    "ch15-working-time": class_diagram(
+        [WorkRecord, PremiumRates],
+        title="勤務の記録と割増賃金の率（第 15 章）",
+    ),
+    "ch16-overtime-limit": class_diagram(
+        [OvertimeLimit, MonthlyHours, Violation],
+        title="時間外労働の上限と違反（第 16 章）",
+    ),
+    "ch16-work-er": er_diagram(
+        _schema(ORG_SCHEMA + WORK_SCHEMA),
+        ["employee", "work_record"],
+        title="勤務の記録の表（第 16 章）",
     ),
 }
