@@ -60,7 +60,8 @@ hide empty members
 class "OrgUnit「組織単位」" as OrgUnit {
   + name: str
 }
-OrgUnit --> "?" ? : ?
+class "?" as Target
+OrgUnit --> "?" Target : ?
 @enduml
 ```
 
