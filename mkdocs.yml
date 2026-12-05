@@ -94,6 +94,11 @@ nav:
           - 概要: article/business-management-theory-programming/index.md
           - この記事の読み方: article/business-management-theory-programming/how-to-read.md
           - 第 1 章 準備とはじめてのクラス図: article/business-management-theory-programming/01-preparation-and-class-diagram.md
+          - 第 2 章 値オブジェクトと経営計画: article/business-management-theory-programming/02-value-objects-and-plans.md
+          - 第 3 章 列挙型とコレクションで SWOT 分析: article/business-management-theory-programming/03-enums-and-swot.md
+          - 第 4 章 順序のある判定と VRIO 分析: article/business-management-theory-programming/04-ordered-decisions-and-vrio.md
+          - 第 5 章 2 軸の分類と状態の移り変わり: article/business-management-theory-programming/05-two-axes-and-ppm.md
+          - 第 6 章 エンティティと集約: article/business-management-theory-programming/06-entities-and-aggregates.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
