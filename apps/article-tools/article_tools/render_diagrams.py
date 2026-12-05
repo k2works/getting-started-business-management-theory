@@ -4,6 +4,7 @@
 
 - `<!-- diagram: 名前 -->`: シリーズの `tools/diagram_registry.py` の `DIAGRAMS[名前]`
   （PlantUML の本文）から生成する図。手で書き換えない
+  （クラス図・オブジェクト図・状態機械図・ER 図）
 - `<!-- diagram: manual -->`: 手で書く図（アクティビティ図、予想の白紙の枠など）
 
 検査（`--check`）では、次を報告する。終了コードは、問題があれば 1。
@@ -23,6 +24,7 @@ import dataclasses
 import importlib
 import inspect
 import re
+import sqlite3
 import sys
 import types
 import typing
@@ -123,7 +125,16 @@ def _class_block(
             else:
                 body.append(f"  + {field.name}: {type_name(hints[field.name])}")
     body.extend(_operations(cls))
-    return [f'class "{_label(cls)}" as {cls.__name__} {{', *body, "}"], links
+    for base in cls.__bases__:
+        if base in shown:
+            arrow = "<|.." if _is_protocol(base) else "<|--"
+            links.append(f"{base.__name__} {arrow} {cls.__name__}")
+    keyword = "interface" if _is_protocol(cls) else "class"
+    return [f'{keyword} "{_label(cls)}" as {cls.__name__} {{', *body, "}"], links
+
+
+def _is_protocol(cls: type) -> bool:
+    return bool(getattr(cls, "_is_protocol", False))
 
 
 def class_diagram(
@@ -220,6 +231,49 @@ def state_diagram[S: Enum, E: Enum](
             f"{source.name} --> {target.name} : {event.value}"
             for event, target in events.items()
         )
+    return "\n".join([*lines, "@enduml"]) + "\n"
+
+
+_TABLE_TERM = re.compile(r"\(\s*-- *(.+)")
+
+
+def _table_term(connection: sqlite3.Connection, table: str) -> str:
+    """CREATE TABLE の括弧の直後のコメント（理論の用語）。なければ空。"""
+    row = connection.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)
+    ).fetchone()
+    found = _TABLE_TERM.search(row[0])
+    return found.group(1) if found else ""
+
+
+def er_diagram(
+    connection: sqlite3.Connection, tables: Sequence[str], title: str
+) -> str:
+    """SQLite のテーブルから、PlantUML の ER 図を生成する。
+
+    主キーの列を区切り線の上に並べ、NOT NULL の列に * を付ける。外部キーは、
+    参照の先が図にあれば、多重度つきの関連（NULL を許すと 0 か 1）にする。
+    """
+    boxes: list[str] = []
+    links: list[str] = []
+    for table in tables:
+        columns = connection.execute(f"PRAGMA table_info({table})").fetchall()
+        foreign = connection.execute(f"PRAGMA foreign_key_list({table})").fetchall()
+        fk_columns = {row[3]: row[2] for row in foreign}
+        keys: list[str] = []
+        others: list[str] = []
+        for _, name, kind, notnull, _, pk in columns:
+            mark = "* " if notnull or pk else ""
+            tags = (" <<PK>>" if pk else "") + (" <<FK>>" if name in fk_columns else "")
+            (keys if pk else others).append(f"  {mark}{name} : {kind}{tags}")
+            target = fk_columns.get(name)
+            if target in tables:
+                one = "||" if mark else "|o"
+                links.append(f"{target} {one}--o{{ {table} : {name}")
+        term = _table_term(connection, table)
+        label = f"{table}「{term}」" if term else table
+        boxes.extend([f'entity "{label}" as {table} {{', *keys, "  --", *others, "}"])
+    lines = ["@startuml", f"title {title}", "hide circle", *boxes, *links]
     return "\n".join([*lines, "@enduml"]) + "\n"
 
 
