@@ -109,6 +109,10 @@ nav:
           - 第 14 章 履歴と有効期間: article/business-management-theory-programming/14-history-and-compensation.md
           - 第 15 章 仕様と境界値: article/business-management-theory-programming/15-specifications-and-working-hours.md
           - 第 16 章 規則の組み合わせと違反の報告: article/business-management-theory-programming/16-rules-and-violations.md
+          - 第 17 章 分析のためのクエリ: article/business-management-theory-programming/17-analytic-queries-and-consumers.md
+          - 第 18 章 ライフサイクルの状態と段階別の方針: article/business-management-theory-programming/18-lifecycles-and-products.md
+          - 第 19 章 関係の数とチャネル: article/business-management-theory-programming/19-counting-relations-and-channels.md
+          - 第 20 章 総合（プロモーションと顧客の価値）: article/business-management-theory-programming/20-synthesis-and-customer-value.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

@@ -11,7 +11,7 @@
 ## 配置
 
 - 記事: `docs/article/{連載}/` — `outline.md`（計画。サイトに載せない）、`index.md`、`how-to-read.md`、`NN-*.md`
-- 実装: `apps/{連載}/python/` — `lib/chapterNN/`、`test/chapterNN/`、`test/tools/`、`tools/`（図の登録 `diagram_registry.py`、抜粋 `article_code_excerpts.json`、記事の手順の再現 `replay_article.py`）、`practice/`
+- 実装: `apps/{連載}/python/` — `lib/chapterNN/`、`test/chapterNN/`、`test/tools/`、`tools/`（図の登録 `diagram_registry.py`、抜粋 `article_code_excerpts.json`、記事の手順の再現 `replay_article.py`、解答の前に置く定義 `answer_preludes.json`、ノートブックの定義 `notebooks/chNN.py` と書き出し `build_notebooks.py`）、`notebooks/`（第 19 章のノートブック）、`test/notebooks/`・`test/sliders/`、`practice/`
 - 共通の検査ツール: `apps/article-tools/`（手本の `k2works/getting-started-operation-managment` から複製。matplotlib の図の検査を外し、UML の図の生成 `render_diagrams` を足した）
 - 計画・報告の置き場: `docs/review/{連載}_review_{日付}.md`（索引 `docs/review/index.md`）、`docs/log.md`
 - サイト: `mkdocs.yml` の nav、`docs/article/index.md` の行
@@ -26,6 +26,7 @@
 | lint・型 | `uv run tox -e lint`、`uv run tox -e type` |
 | 記事の検査 | `uv run tox -e articles`（`check_articles`・`check_predictions`・`render_diagrams --check`） |
 | 図の生成 | `uv run python -m article_tools.render_diagrams`（記事の `<!-- diagram: 名前 -->` の図を、実装から作り直す） |
+| ノートブックの書き出し | `uv run python -m tools.build_notebooks`（`tools/notebooks/chNN.py` から `notebooks/` を作り直す。手で編集しない） |
 | 変異確認 | `uv run python -m article_tools.mutate lib/chapterNN/xxx.py`（生き残りがあっても終了コードは 0。出力を読む） |
 | 記事の手順の再現 | `uv run python -m tools.replay_article ../../../docs/article/{連載}/[0-9][0-9]-*.md` |
 | サイトのビルド | リポジトリ直下で `npm run docs:build`。Docker が停止していても成功で終わるので、`site/` の出力で確かめる |
@@ -47,9 +48,12 @@
 - 章は 700 行以内にする。2 回目以降の同じ形（2 軸の分類・遷移の表）は、`practice/` の手順にせず、完成形を読む形にする。超えたら、途中の段階のコードと図を「学びが変わるところ」だけに絞る
 - クラスの docstring の 1 行目は、理論の用語だけを書く（図の `Company「企業」` になる）
 - 記事の手順は、記事のコードブロックだけを `practice/` に書いて、各段階の出力を再現して確かめる。記事に `<!-- replay: ... -->` の目印を書く（`tools/replay_article.py`）
-- 割り算がある関数は、割り切れない値と 0・1 の境界のテストを最初から入れる
+- 割り算がある関数は、割り切れない値と 0・1 の境界のテストを最初から入れる。比の比は `Fraction` で計算する（第 19 章）
+- 分析のクエリは数・割合までを求め、名前の付いた区分にするのはドメインモデルの関数にする。ほかで使わない区切り（RFM など）は、クエリの名前つき引数にする（第 17・20 章）
+- 値が組の列挙型は `__init__(self, label, …)` で属性に分ける。図には `label` が出る
+- ノートブックは手本の連載の仕組み（`Interaction` の仕様、スライダーの検査、実行の検査）に従う。図の中の文字は ASCII だけ。記事の「予想の答え合わせ」の後に「ノートブックで試す」を置き、ノートブックのファイル名と起動のコマンドを書く（第 19 章）
 - 「予想する」に答えを書かない。図でも答えを見せない
-- モデルの実装（`lib/`）は標準ライブラリだけを使う。Jupyter Notebook は、値を動かすと理解が進む章だけで使い、使う章の Bolt で、承認を得てから依存を足す（outline の「Jupyter Notebook を使う章」）
+- モデルの実装（`lib/`）は標準ライブラリだけを使う。Jupyter Notebook は、値を動かすと理解が進む章だけで使う（いまは第 19 章だけ。章を足すときは、その Bolt で承認を得る）
 - 手元の参照資料（`docs/article/企業経営理論*.md`。市販講座を要約したマインドマップ）は、Git にもサイトにも載せず、記事からリンクしない。計算例の数値と重要度の印も持ち込まない
 - 特定の資格試験を前提にした表現を、記事に入れない
 - 制度（法令）の記述は一次情報で確認し、確認日を記事に書き、出典を outline の「判断の記録」に残す。法令は e-Gov の API で条文を取得できる。確認できない用語の定義は「この記事の定義」と書く。クラウドの作業環境から e-Gov に接続できないときは、厚生労働省・都道府県労働局の資料で確かめる（第 15・16 章）
