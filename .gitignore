@@ -28,3 +28,6 @@ Thumbs.db
 # Claude Code のローカル設定
 .claude/settings.local.json
 .claude/agent-memory/
+
+# 市販講座を要約した手元の参照資料（記事の題材の整理用。Git とサイトに載せない）
+docs/article/企業経営理論*.md
