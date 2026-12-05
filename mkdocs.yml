@@ -107,6 +107,8 @@ nav:
           - 第 12 章 状態機械と遷移表: article/business-management-theory-programming/12-state-machines-and-organizational-change.md
           - 第 13 章 方針の差し替え: article/business-management-theory-programming/13-strategy-and-leadership.md
           - 第 14 章 履歴と有効期間: article/business-management-theory-programming/14-history-and-compensation.md
+          - 第 15 章 仕様と境界値: article/business-management-theory-programming/15-specifications-and-working-hours.md
+          - 第 16 章 規則の組み合わせと違反の報告: article/business-management-theory-programming/16-rules-and-violations.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
