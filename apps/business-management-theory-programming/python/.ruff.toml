@@ -17,11 +17,15 @@ select = [
 ignore = []
 
 [format]
+# ノートブックは tools/ から書き出す。Parameters のコメントの桁そろえを残すため、整形の対象にしない（lint は対象）
+exclude = ["notebooks/*.ipynb"]
 quote-style = "double"
 indent-style = "space"
 
 [lint.per-file-ignores]
 "test/**/*.py" = ["E501"]
+# ノートブックに表示する日本語の説明文は、折り返さない
+"tools/notebooks/*.py" = ["E501"]
 
 [lint.mccabe]
 max-complexity = 7

@@ -1,0 +1,4 @@
+{
+  "17": "import sqlite3\nfrom datetime import date\n\nAS_OF = date(2026, 12, 1)\n\n\n@pytest.fixture\ndef connection() -> sqlite3.Connection:\n    connection = connect_market()\n    load_market_sample(connection)\n    return connection\n\n\n",
+  "20": "import sqlite3\nfrom datetime import date\n\nAS_OF = date(2026, 12, 1)\n\n\n@pytest.fixture\ndef connection() -> sqlite3.Connection:\n    connection = connect_market()\n    load_market_sample(connection)\n    return connection\n\n\n"
+}

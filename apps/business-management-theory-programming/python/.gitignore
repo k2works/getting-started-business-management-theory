@@ -6,6 +6,7 @@ __pycache__/
 .tox/
 .coverage
 htmlcov/
+.ipynb_checkpoints/
 
 # 読者が自分のコードを書く場所（README.md だけを管理する）
 practice/*
